@@ -69,7 +69,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         @foreach($products as $product)
         <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-            <a href="/products/{{$product->category_id}}/{{$product->subcategory_id}}/{{$product->id}}">
+            <a href="{{ route('products.show', ['category' => $product->category_id,'sub_category' => $product->subcategory_id,'product_id' => $product->id]) }}">
             {{-- Image and badges --}}
             <div class="relative">
                 <img src="{{ asset($product->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $product->product_name }}" class="w-full h-56 object-cover" />

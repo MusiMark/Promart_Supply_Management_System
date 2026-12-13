@@ -17,6 +17,10 @@ class CartController extends Controller
         $cart = session()->get('cart', []);
         $cartlist = [];
 
+        $recentIds = collect(session()->get('recently_viewed', []));
+        $previousIds = $recentIds->slice(1, 4)->all();
+        $recentlyViewed = collect();
+
         foreach ($cart as $list) {
             $value = $list['product_id'];
             $product = DB::table('products as p')->join('sub_categories as s', 'p.subcategory_id', '=', 's.id')
@@ -32,9 +36,7 @@ class CartController extends Controller
                 'p.image_url',
                 'p.ratings',
                 'p.previews'
-            )->get();
-
-           $product = $product[0] ?? null;
+            )->first();
 
         if ($product) {
             $product->quantity = $list['quantity'];
@@ -42,11 +44,31 @@ class CartController extends Controller
             $cartlist[] = $product;
         }
         }
+
+        if ($previousIds !== []) {
+            $recentlyViewed = DB::table('products as p')
+                ->join('sub_categories as s', 'p.subcategory_id', '=', 's.id')
+                ->whereIn('p.id', $previousIds)
+                ->select(
+                    'p.id',
+                    'p.product_name',
+                    'p.price',
+                    'p.image_url',
+                    's.id as subcategory_id',
+                    's.category_id'
+                )
+                ->get()
+                ->sortBy(fn ($item) =>
+                    array_search((int) $item->id, $previousIds, true)
+                )
+                ->values();
+        }
         //session()->put('cart', []);
         //dd($cart);
         //dd($cartlist);
         return view('customer.cart' , [
             'cartitems' => $cartlist,
+            'recentlyViewed' => $recentlyViewed
         ]);
     }
 

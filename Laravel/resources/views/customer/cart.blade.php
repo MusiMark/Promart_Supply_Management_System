@@ -219,61 +219,19 @@
     <div class="mt-16">
         <h2 class="text-2xl font-bold text-gray-800 mb-6">Recently Viewed</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <!-- Product 1 -->
-            <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
-                <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
-                    alt="Sneakers" class="w-full h-40 object-contain mb-4">
-                <h3 class="font-medium text-gray-800 mb-1">Running Shoes</h3>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-[#C13608]">$129.99</span>
-                    <button
-                        class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                        <i class="fas fa-shopping-cart text-sm"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Product 2 -->
-            <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
-                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
-                    alt="Backpack" class="w-full h-40 object-contain mb-4">
-                <h3 class="font-medium text-gray-800 mb-1">Travel Backpack</h3>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-[#C13608]">$79.99</span>
-                    <button
-                        class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                        <i class="fas fa-shopping-cart text-sm"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Product 3 -->
-            <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
-                <img src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
-                    alt="Speaker" class="w-full h-40 object-contain mb-4">
-                <h3 class="font-medium text-gray-800 mb-1">Bluetooth Speaker</h3>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-[#C13608]">$89.99</span>
-                    <button
-                        class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                        <i class="fas fa-shopping-cart text-sm"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Product 4 -->
-            <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
-                <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
-                    alt="Watch" class="w-full h-40 object-contain mb-4">
-                <h3 class="font-medium text-gray-800 mb-1">Analog Watch</h3>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-[#C13608]">$299.99</span>
-                    <button
-                        class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                        <i class="fas fa-shopping-cart text-sm"></i>
-                    </button>
-                </div>
-            </div>
+            @forelse ($recentlyViewed as $item)
+                <a class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow" href="{{ route('products.show', ['category' => $item->category_id,
+                'sub_category' => $item->subcategory_id,'product_id' => $item->id,]) }}">
+                    <img src="{{ asset($item->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $item->product_name }}"
+                        class="w-full h-40 object-contain mb-4">
+                    <h3 class="font-medium text-gray-800 mb-1">{{ $item->product_name }}</h3>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-[#C13608]">UGX {{ number_format($item->price, 1) }}</span>
+                    </div>
+                </a>
+            @empty
+                <h3 class="text-lg font-light text-gray-800 mb-1">No recent products.</h3>
+            @endforelse
         </div>
     </div>
 </div>

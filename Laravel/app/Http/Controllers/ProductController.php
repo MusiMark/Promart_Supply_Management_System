@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
@@ -140,20 +141,64 @@ class ProductController extends Controller
                 's.sub_category',
                 'c.id as category_id',
                 'c.category'
-            )->first()
-        ;
+            )->first();
+
+        if (!$table1) {
+            abort(404);
+        }
+
+        
         if($table1->sub_category_id == $sub_category && $table1->category_id == $category){
             $product = DB::table('products')->where('id', $product_id)->first();
             $productImages = DB::table('product_images')->where('product_id', $product_id)->pluck('url');
+
+            //Save recent products
+            $recentIds = collect(session()->get('recently_viewed', []))
+                ->map(fn ($id) => (int) $id)
+                ->reject(fn ($id) => $id === (int) $product->id)
+                ->prepend((int) $product->id)
+                ->unique()
+                ->take(10)
+                ->values();
+            
+            session()->put(['recently_viewed' => $recentIds->all()]);
+            
+            $relatedProducts = DB::table('products as p')->join('sub_categories as s', 'p.subcategory_id', '=', 's.id')
+                ->where('p.subcategory_id', $sub_category)
+                ->where('p.id', '<>', $product->id)
+                ->select(
+                    'p.id',
+                    'p.product_name',
+                    'p.price',
+                    'p.image_url',
+                    's.id as subcategory_id',
+                    's.category_id'
+                )
+                ->orderByDesc('p.ratings')
+                ->limit(4)
+                ->get();
+            
+            //Checking wishlist
+            if (Auth::check()) {
+               $exists = DB::table('wishlist_items as w')
+                ->where('product_id',$product_id)
+                ->where('user_id',Auth::id())
+                ->exists();
+            }else {
+                $exists = collect(session('wishlist', []))->contains((int) $product_id);
+            }
+            
             return view('customer.productDetails' , [
                 'product' => $product,
                 'sub_category' => $table1->sub_category,
                 'category' =>  $table1->category,
-                'productImages' => $productImages
+                'productImages' => $productImages,
+                'relatedProducts' => $relatedProducts,
+                'wishlist_bool' => $exists
             ]);
         }
 
-        //dd('Failed'); 
+        abort(404);
     }
 
 public function search(Request $request)

@@ -127,9 +127,18 @@
                             </span>
                         </div>
                     </div>
-                    <button class="text-gray-400 hover:text-[#C13608]">
-                        <i class="far fa-heart text-2xl"></i>
-                    </button>
+                    <form method="POST" action="{{ route('wishlist.toggle', $product->id) }}">
+                        @csrf
+                        @if ($wishlist_bool)
+                        <button class="text-[#C13608] hover:text-[#FFC000]" type="submit" aria-label="Toggle wishlist">
+                            <i class="fas fa-heart text-2xl"></i>
+                        </button>
+                        @else
+                        <button class="text-gray-400 hover:text-[#C13608]" type="submit" aria-label="Toggle wishlist">
+                            <i class="far fa-heart text-2xl"></i>
+                        </button>   
+                        @endif
+                    </form>
                 </div>
 
                 <div class="mb-6">
@@ -355,85 +364,24 @@
     <div class="mt-16">
         <h2 class="text-2xl font-bold text-gray-800 mb-6">You May Also Like</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Product 1 -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Smart Watch" class="w-full h-56 object-cover">
-                    <div class="absolute top-2 left-2 flex">
-                        <div class="bg-[#C13608] text-white text-xs font-bold px-2 py-1 rounded-full mr-1">BEST SELLER</div>
+            @forelse ($relatedProducts as $item)
+                <a class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300" href="{{ route('products.show', ['category' => $item->category_id,
+                'sub_category' => $item->subcategory_id,'product_id' => $item->id,]) }}">
+
+                    <div class="relative">
+                        <img class="w-full h-56 object-cover" src="{{ asset($item->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $item->product_name }}">
                     </div>
-                </div>
-                <div class="p-4">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Smart Watch Series 5</h3>
-                    <p class="text-gray-600 text-sm mb-3">Health Monitor, GPS, Waterproof</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-lg font-bold text-[#C13608]">$249.99</span>
-                        <button class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                            <i class="fas fa-shopping-cart text-sm"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Product 2 -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Headphones" class="w-full h-56 object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Wireless Headphones Pro</h3>
-                    <p class="text-gray-600 text-sm mb-3">Noise Cancelling, 30h Battery</p>
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-lg font-bold text-[#C13608]">$179.99</span>
-                            <span class="text-sm text-gray-500 line-through ml-2">$199.99</span>
+
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ $item->product_name }}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-base font-semibold text-[#C13608]">UGX {{ number_format($item->price, 1) }}</span>
                         </div>
-                        <button class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                            <i class="fas fa-shopping-cart text-sm"></i>
-                        </button>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Product 3 -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Speaker" class="w-full h-56 object-cover">
-                    <div class="absolute top-2 left-2 flex">
-                        <div class="bg-[#FFC000] text-gray-800 text-xs font-bold px-2 py-1 rounded-full mr-1">-20%</div>
-                    </div>
-                </div>
-                <div class="p-4">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Bluetooth Speaker</h3>
-                    <p class="text-gray-600 text-sm mb-3">360° Sound, 15h Battery, Waterproof</p>
-                    <div class="flex justify-between items-center">
-                        <div>
-                            <span class="text-lg font-bold text-[#C13608]">$89.99</span>
-                            <span class="text-sm text-gray-500 line-through ml-2">$109.99</span>
-                        </div>
-                        <button class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                            <i class="fas fa-shopping-cart text-sm"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Product 4 -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1595941069915-4ebc5197c14a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Wireless Charger" class="w-full h-56 object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-1">Fast Wireless Charger</h3>
-                    <p class="text-gray-600 text-sm mb-3">15W Fast Charging, Multi-Device</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-lg font-bold text-[#C13608]">$49.99</span>
-                        <button class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-[#FFC000]">
-                            <i class="fas fa-shopping-cart text-sm"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+                </a>
+            @empty
+                <h3 class="text-lg font-light text-gray-800 mb-1">No related products found.</h3>
+            @endforelse
         </div>
     </div>
 </div>

@@ -28,13 +28,11 @@ Route::get('/', function () {
 //Products Page
 Route::get('/products/{category}/{sub_category}', [App\Http\Controllers\ProductController::class, 'index']);
 Route::get('/products/{category}', [App\Http\Controllers\ProductController::class, 'index2']);
-Route::get('/products/{category}/{sub_category}/{product_id}', [App\Http\Controllers\ProductController::class, 'productDetails']);
+Route::get('/products/{category}/{sub_category}/{product_id}', [App\Http\Controllers\ProductController::class, 'productDetails'])->name('products.show');
 
 //Search
 Route::get('/search', [App\Http\Controllers\ProductController::class, 'search'])->name('products.search');
 Route::get('/autocomplete', [App\Http\Controllers\ProductController::class, 'autocomplete'])->name('products.autocomplete');
-
-
 
 
 //Cart Page
@@ -53,8 +51,13 @@ Route::get('/cart/confirmation', function () { return view('customer.confirmatio
 Route::get('/payment', [App\Http\Controllers\CartController::class, 'paymentGatewayView'])->name('payment');
 Route::post('/payment/process', [App\Http\Controllers\CartController::class, 'paymentGatewayProcess'])->name('paymentProcess');
 
-
 //Profile
 Route::get('/profile', function () {
     return view('customer.profile');
 })->name('profile');
+
+Route::get('/wishlist', [App\Http\Controllers\WishlistController::class, 'index'])->name('wishlist.index');
+
+Route::post('/wishlist/{productId}', [App\Http\Controllers\WishlistController::class, 'toggle'])
+    ->whereNumber('productId')
+    ->name('wishlist.toggle');

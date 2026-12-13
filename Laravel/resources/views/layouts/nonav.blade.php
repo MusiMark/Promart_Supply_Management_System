@@ -593,7 +593,7 @@
 
             <div class="nav-icons">
                 <div class="account-dropdown">
-                    <a href="#" class="icon-link">
+                    <a class="icon-link">
                         <i class="fas fa-user"></i>
                         <span>Account</span>
                     </a>
@@ -625,7 +625,7 @@
                     </div>
                 </div>
 
-                <a href="#" class="icon-link">
+                <a href="{{ route('wishlist.index') }}" class="icon-link">
                     <i class="fas fa-heart"></i>
                     <span>Wishlist</span>
                 </a>

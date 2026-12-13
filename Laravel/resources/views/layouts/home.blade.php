@@ -1211,7 +1211,7 @@
 
             <div class="nav-icons">
                 <div class="account-dropdown">
-                    <a href="#" class="icon-link">
+                    <a class="icon-link">
                         <i class="fas fa-user"></i>
                         <span>Account</span>
                     </a>
@@ -1248,7 +1248,7 @@
                     </div>
                 </div>
 
-                <a href="#" class="icon-link">
+                <a href="{{ route('wishlist.index') }}" class="icon-link">
                     <i class="fas fa-heart"></i>
                     <span>Wishlist</span>
                 </a>
@@ -1264,7 +1264,7 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="{{ route('home') }}" id="nav_active">Home</a></li>
-                <li id="item-dropdown"><a href="#">All Categories <i class="fas fa-chevron-down"
+                <li id="item-dropdown"><a>All Categories <i class="fas fa-chevron-down"
                             style="font-size: 0.8rem;"></i></a></li>
                 <li><a href="/products/Electronics">Electronics</a></li>
                 <li><a href="/products/Fashion">Fashion</a></li>
