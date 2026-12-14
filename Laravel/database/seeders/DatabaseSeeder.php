@@ -3,11 +3,13 @@
 namespace Database\Seeders;
 
 use App\Models\Customer;
-use App\Models\Product;
 use App\Models\User;
+use App\Models\Address;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,53 +18,56 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-        $user=User::create([
-            'id' => \App\Functions\Randomizer::generateID('CUS') ,
+        //Read and execute the SQL file
+        $path = database_path('sql_insert.sql');
+        $sql = File::get($path);
+
+        DB::unprepared($sql);
+
+        // Create a test user(customer);
+        $user = User::create([
             'name' => 'Test User',
             'email' => 'user@promart.com',
             'role' => 'customer',
             'email_verified_at' => now(),
             'password' => Hash::make('password123'), // set your password here
+            'profile' => 'storage/profiles/test_profile.jpg',
             'remember_token' => \Illuminate\Support\Str::random(10),
+        ]);
+
+        // 1. Home Address
+        $address = Address::create([
+            'user_id' => $user->id,
+            'label'   => 'Home',
+            'address' => 'Plot 14, Kira-Najjera Road',
+            'city'    => 'Kampala',
+            'region'  => 'Central Region',
+            'country' => 'Uganda',
+            'zipcode' => '00256',
+        ]);
+
+        // 2. Work Address
+        Address::create([
+            'user_id' => $user->id,
+            'label'   => 'Work',
+            'address' => 'Plot 22, Lumumba Avenue, Nakasero',
+            'city'    => 'Kampala',
+            'region'  => 'Central Region',
+            'country' => 'Uganda',
+            'zipcode' => '00256',
         ]);
 
         Customer::create([
             'id' => $user->id ,
-            'phone' => '123-456-7890',
-            'city' => 'New York',
-            'address' => '123 Elm Street',
-            'age_group' => '26-35',
+            'phone' => '+256772123456',
+            'date_of_birth' => '2000-08-24',
+            'primary_address_id'   => $address->id,
+            'bio' => null,
             'gender' => 'male',
+            'age_group' => '26-35',
             'income_bracket' => 'middle',
             'purchase_frequency' => 'monthly',
             'shopping_preferences' => json_encode(['electronics', 'books']),
         ]);
-
-        // [
-        //         'id' => 'CUST00000000000002',
-        //         'phone' => '987-654-3210',
-        //         'city' => 'Los Angeles',
-        //         'address' => '456 Maple Avenue',
-        //         'age_group' => '36-45',
-        //         'gender' => 'female',
-        //         'income_bracket' => 'high',
-        //         'purchase_frequency' => 'quarterly',
-        //         'shopping_preferences' => json_encode(['fashion', 'beauty']),
-        //     ],
-        //     [
-        //         'id' => 'CUST00000000000003',
-        //         'phone' => '555-123-4567',
-        //         'city' => 'Chicago',
-        //         'address' => '789 Oak Lane',
-        //         'age_group' => '18-25',
-        //         'gender' => 'female',
-        //         'income_bracket' => 'low',
-        //         'purchase_frequency' => 'occasional',
-        //         'shopping_preferences' => json_encode(['sports', 'gadgets']),
-        //     ],
-
-
-        
     }
 }

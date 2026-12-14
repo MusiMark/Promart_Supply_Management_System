@@ -18,9 +18,9 @@ return new class extends Migration
             $table->string('description');
             $table->double('price');
             $table->integer('stock_quatity');
-            $table->string('image_url');
-            $table->double('ratings');
-            $table->integer('previews');
+            $table->string('image_url')->nullable();
+            $table->double('ratings')->nullable();
+            $table->integer('previews')->nullable();
         });
     }
 

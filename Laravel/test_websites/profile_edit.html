@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile — @yield('title', config('app.name'))</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --success: #16a34a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============ Header ============ */
+        header {
+            background-color: var(--light);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .search-bar {
+            flex: 0 0 45%;
+            display: flex;
+            background: var(--light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #e6ac00;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.8rem;
+            position: relative;
+        }
+
+        .icon-link {
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover {
+            color: var(--accent1);
+        }
+
+        .icon-link i {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Account Dropdown */
+        .account-dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 1000;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -100px;
+            background-color: var(--light);
+            min-width: 280px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            z-index: 100;
+            padding: 20px 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .account-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-content-clicked {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-header {
+            padding: 0 25px 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info { flex: 1; }
+        .user-name { font-weight: 600; margin-bottom: 3px; color: var(--text); }
+        .user-email { font-size: 0.85rem; color: var(--text-light); }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .dropdown-content a:hover::before { left: 100%; }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 192, 0, 0.08);
+            color: var(--accent1);
+            padding-left: 30px;
+        }
+
+        .dropdown-content a i {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(193, 54, 8, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            color: var(--accent1);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover i {
+            background: var(--accent1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+            margin: 10px 0;
+        }
+
+        /* ============ Form Styles ============ */
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-label .req { color: var(--accent1); }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: var(--light);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.2);
+        }
+
+        .form-input.is-invalid,
+        .form-select.is-invalid,
+        .form-textarea.is-invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+        }
+
+        .field-error {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--danger);
+            margin-top: 0.35rem;
+        }
+
+        .field-hint {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 0.35rem;
+        }
+
+        /* Tabs */
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover { color: var(--accent1); }
+        .tab-btn.active { color: var(--accent1); border-bottom-color: var(--primary); }
+        .tab-btn i { font-size: 0.85rem; }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Avatar uploader */
+        .avatar-wrap {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+
+        .avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--light);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 36px;
+            height: 36px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid var(--light);
+            transition: transform 0.2s, background 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .avatar-edit:hover {
+            transform: scale(1.1);
+            background: var(--accent2);
+        }
+
+        /* Toggle switch */
+        .switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            margin-top: 0.4rem;
+        }
+
+        .switch-row:hover {
+            background: var(--light-bg);
+            border-color: var(--primary);
+        }
+
+        .switch {
+            position: relative;
+            width: 46px;
+            height: 26px;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #ccc;
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .switch input:checked + .slider { background: var(--accent1); }
+        .switch input:checked + .slider::before { transform: translateX(20px); }
+        .switch input:focus-visible + .slider { box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.4); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.35rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+
+        .btn-primary {
+            background: var(--accent1);
+            color: white;
+            box-shadow: 0 4px 14px rgba(193, 54, 8, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(193, 54, 8, 0.3);
+        }
+
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-ghost {
+            background: var(--light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--light-bg);
+            border-color: var(--primary);
+            color: var(--accent1);
+        }
+
+        .btn-danger-ghost {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        .btn-danger-ghost:hover {
+            background: var(--danger-light);
+            border-color: var(--danger);
+        }
+
+        /* Password input group */
+        .input-group { position: relative; }
+        .input-group .form-input { padding-right: 3rem; }
+
+        .input-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.25rem 0.35rem;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .input-toggle:hover { color: var(--accent1); background: rgba(255,192,0,0.1); }
+
+        /* Password strength meter */
+        .strength-bar {
+            display: flex;
+            gap: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .strength-bar span {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .strength-bar.score-1 span:nth-child(1) { background: var(--danger); }
+        .strength-bar.score-2 span:nth-child(-n+2) { background: #f59e0b; }
+        .strength-bar.score-3 span:nth-child(-n+3) { background: #eab308; }
+        .strength-bar.score-4 span { background: var(--success); }
+
+        /* Sticky form action bar */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background: var(--light-bg);
+            border-top: 1px solid var(--border);
+            border-radius: 0 0 0.5rem 0.5rem;
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+        }
+
+        /* Delete confirmation modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1.75rem;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalPop 0.25s ease;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light);
+            color: var(--text);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent1);
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a i { width: 20px; color: var(--accent2); }
+        .footer-links a:hover { color: var(--accent1); }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .contact-info i { color: var(--accent1); width: 20px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .form-actions {
+                position: static;
+                flex-direction: column-reverse;
+            }
+
+            .form-actions .btn { width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-content {
+                min-width: 250px;
+                right: -20px;
+            }
+
+            .avatar-wrap {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============ Header ============ -->
+    <header>
+        <div class="header-container">
+            <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-icons">
+                <div class="account-dropdown">
+                    <a href="#" class="icon-link">
+                        <i class="fas fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                    <div class="dropdown-content">
+                        @auth
+                        <div class="dropdown-header">
+                            <div class="user-avatar">
+                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                            </div>
+                            <div class="user-info">
+                                <div class="user-name">{{ auth()->user()->name }}</div>
+                                <div class="user-email">{{ auth()->user()->email }}</div>
+                            </div>
+                        </div>
+
+                        <a href="{{ route('profile') }}"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-box"></i> Orders</a>
+                        <a href="#"><i class="fas fa-history"></i> Order History</a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="{{ route('profile.edit') }}"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <form action="{{ route('logout') }}" method="POST" style="margin:0">
+                            @csrf
+                            <button type="submit" style="all:unset; display:flex; align-items:center; width:100%; cursor:pointer; padding:14px 25px; border-radius:10px; color:var(--accent1); font-weight:600; font-size:0.95rem;">
+                                <i class="fas fa-sign-out-alt" style="margin-right:15px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; background:rgba(193,54,8,0.1); border-radius:8px; padding:5px; color:var(--accent1);"></i>
+                                Sign Out
+                            </button>
+                        </form>
+                        @else
+                        <a href="{{ route('login') }}" style="background-color: var(--primary); justify-content:center;">Sign In</a>
+                        @endauth
+                    </div>
+                </div>
+
+                <a href="#" class="icon-link">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                </a>
+
+                <a href="{{ route('cart') }}" class="icon-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ Main: Edit Profile ============ -->
+    <div class="min-h-screen bg-gray-50">
+        <!-- Page Header -->
+        <div class="bg-white py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <nav class="flex items-center text-sm text-gray-500 mb-3" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}" class="hover:text-orange-600">Home</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <a href="{{ route('profile') }}" class="hover:text-orange-600">Profile</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <span class="text-gray-900 font-medium">Edit</span>
+                </nav>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Edit Profile</h1>
+                        <p class="text-gray-500 mt-1 text-sm sm:text-base">
+                            Keep your personal information up to date to get the best experience.
+                        </p>
+                    </div>
+                    <a href="{{ route('profile') }}" class="btn btn-ghost self-start sm:self-auto">
+                        <i class="fas fa-arrow-left"></i> Back to Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+
+                <!-- Sidebar -->
+                <div class="w-full lg:w-1/4">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Account Settings</h2>
+                        </div>
+                        <nav class="p-2">
+                            <a href="{{ route('profile') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition">
+                                <i class="fas fa-user-circle mr-3 w-5 text-center"></i> Profile Overview
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-credit-card mr-3 w-5 text-center"></i> Payment Methods
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-box mr-3 w-5 text-center"></i> My Orders
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-heart mr-3 w-5 text-center"></i> Wishlist
+                            </a>
+                            <a href="{{ route('profile.edit') }}" class="flex items-center px-4 py-3 text-sm font-medium text-white rounded-md bg-orange-600 mt-1">
+                                <i class="fas fa-cog mr-3 w-5 text-center"></i> Account Settings
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-lock mr-3 w-5 text-center"></i> Security
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-bell mr-3 w-5 text-center"></i> Notifications
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-red-700 hover:text-red-800 hover:bg-red-50 rounded-md mt-1 transition">
+                                <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i> Sign Out
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Profile Completeness</h2>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Progress</span>
+                                <span class="text-sm font-semibold text-orange-600" id="profilePercent">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                                <div id="profileBar" class="bg-orange-600 h-2 rounded-full transition-all" style="width:75%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-3">
+                                Complete your profile to unlock faster checkout and personalized recommendations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form column -->
+                <div class="w-full lg:w-3/4">
+
+                    {{-- Success / error flash --}}
+                    @if(session('status'))
+                        <div class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    <form id="editProfileForm" action="{{ route('profile.update') }}" method="POST"
+                          enctype="multipart/form-data" novalidate>
+                        @csrf
+                        @method('PUT')
+
+                        <div class="bg-white rounded-lg shadow mb-8">
+
+                            <!-- Card header -->
+                            <div class="p-6 border-b border-gray-200">
+                                <h2 class="text-lg font-medium text-gray-900">Edit Profile</h2>
+                                <p class="text-sm text-gray-500 mt-1">
+                                    Update your personal details, address and security settings.
+                                </p>
+                            </div>
+
+                            <!-- Avatar uploader -->
+                            <div class="p-6 border-b border-gray-200 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                                <div class="avatar-wrap">
+                                    <img id="avatarPreview"
+                                         src="{{ $u->avatar_url ?? 'https://ui-avatars.com/api/?name=' . urlencode($u->name ?? 'John Doe') . '&background=C13608&color=fff&size=192' }}"
+                                         alt="Profile photo">
+                                    <label for="avatarInput" class="avatar-edit" title="Change photo">
+                                        <i class="fas fa-camera"></i>
+                                    </label>
+                                    <input type="file" id="avatarInput" name="avatar"
+                                           accept="image/png,image/jpeg,image/gif" class="hidden">
+                                </div>
+
+                                <div class="text-center sm:text-left">
+                                    <h3 class="text-sm font-semibold text-gray-900">Profile Photo</h3>
+                                    <p class="text-sm text-gray-500 mt-1">JPG, PNG or GIF. Maximum size 2 MB.</p>
+                                    <div class="flex flex-wrap justify-center sm:justify-start gap-3 mt-3">
+                                        <label for="avatarInput" class="btn btn-ghost">
+                                            <i class="fas fa-upload"></i> Upload New
+                                        </label>
+                                        <button type="button" id="removeAvatar" class="btn btn-danger-ghost">
+                                            <i class="fas fa-trash-alt"></i> Remove
+                                        </button>
+                                    </div>
+                                    @error('avatar')
+                                        <p class="field-error justify-center sm:justify-start mt-2">
+                                            <i class="fas fa-exclamation-circle"></i>{{ $message }}
+                                        </p>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <!-- Tabs -->
+                            <div class="border-b border-gray-200 px-2 sm:px-4">
+                                <nav class="flex gap-1 -mb-px overflow-x-auto" role="tablist" aria-label="Profile sections">
+                                    <button type="button" class="tab-btn active" data-tab="personal" role="tab" aria-selected="true">
+                                        <i class="fas fa-user"></i> Personal Info
+                                    </button>
+                                    <button type="button" class="tab-btn" data-tab="address" role="tab" aria-selected="false">
+                                        <i class="fas fa-map-marker-alt"></i> Address
+                                    </button>
+                                    <button type="button" class="tab-btn" data-tab="security" role="tab" aria-selected="false">
+                                        <i class="fas fa-lock"></i> Security
+                                    </button>
+                                </nav>
+                            </div>
+
+                            <!-- Panels -->
+                            <div class="p-6">
+
+                                <!-- ============ PERSONAL INFO ============ -->
+                                <div class="tab-panel active" data-panel="personal" role="tabpanel">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                                        <div>
+                                            <label class="form-label" for="firstName">First Name <span class="req">*</span></label>
+                                            <input type="text" id="firstName" name="first_name"
+                                                   class="form-input @error('first_name') is-invalid @enderror"
+                                                   value="{{ old('first_name', $u->first_name ?? 'John') }}"
+                                                   autocomplete="given-name" required>
+                                            @error('first_name')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="lastName">Last Name <span class="req">*</span></label>
+                                            <input type="text" id="lastName" name="last_name"
+                                                   class="form-input @error('last_name') is-invalid @enderror"
+                                                   value="{{ old('last_name', $u->last_name ?? 'Doe') }}"
+                                                   autocomplete="family-name" required>
+                                            @error('last_name')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+                                            <input type="email" id="email" name="email"
+                                                   class="form-input @error('email') is-invalid @enderror"
+                                                   value="{{ old('email', $u->email ?? 'john.doe@example.com') }}"
+                                                   autocomplete="email" required>
+                                            @error('email')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="phone">Phone Number</label>
+                                            <input type="tel" id="phone" name="phone"
+                                                   class="form-input @error('phone') is-invalid @enderror"
+                                                   value="{{ old('phone', $u->phone ?? '(123) 456-7890') }}"
+                                                   autocomplete="tel" placeholder="(123) 456-7890">
+                                            @error('phone')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="dob">Date of Birth</label>
+                                            <input type="date" id="dob" name="date_of_birth"
+                                                   class="form-input @error('date_of_birth') is-invalid @enderror"
+                                                   value="{{ old('date_of_birth', $u->date_of_birth ?? '') }}">
+                                            @error('date_of_birth')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="gender">Gender</label>
+                                            <select id="gender" name="gender"
+                                                    class="form-select @error('gender') is-invalid @enderror">
+                                                <option value="">Prefer not to say</option>
+                                                <option value="male"   @selected(old('gender', $u->gender ?? '') === 'male')>Male</option>
+                                                <option value="female" @selected(old('gender', $u->gender ?? '') === 'female')>Female</option>
+                                                <option value="other"  @selected(old('gender', $u->gender ?? '') === 'other')>Other</option>
+                                            </select>
+                                            @error('gender')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div class="md:col-span-2">
+                                            <label class="form-label" for="bio">
+                                                Bio
+                                                <span class="text-xs font-normal text-gray-400 float-right">
+                                                    <span id="bioCount">0</span>/300
+                                                </span>
+                                            </label>
+                                            <textarea id="bio" name="bio" maxlength="300"
+                                                      class="form-textarea @error('bio') is-invalid @enderror"
+                                                      placeholder="Tell us a little about yourself…">{{ old('bio', $u->bio ?? '') }}</textarea>
+                                            @error('bio')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- ============ ADDRESS ============ -->
+                                <div class="tab-panel" data-panel="address" role="tabpanel">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                                        <div class="md:col-span-2">
+                                            <label class="form-label" for="address1">Address Line 1 <span class="req">*</span></label>
+                                            <input type="text" id="address1" name="address_line_1"
+                                                   class="form-input @error('address_line_1') is-invalid @enderror"
+                                                   value="{{ old('address_line_1', $u->address_line_1 ?? '123 Main Street, Apt 4B') }}"
+                                                   autocomplete="address-line1" required>
+                                            @error('address_line_1')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div class="md:col-span-2">
+                                            <label class="form-label" for="address2">Address Line 2</label>
+                                            <input type="text" id="address2" name="address_line_2"
+                                                   class="form-input"
+                                                   value="{{ old('address_line_2', $u->address_line_2 ?? '') }}"
+                                                   autocomplete="address-line2" placeholder="Apartment, suite, unit (optional)">
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="city">City <span class="req">*</span></label>
+                                            <input type="text" id="city" name="city"
+                                                   class="form-input @error('city') is-invalid @enderror"
+                                                   value="{{ old('city', $u->city ?? 'New York') }}"
+                                                   autocomplete="address-level2" required>
+                                            @error('city')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="state">State / Province</label>
+                                            <input type="text" id="state" name="state"
+                                                   class="form-input"
+                                                   value="{{ old('state', $u->state ?? 'NY') }}"
+                                                   autocomplete="address-level1">
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="postal">Postal / ZIP Code <span class="req">*</span></label>
+                                            <input type="text" id="postal" name="postal_code"
+                                                   class="form-input @error('postal_code') is-invalid @enderror"
+                                                   value="{{ old('postal_code', $u->postal_code ?? '10001') }}"
+                                                   autocomplete="postal-code" required>
+                                            @error('postal_code')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="country">Country <span class="req">*</span></label>
+                                            <select id="country" name="country"
+                                                    class="form-select @error('country') is-invalid @enderror"
+                                                    autocomplete="country-name" required>
+                                                <option value="US" @selected(old('country', $u->country ?? 'US') === 'US')>United States</option>
+                                                <option value="CA" @selected(old('country', $u->country ?? '') === 'CA')>Canada</option>
+                                                <option value="GB" @selected(old('country', $u->country ?? '') === 'GB')>United Kingdom</option>
+                                                <option value="AU" @selected(old('country', $u->country ?? '') === 'AU')>Australia</option>
+                                                <option value="NG" @selected(old('country', $u->country ?? '') === 'NG')>Nigeria</option>
+                                                <option value="GH" @selected(old('country', $u->country ?? '') === 'GH')>Ghana</option>
+                                                <option value="KE" @selected(old('country', $u->country ?? '') === 'KE')>Kenya</option>
+                                                <option value="ZA" @selected(old('country', $u->country ?? '') === 'ZA')>South Africa</option>
+                                            </select>
+                                            @error('country')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div class="md:col-span-2">
+                                            <label class="switch-row" for="defaultAddress">
+                                                <span>
+                                                    <span class="block text-sm font-medium text-gray-900">Set as primary address</span>
+                                                    <span class="block text-sm text-gray-500">Used by default at checkout.</span>
+                                                </span>
+                                                <span class="switch">
+                                                    <input type="checkbox" id="defaultAddress" name="is_primary_address" value="1"
+                                                           @checked(old('is_primary_address', $u->is_primary_address ?? true))>
+                                                    <span class="slider"></span>
+                                                </span>
+                                            </label>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <!-- ============ SECURITY ============ -->
+                                <div class="tab-panel" data-panel="security" role="tabpanel">
+
+                                    <div class="mb-6">
+                                        <h3 class="text-sm font-semibold text-gray-900 mb-1">Change Password</h3>
+                                        <p class="text-sm text-gray-500">Leave the fields blank if you don't want to change it.</p>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                                        <div class="md:col-span-2">
+                                            <label class="form-label" for="currentPassword">Current Password</label>
+                                            <div class="input-group">
+                                                <input type="password" id="currentPassword" name="current_password"
+                                                       class="form-input @error('current_password') is-invalid @enderror"
+                                                       autocomplete="current-password" placeholder="••••••••">
+                                                <button type="button" class="input-toggle" data-target="currentPassword" aria-label="Show password">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            @error('current_password')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="newPassword">New Password</label>
+                                            <div class="input-group">
+                                                <input type="password" id="newPassword" name="password"
+                                                       class="form-input @error('password') is-invalid @enderror"
+                                                       autocomplete="new-password" placeholder="••••••••">
+                                                <button type="button" class="input-toggle" data-target="newPassword" aria-label="Show password">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <div class="strength-bar" id="strengthBar">
+                                                <span></span><span></span><span></span><span></span>
+                                            </div>
+                                            <p class="field-hint" id="strengthText">Use 8+ characters with letters, numbers &amp; symbols.</p>
+                                            @error('password')
+                                                <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="confirmPassword">Confirm New Password</label>
+                                            <div class="input-group">
+                                                <input type="password" id="confirmPassword" name="password_confirmation"
+                                                       class="form-input" autocomplete="new-password" placeholder="••••••••">
+                                                <button type="button" class="input-toggle" data-target="confirmPassword" aria-label="Show password">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <p class="field-error hidden" id="matchError">
+                                                <i class="fas fa-exclamation-circle"></i> Passwords do not match.
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="border-t border-gray-200 mt-8 pt-6 space-y-4">
+                                        <h3 class="text-sm font-semibold text-gray-900">Login &amp; Alerts</h3>
+
+                                        <label class="switch-row" for="twoFactor">
+                                            <span>
+                                                <span class="block text-sm font-medium text-gray-900">Two-Factor Authentication</span>
+                                                <span class="block text-sm text-gray-500">Add an extra layer of security to your account.</span>
+                                            </span>
+                                            <span class="switch">
+                                                <input type="checkbox" id="twoFactor" name="two_factor_enabled" value="1"
+                                                       @checked(old('two_factor_enabled', $u->two_factor_enabled ?? false))>
+                                                <span class="slider"></span>
+                                            </span>
+                                        </label>
+
+                                        <label class="switch-row" for="loginAlerts">
+                                            <span>
+                                                <span class="block text-sm font-medium text-gray-900">Login Alerts</span>
+                                                <span class="block text-sm text-gray-500">Email me when a new device signs in.</span>
+                                            </span>
+                                            <span class="switch">
+                                                <input type="checkbox" id="loginAlerts" name="login_alerts" value="1"
+                                                       @checked(old('login_alerts', $u->login_alerts ?? true))>
+                                                <span class="slider"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Sticky action bar -->
+                            <div class="form-actions">
+                                <a href="{{ route('profile') }}" class="btn btn-ghost">Cancel</a>
+                                <button type="submit" class="btn btn-primary" id="saveBtn">
+                                    <i class="fas fa-check"></i> Save Changes
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Danger zone (separate form — never nest forms) -->
+                    <div class="bg-white rounded-lg shadow border border-red-200">
+                        <div class="p-4 border-b border-red-100">
+                            <h2 class="text-lg font-medium text-red-700">Danger Zone</h2>
+                        </div>
+                        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">Delete Account</p>
+                                <p class="text-sm text-gray-500 mt-1">
+                                    Permanently remove your account and all associated data. This cannot be undone.
+                                </p>
+                            </div>
+                            <button type="button" id="deleteAccountBtn"
+                                    class="btn btn-danger-ghost whitespace-nowrap">
+                                <i class="fas fa-trash-alt"></i> Delete Account
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete confirmation modal -->
+    <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-box">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                </div>
+                <div>
+                    <h3 id="deleteModalTitle" class="text-lg font-semibold text-gray-900">Delete your account?</h3>
+                    <p class="text-sm text-gray-500 mt-2">
+                        This action is permanent. All of your orders, addresses and preferences will be removed.
+                        Type <strong>DELETE</strong> to confirm.
+                    </p>
+                </div>
+            </div>
+            <input type="text" id="deleteConfirmInput" class="form-input mt-4" placeholder="Type DELETE to confirm" autocomplete="off">
+            <div class="flex justify-end gap-3 mt-5">
+                <button type="button" class="btn btn-ghost" id="cancelDelete">Cancel</button>
+                <form action="{{ route('profile.destroy') }}" method="POST" style="margin:0" id="deleteForm">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-primary" id="confirmDelete" style="background:#dc2626; box-shadow:0 4px 14px rgba(220,38,38,0.25);" disabled>
+                        <i class="fas fa-trash-alt"></i> Delete Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Footer ============ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Information</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Terms &amp; Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Returns &amp; Exchanges</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 1234 Shopping Street, Retail City</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@mart.com</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 ProMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ Scripts ============ -->
+    <script>
+        /* ---------- Account dropdown (from original) ---------- */
+        const account = document.querySelector('.account-dropdown');
+        const accountDrop = document.querySelector('.dropdown-content');
+
+        if (account && accountDrop) {
+            account.addEventListener('click', function (e) {
+                e.stopPropagation();
+                accountDrop.classList.toggle('dropdown-content-clicked');
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!account.contains(event.target) && !accountDrop.contains(event.target)) {
+                    accountDrop.classList.remove('dropdown-content-clicked');
+                }
+            });
+        }
+
+        /* ---------- Tab switching ---------- */
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels  = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+
+                tabButtons.forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+                });
+
+                tabPanels.forEach(p => {
+                    p.classList.toggle('active', p.dataset.panel === target);
+                });
+            });
+        });
+
+        /* ---------- Avatar upload / preview ---------- */
+        const avatarInput   = document.getElementById('avatarInput');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const removeAvatar  = document.getElementById('removeAvatar');
+        const MAX_AVATAR_SIZE = 2 * 1024 * 1024; // 2 MB
+
+        avatarInput?.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                alert('Please choose a valid image file.');
+                this.value = '';
+                return;
+            }
+            if (file.size > MAX_AVATAR_SIZE) {
+                alert('Image must be smaller than 2 MB.');
+                this.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = e => { avatarPreview.src = e.target.result; };
+            reader.readAsDataURL(file);
+        });
+
+        removeAvatar?.addEventListener('click', function () {
+            avatarPreview.src =
+                'https://ui-avatars.com/api/?name=' +
+                encodeURIComponent('{{ $u->name ?? 'John Doe' }}') +
+                '&background=C13608&color=fff&size=192';
+            avatarInput.value = '';
+        });
+
+        /* ---------- Bio character counter ---------- */
+        const bio       = document.getElementById('bio');
+        const bioCount  = document.getElementById('bioCount');
+
+        function updateBioCount() {
+            if (!bio || !bioCount) return;
+            bioCount.textContent = bio.value.length;
+            bioCount.style.color = bio.value.length > 280 ? '#dc2626' : '';
+        }
+        if (bio) {
+            updateBioCount();
+            bio.addEventListener('input', updateBioCount);
+        }
+
+        /* ---------- Password visibility toggles ---------- */
+        document.querySelectorAll('.input-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.target);
+                if (!input) return;
+
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.innerHTML = show
+                    ? '<i class="fas fa-eye-slash"></i>'
+                    : '<i class="fas fa-eye"></i>';
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            });
+        });
+
+        /* ---------- Password strength meter ---------- */
+        const newPass   = document.getElementById('newPassword');
+        const strengthBar  = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        function scorePassword(pwd) {
+            let score = 0;
+            if (pwd.length >= 8) score++;
+            if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score++;
+            if (/\d/.test(pwd)) score++;
+            if (/[^A-Za-z0-9]/.test(pwd)) score++;
+            return pwd ? Math.max(1, score) : 0;
+        }
+
+        newPass?.addEventListener('input', () => {
+            const pwd   = newPass.value;
+            const score = scorePassword(pwd);
+            const labels = [
+                'Use 8+ characters with letters, numbers & symbols.',
+                'Weak password',
+                'Fair password',
+                'Good password',
+                'Strong password'
+            ];
+            strengthBar.classList.remove('score-1','score-2','score-3','score-4');
+            if (score > 0) strengthBar.classList.add('score-' + score);
+            strengthText.textContent = labels[score];
+            strengthText.style.color = score >= 3 ? '#16a34a' : (score === 0 ? '' : '#dc2626');
+        });
+
+        /* ---------- Password confirmation match ---------- */
+        const confirmPass  = document.getElementById('confirmPassword');
+        const matchError   = document.getElementById('matchError');
+        const saveBtn      = document.getElementById('saveBtn');
+
+        function checkMatch() {
+            if (!confirmPass || !newPass) return true;
+            const bothEmpty = !newPass.value && !confirmPass.value;
+            const matches   = newPass.value === confirmPass.value;
+
+            if (bothEmpty) {
+                matchError.classList.add('hidden');
+                return true;
+            }
+
+            matchError.classList.toggle('hidden', matches);
+            if (!matches) matchError.classList.remove('hidden');
+            return matches;
+        }
+
+        confirmPass?.addEventListener('input', checkMatch);
+        newPass?.addEventListener('input', checkMatch);
+
+        /* ---------- Prevent losing unsaved changes ---------- */
+        const form = document.getElementById('editProfileForm');
+        let dirty = false;
+
+        form?.addEventListener('input', () => { dirty = true; });
+        form?.addEventListener('change', () => { dirty = true; });
+
+        form?.addEventListener('submit', function (e) {
+            if (!checkMatch()) {
+                e.preventDefault();
+                // Show the security tab so the user can see the error
+                document.querySelector('.tab-btn[data-tab="security"]')?.click();
+                confirmPass?.focus();
+                return;
+            }
+            dirty = false;
+        });
+
+        window.addEventListener('beforeunload', function (e) {
+            if (dirty) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        /* ---------- Delete account modal ---------- */
+        const deleteModal     = document.getElementById('deleteModal');
+        const deleteAccountBtn= document.getElementById('deleteAccountBtn');
+        const cancelDelete    = document.getElementById('cancelDelete');
+        const confirmDelete   = document.getElementById('confirmDelete');
+        const deleteConfirmInput = document.getElementById('deleteConfirmInput');
+
+        function openDeleteModal() {
+            deleteModal.classList.add('open');
+            deleteConfirmInput.value = '';
+            confirmDelete.disabled = true;
+            deleteConfirmInput.focus();
+        }
+
+        function closeDeleteModal() {
+            deleteModal.classList.remove('open');
+        }
+
+        deleteAccountBtn?.addEventListener('click', openDeleteModal);
+        cancelDelete?.addEventListener('click', closeDeleteModal);
+
+        deleteModal?.addEventListener('click', e => {
+            if (e.target === deleteModal) closeDeleteModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && deleteModal?.classList.contains('open')) {
+                closeDeleteModal();
+            }
+        });
+
+        deleteConfirmInput?.addEventListener('input', function () {
+            confirmDelete.disabled = this.value.trim() !== 'DELETE';
+        });
+
+        /* ---------- Profile completeness (simple live estimate) ---------- */
+        function updateProfilePercent() {
+            const required = ['firstName','lastName','email','phone','bio','address1','city','postal'];
+            let filled = 0;
+            required.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value && el.value.trim() !== '') filled++;
+            });
+            const pct = Math.round((filled / required.length) * 100);
+            const bar = document.getElementById('profileBar');
+            const label = document.getElementById('profilePercent');
+            if (bar) bar.style.width = pct + '%';
+            if (label) label.textContent = pct + '%';
+        }
+
+        document.querySelectorAll('#editProfileForm input, #editProfileForm textarea').forEach(el => {
+            el.addEventListener('input', updateProfilePercent);
+        });
+        updateProfilePercent();
+    </script>
+</body>
+</html>

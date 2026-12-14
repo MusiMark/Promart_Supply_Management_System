@@ -2,12 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\ProfileController;
 
 
 //Login
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+Route::get('/login', [LoginController::class , 'index' ] )->name('login');
 
 // Handle login submission
 Route::post('/login', [LoginController::class , 'authenticate' ] );
@@ -26,38 +28,42 @@ Route::get('/', function () {
 })->name('home');
 
 //Products Page
-Route::get('/products/{category}/{sub_category}', [App\Http\Controllers\ProductController::class, 'index']);
-Route::get('/products/{category}', [App\Http\Controllers\ProductController::class, 'index2']);
-Route::get('/products/{category}/{sub_category}/{product_id}', [App\Http\Controllers\ProductController::class, 'productDetails'])->name('products.show');
+Route::get('/products/{category}/{sub_category}', [ProductController::class, 'index']);
+Route::get('/products/{category}', [ProductController::class, 'index2']);
+Route::get('/products/{category}/{sub_category}/{product_id}', [ProductController::class, 'productDetails'])->name('products.show');
 
 //Search
-Route::get('/search', [App\Http\Controllers\ProductController::class, 'search'])->name('products.search');
-Route::get('/autocomplete', [App\Http\Controllers\ProductController::class, 'autocomplete'])->name('products.autocomplete');
+Route::get('/search', [ProductController::class, 'search'])->name('products.search');
+Route::get('/autocomplete', [ProductController::class, 'autocomplete'])->name('products.autocomplete');
 
 
 //Cart Page
-Route::get('/cart', [App\Http\Controllers\CartController::class, 'index'])->name('cart');
-Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'add'])->name('cart.add');
-Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'update'])->name('cart.update');
-Route::post('/cart/remove', [App\Http\Controllers\CartController::class, 'remove'])->name('cart.remove');
-Route::get('/cart/count', [App\Http\Controllers\CartController::class, 'cartCount'])->name('cart.count');
+Route::get('/cart', [CartController::class, 'index'])->name('cart');
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
+Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
+Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
+Route::get('/cart/count', [CartController::class, 'cartCount'])->name('cart.count');
 
 //Checkout
-Route::get('/cart/checkout', [App\Http\Controllers\CartController::class, 'checkoutIndex'])->name('checkout');
-Route::post('/cart/checkout/process', [App\Http\Controllers\CartController::class, 'checkoutProcess'])->name('checkout.process');
+Route::get('/cart/checkout', [CartController::class, 'checkoutIndex'])->name('checkout');
+Route::post('/cart/checkout/process', [CartController::class, 'checkoutProcess'])->name('checkout.process');
 Route::get('/cart/confirmation', function () { return view('customer.confirmation');})->name('confirmation');
 
 //Paymeny Gateway
-Route::get('/payment', [App\Http\Controllers\CartController::class, 'paymentGatewayView'])->name('payment');
-Route::post('/payment/process', [App\Http\Controllers\CartController::class, 'paymentGatewayProcess'])->name('paymentProcess');
+Route::get('/payment', [CartController::class, 'paymentGatewayView'])->name('payment');
+Route::post('/payment/process', [CartController::class, 'paymentGatewayProcess'])->name('paymentProcess');
 
 //Profile
-Route::get('/profile', function () {
-    return view('customer.profile');
-})->name('profile');
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+Route::get('/profile/edit', [ProfileController::class, 'editProfile'])->name('profile.edit');
+Route::post('/profile/edit/save', [ProfileController::class, 'saveProfile'])->name('profile.save');
+Route::post('/profile/address/get', [ProfileController::class, 'getAddress'])->name('profile.address.get');
+Route::post('/profile/address/add', [ProfileController::class, 'addAddress'])->name('profile.address.add');
+Route::post('/profile/address/update', [ProfileController::class, 'updateAddress'])->name('profile.address.update');
+Route::post('/profile/address/delete', [ProfileController::class, 'deleteAddress'])->name('profile.address.delete');
 
-Route::get('/wishlist', [App\Http\Controllers\WishlistController::class, 'index'])->name('wishlist.index');
-
-Route::post('/wishlist/{productId}', [App\Http\Controllers\WishlistController::class, 'toggle'])
+//Wishlist
+Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+Route::post('/wishlist/{productId}', [WishlistController::class, 'toggle'])
     ->whereNumber('productId')
     ->name('wishlist.toggle');

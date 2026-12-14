@@ -3,9 +3,12 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use AddressInfo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Functions\Randomizer;
 
 class User extends Authenticatable
 {
@@ -49,5 +52,33 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (User $user) {
+            if (empty($user->id)) {
+                $user->id = Randomizer::generateID('CUS');
+            }
+        });
+    }
+
+    protected function getInitialsAttribute(): string
+    {
+        return collect(explode(' ', $this->name))
+        ->filter()
+        ->map(fn($name) => strtoupper(substr($name, 0, 1)))
+        ->take(2)
+        ->implode('');
+    }
+
+    public function customer()
+    {
+        return $this->hasOne(Customer::class, 'id', 'id');
+    }
+
+    public function addresses()
+    {
+        return $this->hasMany(Address::class, 'user_id', 'id');
     }
 }

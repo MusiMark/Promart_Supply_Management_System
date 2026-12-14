@@ -58,11 +58,7 @@
     <!-- Logo Section Above the Card -->
     <div class=" z-10 text-center animate-fade-in-down">
         <div class="inline-flex items-center justify-center mb-4 p-3">
-          
-                <h1 class="text-6xl font-bold text-primary" style="font-family: 'Informal Roman', 'Montserrat', sans-serif;">
-                    Pro<span class="text-accent1">Mart</span>
-                </h1>
-            
+            <img class="w-[200px]" src="{{ asset('storage/logo/logo.svg') }}" alt="ProMart logo">
         </div>
     </div>
     
@@ -128,7 +124,9 @@
                         <i class="fas fa-unlock-alt mr-2"></i> Sign In
                     </button>
                     
-                    <div class="relative flex items-center my-6">
+                    {{-- "Sign in with" options --}}
+
+                    {{-- <div class="relative flex items-center my-6">
                         <div class="flex-grow border-t border-gray-200"></div>
                         <span class="flex-shrink mx-4 text-gray-500 text-sm">Or continue with</span>
                         <div class="flex-grow border-t border-gray-200"></div>
@@ -144,7 +142,7 @@
                         <button class="py-3.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 transition flex items-center justify-center shadow-sm hover:shadow-md">
                             <i class="fab fa-apple text-gray-800 text-xl"></i>
                         </button>
-                    </div>
+                    </div> --}}
                     
                     <p class="text-center text-gray-600 text-sm mt-6">
                         Don't have an account? 

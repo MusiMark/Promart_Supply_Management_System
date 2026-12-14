@@ -56,19 +56,8 @@
             align-items: center;
         }
 
-        .logo {
-            font-size: 2.3rem;
-            font-weight: 700;
-            color: var(--accent1);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            font-family: 'Informal Roman', 'Montserrat', sans-serif;
-        }
-
-        .logo span {
-            color: var(--primary);
-            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        .logo img {
+            width: 150px;
         }
 
         .search-bar {
@@ -259,8 +248,8 @@
         }
         
         .user-avatar {
-            width: 50px;
-            height: 50px;
+            width: clamp(2.5rem, 8vw, 3.75rem);
+            aspect-ratio: 1 / 1;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--accent3), var(--accent1));
             display: flex;
@@ -269,6 +258,13 @@
             color: white;
             font-size: 1.5rem;
             font-weight: 600;
+        }
+
+        img.user-avatar {
+            width: clamp(2.5rem, 8vw, 3.75rem);
+            aspect-ratio: 1 / 1; 
+            object-fit: cover;
+            border-radius: 50%;
         }
         
         .user-info {
@@ -286,7 +282,8 @@
             color: var(--text-light);
         }
         
-        .dropdown-content a {
+        .dropdown-content a,
+        .dropdown-content button {
             color: var(--text);
             padding: 14px 25px;
             border-radius: 10px;
@@ -297,9 +294,11 @@
             font-size: 0.95rem;
             position: relative;
             overflow: hidden;
+            width: 100%;
         }
-        
-        .dropdown-content a::before {
+
+        .dropdown-content a::before,
+        .dropdown-content button::before {
             content: '';
             position: absolute;
             top: 0;
@@ -309,18 +308,21 @@
             background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
             transition: 0.5s;
         }
-        
-        .dropdown-content a:hover::before {
+
+        .dropdown-content a:hover::before,
+        .dropdown-content button:hover::before {
             left: 100%;
         }
-        
-        .dropdown-content a:hover {
+
+        .dropdown-content a:hover,
+        .dropdown-content button:hover {
             background-color: rgba(255, 192, 0, 0.08);
             color: var(--accent1);
             padding-left: 30px;
         }
-        
-        .dropdown-content a i {
+
+        .dropdown-content a i,
+        .dropdown-content button i {
             margin-right: 15px;
             width: 24px;
             height: 24px;
@@ -333,8 +335,9 @@
             color: var(--accent1);
             transition: all 0.3s ease;
         }
-        
-        .dropdown-content a:hover i {
+
+        .dropdown-content a:hover i,
+        .dropdown-content button:hover i {
             background: var(--accent1);
             color: white;
             transform: scale(1.1);
@@ -559,21 +562,23 @@
 
 <body>
     @include('components.toast', ['topcss' => 'top-[90px]'])
+    {{-- Toast trigger with a delay --}}
     @if(session('toast'))
-        <script>
+    <script>
+        window.addEventListener('load', () => {
             window.dispatchEvent(new CustomEvent('toast', {
-                detail: {
-                    type: "{{ session('toast.type') }}",
-                    message: "{{ session('toast.message') }}"
-                }
+                detail: {{ \Illuminate\Support\Js::from(session('toast')) }}
             }));
-        </script>
+        }, { once: true });
+    </script>
     @endif
 
     <!-- Header with Navigation -->
     <header>
         <div class="header-container">
-            <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+            <a href="{{ route('home') }}" class="logo">
+                <img src="{{ asset('storage/logo/logo.svg') }}" alt="ProMart logo">
+            </a>
 
             <!--Search Bar-->
             <form id="search-form" action="{{ route('products.search') }}" method="GET" style="flex: 0 0 45%;">
@@ -600,7 +605,12 @@
                     <div class="dropdown-content">
                         @if(Auth::check())
                         <div class="dropdown-header">
-                            <div class="user-avatar">JD</div>
+                            @if (Auth::user()->profile)
+                                <img class="user-avatar" src=" {{ asset(Auth::user()->profile)}}" alt="Profile Image">
+                            @else
+                            <div class="user-avatar">{{ Auth::user()->initials }}</div>
+                            @endif
+
                             <div class="user-info">
                                 <div class="user-name">{{ Auth::user()->name }}</div>
                                 <div class="user-email">{{ Auth::user()->email }}</div>
@@ -617,8 +627,13 @@
                         <a href="#"><i class="fas fa-bell"></i> Notifications</a>
                                                 
                         <div class="dropdown-divider"></div>
-                        
-                        <a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" style="color: var(--accent1); font-weight: 600;">
+                                <i class="fas fa-sign-out-alt"></i> Sign Out
+                            </button>
+                        </form>
                         @else
                         <a href="{{ route('login') }}" style="background-color: var(--primary)"> Sign In</a>
                         @endif

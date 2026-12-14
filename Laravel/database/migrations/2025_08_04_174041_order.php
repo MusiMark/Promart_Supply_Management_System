@@ -16,7 +16,7 @@ return new class extends Migration
             $table->char('user_id', 20);
             $table->enum('status', ['pending','cancelled','delivered']);
             $table->double('amount');
-            $table->timestamp('delivery_date')->nullable();
+            $table->dateTime('delivery_date')->useCurrent();
             $table->enum('payment_method', ['credit_card','mobile_money','cash_on_delivery']);
             $table->string('shipping_address');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

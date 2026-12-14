@@ -188,7 +188,7 @@ class ProductController extends Controller
                 $exists = collect(session('wishlist', []))->contains((int) $product_id);
             }
             
-            return view('customer.productDetails' , [
+            return view('customer.product-details' , [
                 'product' => $product,
                 'sub_category' => $table1->sub_category,
                 'category' =>  $table1->category,

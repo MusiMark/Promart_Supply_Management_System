@@ -58,19 +58,8 @@
             align-items: center;
         }
 
-        .logo {
-            font-size: 2.3rem;
-            font-weight: 700;
-            color: var(--accent1);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            font-family: 'Informal Roman', 'Montserrat', sans-serif;
-        }
-
-        .logo span {
-            color: var(--primary);
-            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        .logo img {
+            width: 150px;
         }
 
         .search-bar {
@@ -260,8 +249,8 @@
         }
 
         .user-avatar {
-            width: 50px;
-            height: 50px;
+            width: clamp(2.5rem, 8vw, 3.75rem);
+            aspect-ratio: 1 / 1;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--accent3), var(--accent1));
             display: flex;
@@ -270,6 +259,13 @@
             color: white;
             font-size: 1.5rem;
             font-weight: 600;
+        }
+
+        img.user-avatar {
+            width: clamp(2.5rem, 8vw, 3.75rem);
+            aspect-ratio: 1 / 1; 
+            object-fit: cover;
+            border-radius: 50%;
         }
 
         .user-info {
@@ -299,9 +295,6 @@
             font-size: 0.95rem;
             position: relative;
             overflow: hidden;
-        }
-
-        .dropdown-content button {
             width: 100%;
         }
 
@@ -1179,18 +1172,19 @@
     @include('components.toast')
     @if(session('toast'))
     <script>
-        window.dispatchEvent(new CustomEvent('toast', {
-                detail: {
-                    type: "{{ session('toast.type') }}",
-                    message: "{{ session('toast.message') }}"
-                }
+        window.addEventListener('load', () => {
+            window.dispatchEvent(new CustomEvent('toast', {
+                detail: {{ \Illuminate\Support\Js::from(session('toast')) }}
             }));
+        }, { once: true });
     </script>
     @endif
     <!-- Header with Navigation -->
     <header>
         <div class="header-container">
-            <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+            <a href="{{ route('home') }}" class="logo">
+                <img src="{{ asset('storage/logo/logo.svg') }}" alt="ProMart logo">
+            </a>
 
             <!--Search Bar-->
             <form id="search-form" action="{{ route('products.search') }}" method="GET" style="flex: 0 0 45%;">
@@ -1218,7 +1212,12 @@
                     <div class="dropdown-content">
                         @if(Auth::check())
                         <div class="dropdown-header">
-                            <div class="user-avatar">JD</div>
+                            @if (Auth::user()->profile)
+                                <img class="user-avatar" src=" {{ asset(Auth::user()->profile)}}" alt="Profile Image">
+                            @else
+                            <div class="user-avatar">{{ Auth::user()->initials }}</div>
+                            @endif
+                            
                             <div class="user-info">
                                 <div class="user-name">{{ Auth::user()->name }}</div>
                                 <div class="user-email">{{ Auth::user()->email }}</div>
@@ -1238,8 +1237,9 @@
                         <div class="dropdown-divider"></div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="sumbit" style="color: var(--accent1); font-weight: 600;"><i
-                                    class="fas fa-sign-out-alt"></i> Sign Out</button>
+                            <button type="submit" style="color: var(--accent1); font-weight: 600;">
+                                <i class="fas fa-sign-out-alt"></i> Sign Out
+                            </button>
                         </form>
 
                         @else
