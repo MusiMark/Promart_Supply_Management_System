@@ -6,6 +6,8 @@ namespace App\Models;
 
 use AddressInfo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Functions\Randomizer;
@@ -24,7 +26,6 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'id',
         'name',
         'email',
         'password',
@@ -81,4 +82,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Address::class, 'user_id', 'id');
     }
+    
+    public function paymentMethods(): HasMany
+    {
+        return $this->hasMany(PaymentMethod::class, 'user_id', 'id');
+    }
+
+    public function paymentPreference(): HasOne
+    {
+        return $this->hasOne(PaymentPreference::class, 'user_id', 'id');
+    }
+
+    public function paymentTransactions(): HasMany
+    {
+        return $this->hasMany(PaymentTransaction::class, 'user_id', 'id');
+    }    
 }

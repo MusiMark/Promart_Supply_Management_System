@@ -51,14 +51,6 @@
 
             <!-- Main Content Area -->
             <div class="w-full lg:w-3/4">
-                {{-- Success flash --}}
-                @if(session('status'))
-                    <div class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-                        <i class="fas fa-check-circle"></i>
-                        <span>{{ session('status') }}</span>
-                    </div>
-                @endif
-
                 <form id="editProfileForm" action="{{ route('profile.save') }}" method="POST" enctype="multipart/form-data" novalidate>
                     @csrf
                     <div class="mb-8 rounded-lg bg-white shadow">
@@ -152,7 +144,7 @@
                                     <div>
                                         <label class="mb-1.5 block text-[0.85rem] font-medium text-[#333]" for="dob">Date of Birth</label>
                                         <input type="date" id="dob" name="date_of_birth"
-                                            value="{{ old('date_of_birth', $userProfile->date_of_birth ?? '2000-12-11') }}"
+                                            value="{{ old('date_of_birth', $userProfile->date_of_birth ?? '') }}"
                                             class="w-full rounded-[10px] border border-[#e0e0e0] bg-white px-4 py-[0.7rem] text-[0.95rem] text-[#333] transition focus:border-[#FFC000] focus:outline-none focus:ring-[3px] focus:ring-[#FFC000]/20 @error('date_of_birth') border-[#dc2626] ring-[3px] ring-[#dc2626]/10 @enderror">
                                         @error('date_of_birth')
                                             <p class="mt-1.5 flex items-center gap-1.5 text-xs text-[#dc2626]">

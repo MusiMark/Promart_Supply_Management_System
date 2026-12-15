@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings — @yield('title', config('app.name'))</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --info: #2563eb;
+            --info-light: #eff6ff;
+            --warning: #f59e0b;
+            --warning-light: #fffbeb;
+            --purple: #7c3aed;
+            --purple-light: #f5f3ff;
+            --pink: #db2777;
+            --pink-light: #fdf2f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============ Header ============ */
+        header {
+            background-color: var(--light);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .search-bar {
+            flex: 0 0 45%;
+            display: flex;
+            background: var(--light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar:focus-within { box-shadow: 0 0 0 2px var(--primary); }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover { background: #e6ac00; }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.8rem;
+            position: relative;
+        }
+
+        .icon-link {
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover { color: var(--accent1); }
+        .icon-link i { font-size: 1.4rem; margin-bottom: 0.2rem; }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Account Dropdown */
+        .account-dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 1000;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -100px;
+            background-color: var(--light);
+            min-width: 280px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            z-index: 100;
+            padding: 20px 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .account-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-content-clicked {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-header {
+            padding: 0 25px 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info { flex: 1; }
+        .user-name { font-weight: 600; margin-bottom: 3px; color: var(--text); }
+        .user-email { font-size: 0.85rem; color: var(--text-light); }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .dropdown-content a:hover::before { left: 100%; }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 192, 0, 0.08);
+            color: var(--accent1);
+            padding-left: 30px;
+        }
+
+        .dropdown-content a i {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(193, 54, 8, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            color: var(--accent1);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover i {
+            background: var(--accent1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+            margin: 10px 0;
+        }
+
+        /* ============ Reusable ============ */
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: var(--light);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.2);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.35rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+
+        .btn-primary {
+            background: var(--accent1);
+            color: white;
+            box-shadow: 0 4px 14px rgba(193, 54, 8, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(193, 54, 8, 0.3);
+        }
+
+        .btn-ghost {
+            background: var(--light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--light-bg);
+            border-color: var(--primary);
+            color: var(--accent1);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+        }
+
+        .btn-danger:hover { background: #b91c1c; transform: translateY(-1px); }
+
+        .btn-danger:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-danger-ghost {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        .btn-danger-ghost:hover { background: var(--danger-light); border-color: var(--danger); }
+
+        .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.8rem; border-radius: 8px; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: var(--success-light); color: var(--success); }
+        .badge-warning { background: var(--warning-light); color: #b45309; }
+        .badge-danger  { background: var(--danger-light); color: var(--danger); }
+        .badge-info    { background: var(--info-light); color: var(--info); }
+        .badge-neutral { background: var(--light-bg); color: var(--text-light); }
+
+        .badge-success i, .badge-warning i, .badge-danger i, .badge-info i, .badge-neutral i { font-size: 0.55rem; }
+
+        /* ============ Page specific ============ */
+        .section-card {
+            background: var(--light);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-head {
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .section-head h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-head h2 i { color: var(--accent1); }
+        .section-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+        /* Settings search */
+        .settings-search {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .settings-search i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .settings-search input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.7rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: var(--light);
+            color: var(--text);
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .settings-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.2);
+        }
+
+        .settings-search .clear-search {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light-bg);
+            color: var(--text-light);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .settings-search .clear-search.show { display: inline-flex; }
+        .settings-search .clear-search:hover { background: var(--danger-light); color: var(--danger); }
+
+        /* Settings grid */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .settings-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            background: var(--light);
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .settings-card:hover {
+            border-color: var(--accent1);
+            box-shadow: 0 6px 20px rgba(193, 54, 8, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .settings-card:hover .settings-card-arrow { color: var(--accent1); transform: translateX(3px); }
+
+        .settings-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            background: rgba(193,54,8,0.1);
+            color: var(--accent1);
+        }
+
+        .settings-card-icon.blue   { background: var(--info-light); color: var(--info); }
+        .settings-card-icon.green  { background: var(--success-light); color: var(--success); }
+        .settings-card-icon.purple { background: var(--purple-light); color: var(--purple); }
+        .settings-card-icon.pink   { background: var(--pink-light); color: var(--pink); }
+        .settings-card-icon.red    { background: var(--danger-light); color: var(--danger); }
+
+        .settings-card-body { flex: 1; min-width: 0; }
+        .settings-card-body h3 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .settings-card-body p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.45;
+            margin-bottom: 0.55rem;
+        }
+
+        .settings-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .settings-card-arrow {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            align-self: center;
+            transition: all 0.2s;
+            margin-left: auto;
+            padding-left: 0.5rem;
+        }
+
+        /* Empty search */
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            display: none;
+        }
+
+        .no-results.show { display: block; }
+
+        .no-results-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: var(--light-bg);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .no-results h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+        .no-results p { font-size: 0.85rem; color: var(--text-light); }
+
+        /* Inline preferences block */
+        .pref-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Segmented control */
+        .segmented {
+            display: inline-flex;
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .segment {
+            padding: 0.5rem 1rem;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--text-light);
+            background: transparent;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .segment:hover { color: var(--accent1); }
+
+        .segment.active {
+            background: var(--light);
+            color: var(--accent1);
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Connected account row */
+        .connected-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .connected-row:last-child { margin-bottom: 0; }
+        .connected-row:hover { border-color: rgba(255,192,0,0.5); }
+
+        .connected-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            background: var(--light-bg);
+            color: var(--text);
+        }
+
+        .connected-icon.google   { background: #fef2f2; color: #ea4335; }
+        .connected-icon.apple    { background: #f3f4f6; color: #111827; }
+        .connected-icon.facebook { background: #eff6ff; color: #1877f2; }
+
+        .connected-info { flex: 1; min-width: 0; }
+        .connected-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .connected-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.15rem;
+        }
+
+        /* Danger zone */
+        .danger-section {
+            border: 1px solid #fecaca;
+        }
+
+        .danger-section .section-head {
+            border-bottom-color: #fecaca;
+            background: linear-gradient(to right, #fef2f2, transparent);
+        }
+
+        .danger-section .section-head h2 { color: var(--danger); }
+        .danger-section .section-head h2 i { color: var(--danger); }
+
+        .danger-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            background: var(--light);
+        }
+
+        .danger-row:last-child { margin-bottom: 0; }
+
+        .danger-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--danger-light);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .danger-info { flex: 1; min-width: 0; }
+        .danger-info h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+        .danger-info p { font-size: 0.8rem; color: var(--text-light); margin-top: 0.15rem; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #1f2937;
+            color: white;
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.88rem;
+            z-index: 3000;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90vw;
+        }
+
+        .toast.show { transform: translateY(0); }
+        .toast i { color: var(--primary); }
+        .toast.success i { color: #4ade80; }
+        .toast.error i { color: #f87171; }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1.75rem;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalPop 0.25s ease;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light);
+            color: var(--text);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent1);
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a i { width: 20px; color: var(--accent2); }
+        .footer-links a:hover { color: var(--accent1); }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .contact-info i { color: var(--accent1); width: 20px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 1rem; }
+            .search-bar { width: 100%; max-width: 500px; }
+            .connected-row, .danger-row { flex-wrap: wrap; }
+            .danger-row .btn { width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-content { min-width: 250px; right: -20px; }
+            .section-head, .section-body { padding: 1rem; }
+            .segmented { width: 100%; }
+            .segment { flex: 1; justify-content: center; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============ Header ============ -->
+    <header>
+        <div class="header-container">
+            <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-icons">
+                <div class="account-dropdown">
+                    <a href="#" class="icon-link">
+                        <i class="fas fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                    <div class="dropdown-content">
+                        @auth
+                        <div class="dropdown-header">
+                            <div class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                            <div class="user-info">
+                                <div class="user-name">{{ auth()->user()->name }}</div>
+                                <div class="user-email">{{ auth()->user()->email }}</div>
+                            </div>
+                        </div>
+                        <a href="{{ route('profile') }}"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-box"></i> Orders</a>
+                        <a href="#"><i class="fas fa-history"></i> Order History</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="{{ route('account.settings') }}"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="{{ route('security') }}"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="{{ route('notifications') }}"><i class="fas fa-bell"></i> Notifications</a>
+                        <div class="dropdown-divider"></div>
+                        <form action="{{ route('logout') }}" method="POST" style="margin:0">
+                            @csrf
+                            <button type="submit" style="all:unset; display:flex; align-items:center; width:100%; cursor:pointer; padding:14px 25px; border-radius:10px; color:var(--accent1); font-weight:600; font-size:0.95rem;">
+                                <i class="fas fa-sign-out-alt" style="margin-right:15px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; background:rgba(193,54,8,0.1); border-radius:8px; padding:5px; color:var(--accent1);"></i>
+                                Sign Out
+                            </button>
+                        </form>
+                        @else
+                        <a href="{{ route('login') }}" style="background-color: var(--primary); justify-content:center;">Sign In</a>
+                        @endauth
+                    </div>
+                </div>
+
+                <a href="#" class="icon-link">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                </a>
+
+                <a href="{{ route('cart') }}" class="icon-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <div class="min-h-screen bg-gray-50">
+        <!-- Page header -->
+        <div class="bg-white py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <nav class="flex items-center text-sm text-gray-500 mb-3" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}" class="hover:text-orange-600">Home</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <a href="{{ route('profile') }}" class="hover:text-orange-600">Profile</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <span class="text-gray-900 font-medium">Account Settings</span>
+                </nav>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Account Settings</h1>
+                        <p class="text-gray-500 mt-1 text-sm sm:text-base">
+                            Your central control panel — manage your profile, security, preferences and connected services.
+                        </p>
+                    </div>
+                    <a href="{{ route('profile') }}" class="btn btn-ghost self-start sm:self-auto">
+                        <i class="fas fa-arrow-left"></i> Back to Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+
+                <!-- ============ Sidebar ============ -->
+                <div class="w-full lg:w-1/4">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Account Settings</h2>
+                        </div>
+                        <nav class="p-2">
+                            <a href="{{ route('profile') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition">
+                                <i class="fas fa-user-circle mr-3 w-5 text-center"></i> Profile Overview
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-credit-card mr-3 w-5 text-center"></i> Payment Methods
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-box mr-3 w-5 text-center"></i> My Orders
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-heart mr-3 w-5 text-center"></i> Wishlist
+                            </a>
+                            <a href="{{ route('account.settings') }}" class="flex items-center px-4 py-3 text-sm font-medium text-white rounded-md bg-orange-600 mt-1">
+                                <i class="fas fa-cog mr-3 w-5 text-center"></i> Account Settings
+                            </a>
+                            <a href="{{ route('security') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-lock mr-3 w-5 text-center"></i> Security
+                            </a>
+                            <a href="{{ route('notifications') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-bell mr-3 w-5 text-center"></i> Notifications
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-red-700 hover:text-red-800 hover:bg-red-50 rounded-md mt-1 transition">
+                                <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i> Sign Out
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Account Summary</h2>
+                        </div>
+                        <div class="p-5 space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Status</span>
+                                <span class="badge badge-success"><i class="fas fa-circle"></i> Active</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Member since</span>
+                                <span class="font-medium text-gray-900">Jan 2026</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">2FA</span>
+                                <span class="badge badge-warning" id="sidebar2fa"><i class="fas fa-circle"></i> Off</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Plan</span>
+                                <span class="badge badge-info"><i class="fas fa-circle"></i> Gold</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Quick Help</h2>
+                        </div>
+                        <div class="p-5 text-sm text-gray-600 space-y-3">
+                            <p>Not sure which setting to change? Check our help center or contact support.</p>
+                            <a href="#" class="btn btn-ghost btn-sm w-full">
+                                <i class="fas fa-life-ring"></i> Open Help Center
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============ Main content ============ -->
+                <div class="w-full lg:w-3/4">
+
+                    {{-- Flash --}}
+                    @if(session('status'))
+                        <div class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    <!-- Settings search -->
+                    <div class="settings-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="settingsSearch" placeholder="Search settings — e.g. password, addresses, language…" autocomplete="off">
+                        <button type="button" class="clear-search" id="clearSearch" aria-label="Clear search">
+                            <i class="fas fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- ===== Group: Account ===== -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-user"></i> Account</h2>
+                            <span class="text-xs text-gray-500">3 settings</span>
+                        </div>
+                        <div class="section-body">
+                            <div class="settings-grid">
+
+                                <a href="{{ route('profile.edit') }}" class="settings-card"
+                                   data-keywords="personal information profile name email phone photo bio">
+                                    <div class="settings-card-icon">
+                                        <i class="fas fa-user-pen"></i>
+                                    </div>
+                                    <div class="settings-card-body">
+                                        <h3>Personal Information</h3>
+                                        <p>Name, email, phone number and profile photo.</p>
+                                        <div class="settings-card-meta">
+                                            <span class="badge badge-success"><i class="fas fa-circle"></i> Up to date</span>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-right settings-card-arrow"></i>
+                                </a>
+
+                                <a href="#" class="settings-card"
+                                   data-keywords="addresses shipping billing home work location">
+                                    <div class="settings-card-icon green">
+                                        <i class="fas fa-map-location-dot"></i>
+                                    </div>
+                                    <div class="settings-card-body">
+                                        <h3>Addresses</h3>
+                                        <p>Saved shipping and billing addresses.</p>
+                                        <div class="settings-card-meta">
+                                            <span class="badge badge-info"><i class="fas fa-circle"></i> 2 saved</span>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-right settings-card-arrow"></i>
+                                </a>
+
+                                <a href="#" class="settings-card"
+                                   data-keywords="payment methods cards billing credit debit visa mastercard">
+                                    <div class="settings-card-icon blue">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div class="settings-card-body">
+                                        <h3>Payment Methods</h3>
+                                        <p>Cards, wallets and payment preferences.</p>
+                                        <div class="settings-card-meta">
+                                            <span class="badge badge-info"><i class="fas fa-circle"></i> 1 card on file</span>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-right settings-card-arrow"></i>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== Group: Security & Privacy ===== -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-shield-alt"></i> Security &amp; Privacy</h2>
+                            <span class="text-xs text-gray-500">3 settings</span>
+                        </div>
+                        <div class="section-body">
+                            <div class="settings-grid">
+
+                                <a href="{{ route('security') }}" class="settings-card"
+                                   data-keywords="password 2fa two factor authentication sessions devices login security shield">
+                                    <div class="settings-card-icon red">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <div class="settings-card-body">
+                                        <h3>Security &amp; Password</h3>
+                                        <p>Password, two-factor authentication and active sessions.</p>
+                                        <div class="settings-card-meta">
+                                            <span class="badge badge-warning"><i class="fas fa-circle"></i> 2FA off</span>
+                                            <span class="badge badge-neutral"><i class="fas fa-circle"></i> 4 sessions</span>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-right settings-card-arrow"></i>
+                                </a>
+
+                                <a href="{{ route('notifications') }}" class="settings-card"
+                                   data-keywords="notifications alerts email push sms channels preferences bell">
+                                    <div class="settings-card-icon">
+                                        <i class="fas fa-bell"></i>
+                                    </div>
+                                    <div class="settings-card-body">
+                                        <h3>Notifications</h3>
+                                        <p>Email, push and SMS delivery channels and categories.</p>
+                                        <div class="settings-card-meta">
+                                            <span class="badge badge-info"><i class="fas fa-circle"></i> Email &amp; push on</span>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-right settings-card-arrow"></i>
+                                </a>
+
+                                <a href="#" class="settings-card"
+                                   data-keywords="privacy data download export delete activity log cookies tracking">
+                                    <div class="settings-card-icon purple">
+                                        <i class="fas fa-fingerprint"></i>
+                                    </div>
+                                    <div class="settings-card-body">
+                                        <h3>Privacy &amp; Data</h3>
+                                        <p>Export your data, view activity log and manage tracking.</p>
+                                        <div class="settings-card-meta">
+                                            <span class="badge badge-neutral"><i class="fas fa-circle"></i> Opted in</span>
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-chevron-right settings-card-arrow"></i>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== Group: Preferences ===== -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-sliders"></i> Preferences</h2>
+                            <span class="text-xs text-gray-500">Saved to your account</span>
+                        </div>
+                        <div class="section-body">
+                            <form id="preferencesForm" novalidate>
+                                <div class="pref-form-grid">
+                                    <div>
+                                        <label class="form-label" for="languageSelect">Language</label>
+                                        <select id="languageSelect" class="form-select">
+                                            <option value="en" selected>English (US)</option>
+                                            <option value="en-gb">English (UK)</option>
+                                            <option value="fr">Français</option>
+                                            <option value="es">Español</option>
+                                            <option value="de">Deutsch</option>
+                                            <option value="pt">Português</option>
+                                            <option value="ar">العربية</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="currencySelect">Currency</label>
+                                        <select id="currencySelect" class="form-select">
+                                            <option value="USD" selected>USD — US Dollar ($)</option>
+                                            <option value="EUR">EUR — Euro (€)</option>
+                                            <option value="GBP">GBP — British Pound (£)</option>
+                                            <option value="NGN">NGN — Nigerian Naira (₦)</option>
+                                            <option value="KES">KES — Kenyan Shilling (KSh)</option>
+                                            <option value="ZAR">ZAR — South African Rand (R)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="timezoneSelect">Time Zone</label>
+                                        <select id="timezoneSelect" class="form-select">
+                                            <option value="America/New_York" selected>(GMT-05:00) New York</option>
+                                            <option value="America/Los_Angeles">(GMT-08:00) Los Angeles</option>
+                                            <option value="Europe/London">(GMT+00:00) London</option>
+                                            <option value="Europe/Berlin">(GMT+01:00) Berlin</option>
+                                            <option value="Africa/Lagos">(GMT+01:00) Lagos</option>
+                                            <option value="Africa/Nairobi">(GMT+03:00) Nairobi</option>
+                                            <option value="Asia/Dubai">(GMT+04:00) Dubai</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="dateFormatSelect">Date Format</label>
+                                        <select id="dateFormatSelect" class="form-select">
+                                            <option value="MM/DD/YYYY" selected>MM/DD/YYYY</option>
+                                            <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                            <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="form-label">Appearance</label>
+                                    <div class="segmented" id="appearanceSegmented" role="group" aria-label="Appearance">
+                                        <button type="button" class="segment active" data-appearance="light">
+                                            <i class="fas fa-sun"></i> Light
+                                        </button>
+                                        <button type="button" class="segment" data-appearance="dark">
+                                            <i class="fas fa-moon"></i> Dark
+                                        </button>
+                                        <button type="button" class="segment" data-appearance="system">
+                                            <i class="fas fa-desktop"></i> System
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end mt-5">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-check"></i> Save Preferences
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ===== Group: Connected Accounts ===== -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-link"></i> Connected Accounts</h2>
+                            <span class="text-xs text-gray-500">Sign in faster with linked providers</span>
+                        </div>
+                        <div class="section-body">
+
+                            <div class="connected-row" data-provider="google">
+                                <div class="connected-icon google"><i class="fab fa-google"></i></div>
+                                <div class="connected-info">
+                                    <h4>Google
+                                        <span class="badge badge-success"><i class="fas fa-circle"></i> Connected</span>
+                                    </h4>
+                                    <p>john.doe@gmail.com</p>
+                                </div>
+                                <button type="button" class="btn btn-ghost btn-sm disconnect-btn" data-provider="Google">
+                                    <i class="fas fa-unlink"></i> Disconnect
+                                </button>
+                            </div>
+
+                            <div class="connected-row" data-provider="apple">
+                                <div class="connected-icon apple"><i class="fab fa-apple"></i></div>
+                                <div class="connected-info">
+                                    <h4>Apple <span class="badge badge-neutral"><i class="fas fa-circle"></i> Not connected</span></h4>
+                                    <p>Link your Apple ID for faster sign-in.</p>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm connect-btn" data-provider="Apple">
+                                    <i class="fas fa-link"></i> Connect
+                                </button>
+                            </div>
+
+                            <div class="connected-row" data-provider="facebook">
+                                <div class="connected-icon facebook"><i class="fab fa-facebook-f"></i></div>
+                                <div class="connected-info">
+                                    <h4>Facebook <span class="badge badge-neutral"><i class="fas fa-circle"></i> Not connected</span></h4>
+                                    <p>Link your Facebook account for faster sign-in.</p>
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm connect-btn" data-provider="Facebook">
+                                    <i class="fas fa-link"></i> Connect
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ===== Group: Danger Zone ===== -->
+                    <div class="section-card danger-section">
+                        <div class="section-head">
+                            <h2><i class="fas fa-triangle-exclamation"></i> Danger Zone</h2>
+                            <span class="text-xs text-red-600 font-medium">Handle with care</span>
+                        </div>
+                        <div class="section-body">
+
+                            <div class="danger-row">
+                                <div class="danger-icon"><i class="fas fa-pause"></i></div>
+                                <div class="danger-info">
+                                    <h4>Deactivate Account</h4>
+                                    <p>Temporarily hide your profile and pause all notifications. You can reactivate anytime by signing in.</p>
+                                </div>
+                                <button type="button" class="btn btn-danger-ghost btn-sm" id="deactivateBtn">
+                                    <i class="fas fa-pause"></i> Deactivate
+                                </button>
+                            </div>
+
+                            <div class="danger-row">
+                                <div class="danger-icon"><i class="fas fa-trash-can"></i></div>
+                                <div class="danger-info">
+                                    <h4>Delete Account</h4>
+                                    <p>Permanently delete your account, orders, addresses and all personal data. This action cannot be undone.</p>
+                                </div>
+                                <button type="button" class="btn btn-danger btn-sm" id="deleteAccountBtn">
+                                    <i class="fas fa-trash-can"></i> Delete
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- No results state -->
+                    <div class="no-results" id="noResults">
+                        <div class="no-results-icon"><i class="fas fa-search"></i></div>
+                        <h3>No settings match your search</h3>
+                        <p>Try a different keyword, or clear the search to see everything.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Generic confirm modal ============ -->
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-box">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i>
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" class="text-lg font-semibold text-gray-900">Confirm action</h3>
+                    <p id="confirmModalText" class="text-sm text-gray-500 mt-2">
+                        Are you sure you want to continue?
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-5">
+                <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Delete account modal (typed) ============ -->
+    <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-box">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-triangle-exclamation text-red-600 text-xl"></i>
+                </div>
+                <div>
+                    <h3 id="deleteModalTitle" class="text-lg font-semibold text-gray-900">Delete your account?</h3>
+                    <p class="text-sm text-gray-500 mt-2">
+                        This action is permanent. All orders, addresses, preferences and personal data will be removed.
+                        Type <strong>DELETE</strong> below to confirm.
+                    </p>
+                </div>
+            </div>
+            <input type="text" id="deleteConfirmInput" class="form-input mt-4" placeholder="Type DELETE to confirm" autocomplete="off">
+            <div class="flex justify-end gap-3 mt-5">
+                <button type="button" class="btn btn-ghost" id="cancelDelete">Cancel</button>
+                <form action="{{ route('account.destroy') }}" method="POST" style="margin:0" id="deleteForm">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger" id="confirmDelete" disabled>
+                        <i class="fas fa-trash-can"></i> Delete Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-circle-check"></i>
+        <span id="toastMessage">Done</span>
+    </div>
+
+    <!-- ============ Footer ============ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Information</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Terms &amp; Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Returns &amp; Exchanges</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 1234 Shopping Street, Retail City</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@mart.com</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ProMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ Scripts ============ -->
+    <script>
+        /* ---------- Account dropdown ---------- */
+        const account = document.querySelector('.account-dropdown');
+        const accountDrop = document.querySelector('.dropdown-content');
+        if (account && accountDrop) {
+            account.addEventListener('click', e => {
+                e.stopPropagation();
+                accountDrop.classList.toggle('dropdown-content-clicked');
+            });
+            document.addEventListener('click', ev => {
+                if (!account.contains(ev.target) && !accountDrop.contains(ev.target)) {
+                    accountDrop.classList.remove('dropdown-content-clicked');
+                }
+            });
+        }
+
+        /* ---------- Toast ---------- */
+        let toastTimer = null;
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+
+        function showToast(message, type = 'success') {
+            toastMsg.textContent = message;
+            toastEl.className = 'toast show ' + type;
+            toastEl.querySelector('i').className =
+                type === 'error' ? 'fas fa-circle-xmark' :
+                type === 'info'  ? 'fas fa-circle-info' :
+                                    'fas fa-circle-check';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+        }
+
+        /* ---------- Settings search ---------- */
+        const searchInput = document.getElementById('settingsSearch');
+        const clearSearch = document.getElementById('clearSearch');
+        const noResults   = document.getElementById('noResults');
+
+        function filterSettings() {
+            const q = searchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.settings-card');
+            let visibleCards = 0;
+
+            cards.forEach(card => {
+                const hay = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+                const match = !q || hay.includes(q);
+                card.style.display = match ? '' : 'none';
+                if (match) visibleCards++;
+            });
+
+            // hide group cards whose grid has no visible card
+            document.querySelectorAll('.section-card').forEach(sc => {
+                const grid = sc.querySelector('.settings-grid');
+                if (!grid) return;
+                const any = Array.from(grid.querySelectorAll('.settings-card'))
+                                 .some(c => c.style.display !== 'none');
+                sc.style.display = any ? '' : 'none';
+            });
+
+            // empty state
+            const showEmpty = q !== '' && visibleCards === 0;
+            noResults.classList.toggle('show', showEmpty);
+            clearSearch.classList.toggle('show', q !== '');
+        }
+
+        searchInput?.addEventListener('input', filterSettings);
+
+        clearSearch?.addEventListener('click', () => {
+            searchInput.value = '';
+            filterSettings();
+            searchInput.focus();
+        });
+
+        /* ---------- Appearance segmented ---------- */
+        let selectedAppearance = 'light';
+        document.querySelectorAll('#appearanceSegmented .segment').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#appearanceSegmented .segment')
+                    .forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedAppearance = btn.dataset.appearance;
+                showToast(`Appearance set to ${btn.textContent.trim()}.`, 'info');
+            });
+        });
+
+        /* ---------- Preferences save ---------- */
+        document.getElementById('preferencesForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const lang = document.getElementById('languageSelect').value;
+            const cur  = document.getElementById('currencySelect').value;
+            showToast(`Preferences saved — ${lang.toUpperCase()} · ${cur} · ${selectedAppearance}.`, 'success');
+        });
+
+        /* ---------- Confirm modal helper ---------- */
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmTitle = document.getElementById('confirmModalTitle');
+        const confirmText  = document.getElementById('confirmModalText');
+        const confirmOk    = document.getElementById('confirmOk');
+        const confirmCancel= document.getElementById('confirmCancel');
+        let pendingAction  = null;
+
+        function openConfirm(title, text, onConfirm) {
+            confirmTitle.textContent = title;
+            confirmText.textContent  = text;
+            pendingAction = onConfirm;
+            confirmModal.classList.add('open');
+        }
+
+        function closeConfirm() {
+            confirmModal.classList.remove('open');
+            pendingAction = null;
+        }
+
+        confirmCancel?.addEventListener('click', closeConfirm);
+        confirmModal?.addEventListener('click', e => {
+            if (e.target === confirmModal) closeConfirm();
+        });
+        confirmOk?.addEventListener('click', () => {
+            const action = pendingAction;
+            closeConfirm();
+            if (typeof action === 'function') action();
+        });
+
+        /* ---------- Connected accounts ---------- */
+        document.querySelectorAll('.disconnect-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const provider = btn.dataset.provider;
+                openConfirm(
+                    `Disconnect ${provider}?`,
+                    `You'll no longer be able to sign in with ${provider}. You can reconnect anytime.`,
+                    () => {
+                        const row = btn.closest('.connected-row');
+                        row.querySelector('.badge').className = 'badge badge-neutral';
+                        row.querySelector('.badge').innerHTML = '<i class="fas fa-circle"></i> Not connected';
+                        row.querySelector('.connected-info p').textContent = `Link your ${provider} account for faster sign-in.`;
+                        // swap button
+                        const newBtn = document.createElement('button');
+                        newBtn.type = 'button';
+                        newBtn.className = 'btn btn-primary btn-sm connect-btn';
+                        newBtn.dataset.provider = provider;
+                        newBtn.innerHTML = '<i class="fas fa-link"></i> Connect';
+                        btn.replaceWith(newBtn);
+                        bindConnectBtn(newBtn);
+                        showToast(`${provider} disconnected.`, 'success');
+                    }
+                );
+            });
+        });
+
+        function bindConnectBtn(btn) {
+            btn.addEventListener('click', () => {
+                const provider = btn.dataset.provider;
+                openConfirm(
+                    `Connect ${provider}?`,
+                    `You'll be able to sign in faster using your ${provider} account.`,
+                    () => {
+                        const row = btn.closest('.connected-row');
+                        row.querySelector('.badge').className = 'badge badge-success';
+                        row.querySelector('.badge').innerHTML = '<i class="fas fa-circle"></i> Connected';
+                        row.querySelector('.connected-info p').textContent = `john.doe@${provider.toLowerCase()}.com`;
+                        const newBtn = document.createElement('button');
+                        newBtn.type = 'button';
+                        newBtn.className = 'btn btn-ghost btn-sm disconnect-btn';
+                        newBtn.dataset.provider = provider;
+                        newBtn.innerHTML = '<i class="fas fa-unlink"></i> Disconnect';
+                        btn.replaceWith(newBtn);
+                        bindDisconnectBtn(newBtn);
+                        showToast(`${provider} connected.`, 'success');
+                    }
+                );
+            });
+        }
+
+        function bindDisconnectBtn(btn) {
+            btn.addEventListener('click', () => {
+                const provider = btn.dataset.provider;
+                openConfirm(
+                    `Disconnect ${provider}?`,
+                    `You'll no longer be able to sign in with ${provider}. You can reconnect anytime.`,
+                    () => {
+                        const row = btn.closest('.connected-row');
+                        row.querySelector('.badge').className = 'badge badge-neutral';
+                        row.querySelector('.badge').innerHTML = '<i class="fas fa-circle"></i> Not connected';
+                        row.querySelector('.connected-info p').textContent = `Link your ${provider} account for faster sign-in.`;
+                        const newBtn = document.createElement('button');
+                        newBtn.type = 'button';
+                        newBtn.className = 'btn btn-primary btn-sm connect-btn';
+                        newBtn.dataset.provider = provider;
+                        newBtn.innerHTML = '<i class="fas fa-link"></i> Connect';
+                        btn.replaceWith(newBtn);
+                        bindConnectBtn(newBtn);
+                        showToast(`${provider} disconnected.`, 'success');
+                    }
+                );
+            });
+        }
+
+        document.querySelectorAll('.connect-btn').forEach(bindConnectBtn);
+
+        /* ---------- Danger zone: deactivate ---------- */
+        document.getElementById('deactivateBtn')?.addEventListener('click', () => {
+            openConfirm(
+                'Deactivate your account?',
+                'Your profile will be hidden and notifications paused. You can reactivate anytime by signing in.',
+                () => {
+                    showToast('Account deactivated (demo). Reactivate by signing in.', 'info');
+                }
+            );
+        });
+
+        /* ---------- Danger zone: delete ---------- */
+        const deleteModal    = document.getElementById('deleteModal');
+        const deleteBtn      = document.getElementById('deleteAccountBtn');
+        const cancelDelete   = document.getElementById('cancelDelete');
+        const confirmDelete  = document.getElementById('confirmDelete');
+        const deleteInput    = document.getElementById('deleteConfirmInput');
+
+        function openDelete() {
+            deleteModal.classList.add('open');
+            deleteInput.value = '';
+            confirmDelete.disabled = true;
+            deleteInput.focus();
+        }
+
+        function closeDelete() {
+            deleteModal.classList.remove('open');
+        }
+
+        deleteBtn?.addEventListener('click', openDelete);
+        cancelDelete?.addEventListener('click', closeDelete);
+        deleteModal?.addEventListener('click', e => {
+            if (e.target === deleteModal) closeDelete();
+        });
+
+        deleteInput?.addEventListener('input', function () {
+            confirmDelete.disabled = this.value.trim() !== 'DELETE';
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                if (deleteModal?.classList.contains('open')) closeDelete();
+                if (confirmModal?.classList.contains('open')) closeConfirm();
+            }
+        });
+
+        /* ---------- Sidebar 2FA quick indicator (demo) ---------- */
+        // If security.html enabled 2FA, you'd pass a server flag; here just demo on click.
+        document.getElementById('sidebar2fa')?.addEventListener('click', () => {
+            window.location.href = '{{ route("security") }}';
+        });
+
+        /* ---------- Init ---------- */
+        filterSettings();
+    </script>
+</body>
+</html>

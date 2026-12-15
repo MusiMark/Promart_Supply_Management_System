@@ -45,22 +45,48 @@ Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remov
 Route::get('/cart/count', [CartController::class, 'cartCount'])->name('cart.count');
 
 //Checkout
-Route::get('/cart/checkout', [CartController::class, 'checkoutIndex'])->name('checkout');
-Route::post('/cart/checkout/process', [CartController::class, 'checkoutProcess'])->name('checkout.process');
+Route::middleware('auth')->group(function () {
+    Route::get('/cart/checkout', [CartController::class, 'checkoutIndex'])
+        ->name('checkout');
+
+    Route::post('/cart/checkout/process', [CartController::class, 'checkoutProcess'])
+        ->name('checkout.process');
+});
 Route::get('/cart/confirmation', function () { return view('customer.confirmation');})->name('confirmation');
 
-//Paymeny Gateway
-Route::get('/payment', [CartController::class, 'paymentGatewayView'])->name('payment');
-Route::post('/payment/process', [CartController::class, 'paymentGatewayProcess'])->name('paymentProcess');
-
 //Profile
-Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
-Route::get('/profile/edit', [ProfileController::class, 'editProfile'])->name('profile.edit');
-Route::post('/profile/edit/save', [ProfileController::class, 'saveProfile'])->name('profile.save');
-Route::post('/profile/address/get', [ProfileController::class, 'getAddress'])->name('profile.address.get');
-Route::post('/profile/address/add', [ProfileController::class, 'addAddress'])->name('profile.address.add');
-Route::post('/profile/address/update', [ProfileController::class, 'updateAddress'])->name('profile.address.update');
-Route::post('/profile/address/delete', [ProfileController::class, 'deleteAddress'])->name('profile.address.delete');
+Route::prefix('profile')->name('profile')->middleware('auth')->controller(ProfileController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::get('/edit', 'editProfile')->name('.edit');
+    Route::post('/edit/save', 'saveProfile')->name('.save');
+
+    Route::prefix('address')->name('.address.')->group(function () {
+        Route::post('/get', 'getAddress')->name('get');
+        Route::post('/add', 'addAddress')->name('add');
+        Route::post('/update', 'updateAddress')->name('update');
+        Route::post('/delete', 'deleteAddress')->name('delete');
+    });
+
+    Route::get('/payment-methods', 'paymentsView')->name('.payments');
+    Route::patch(
+        '/payment-methods/{methodId}/default',
+        'setDefaultPaymentMethod'
+    )->name('.payments.methods.default');
+
+    Route::patch(
+        '/payment-preferences/default-cod',
+        'setDefaultCashOnDelivery'
+    )->name('.payments.default-cod');
+
+    Route::get('/account-settings', 'settingsView')->name('.settings');
+    Route::get('/security', 'securityView')->name('.security');
+    Route::put('/security/password', 'updatePassword')->name('.security.password');
+    Route::get('/notifications', 'notificationsView')->name('.notifications');
+});
+
+Route::get('/notifications', [ProfileController::class, 'notificationsInboxView'])
+    ->middleware('auth')
+    ->name('notifications');
 
 //Wishlist
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');

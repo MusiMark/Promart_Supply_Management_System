@@ -82,7 +82,7 @@
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <i class="fas fa-envelope"></i>
                             </div>
-                            <input type="email" id="email" name="email"
+                            <input type="email" id="email" name="email" value="{{ old('email') }}"
                                 class="w-full pl-10 pr-4 py-3.5 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ring-offset-2 transition-all duration-300 shadow-sm" 
                                 placeholder="you@example.com"
                             >

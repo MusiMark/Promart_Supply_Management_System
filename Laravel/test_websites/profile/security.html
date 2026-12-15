@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security — @yield('title', config('app.name'))</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --info: #2563eb;
+            --info-light: #eff6ff;
+            --warning: #f59e0b;
+            --warning-light: #fffbeb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============ Header ============ */
+        header {
+            background-color: var(--light);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .search-bar {
+            flex: 0 0 45%;
+            display: flex;
+            background: var(--light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar:focus-within { box-shadow: 0 0 0 2px var(--primary); }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover { background: #e6ac00; }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.8rem;
+            position: relative;
+        }
+
+        .icon-link {
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover { color: var(--accent1); }
+        .icon-link i { font-size: 1.4rem; margin-bottom: 0.2rem; }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Account Dropdown */
+        .account-dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 1000;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -100px;
+            background-color: var(--light);
+            min-width: 280px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            z-index: 100;
+            padding: 20px 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .account-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-content-clicked {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-header {
+            padding: 0 25px 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info { flex: 1; }
+        .user-name { font-weight: 600; margin-bottom: 3px; color: var(--text); }
+        .user-email { font-size: 0.85rem; color: var(--text-light); }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .dropdown-content a:hover::before { left: 100%; }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 192, 0, 0.08);
+            color: var(--accent1);
+            padding-left: 30px;
+        }
+
+        .dropdown-content a i {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(193, 54, 8, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            color: var(--accent1);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover i {
+            background: var(--accent1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+            margin: 10px 0;
+        }
+
+        /* ============ Reusable Form Styles ============ */
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-label .req { color: var(--accent1); }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: var(--light);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.2);
+        }
+
+        .form-input.is-invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .form-textarea { min-height: 100px; resize: vertical; }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+        }
+
+        .field-error {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--danger);
+            margin-top: 0.35rem;
+        }
+
+        .field-hint {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 0.35rem;
+        }
+
+        /* Password input group */
+        .input-group { position: relative; }
+        .input-group .form-input { padding-right: 3rem; }
+
+        .input-toggle {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.25rem 0.35rem;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .input-toggle:hover { color: var(--accent1); background: rgba(255,192,0,0.1); }
+
+        /* Password strength meter */
+        .strength-bar {
+            display: flex;
+            gap: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .strength-bar span {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .strength-bar.score-1 span:nth-child(1) { background: var(--danger); }
+        .strength-bar.score-2 span:nth-child(-n+2) { background: #f59e0b; }
+        .strength-bar.score-3 span:nth-child(-n+3) { background: #eab308; }
+        .strength-bar.score-4 span { background: var(--success); }
+
+        /* Toggle switch */
+        .switch {
+            position: relative;
+            width: 46px;
+            height: 26px;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #ccc;
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .switch input:checked + .slider { background: var(--accent1); }
+        .switch input:checked + .slider::before { transform: translateX(20px); }
+        .switch input:focus-visible + .slider { box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.4); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.35rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+
+        .btn-primary {
+            background: var(--accent1);
+            color: white;
+            box-shadow: 0 4px 14px rgba(193, 54, 8, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(193, 54, 8, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            background: var(--light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--light-bg);
+            border-color: var(--primary);
+            color: var(--accent1);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+        }
+
+        .btn-danger:hover { background: #b91c1c; transform: translateY(-1px); }
+
+        .btn-danger-ghost {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        .btn-danger-ghost:hover { background: var(--danger-light); border-color: var(--danger); }
+
+        .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.8rem; border-radius: 8px; }
+
+        /* ============ Security Page Specific ============ */
+        .section-card {
+            background: var(--light);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-head {
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .section-head h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-head h2 i { color: var(--accent1); }
+        .section-body { padding: 1.5rem; }
+
+        /* Security score card */
+        .score-card {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(255,192,0,0.18), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .score-ring {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            flex-shrink: 0;
+        }
+
+        .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .score-ring circle { fill: none; stroke-width: 8; }
+        .score-ring .track { stroke: rgba(255,255,255,0.15); }
+        .score-ring .bar { stroke: var(--primary); stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+
+        .score-ring .value {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .score-ring .value small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            opacity: 0.75;
+        }
+
+        .score-info { flex: 1; position: relative; z-index: 1; }
+        .score-info h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.3rem; }
+        .score-info p { font-size: 0.88rem; opacity: 0.85; line-height: 1.5; }
+
+        .score-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255,192,0,0.15);
+            color: var(--primary);
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.6rem;
+        }
+
+        /* 2FA method cards */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .method-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            background: var(--light);
+        }
+
+        .method-card:hover { border-color: rgba(255,192,0,0.6); }
+
+        .method-card.selected {
+            border-color: var(--accent1);
+            background: rgba(255,192,0,0.05);
+        }
+
+        .method-card.selected::after {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0.7rem;
+            right: 0.7rem;
+            color: var(--accent1);
+            font-size: 1.1rem;
+        }
+
+        .method-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(193,54,8,0.1);
+            color: var(--accent1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .method-card.selected .method-icon {
+            background: var(--accent1);
+            color: white;
+        }
+
+        .method-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .method-card p {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        /* Status badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: var(--success-light); color: var(--success); }
+        .badge-warning { background: var(--warning-light); color: #b45309; }
+        .badge-danger  { background: var(--danger-light); color: var(--danger); }
+        .badge-info    { background: var(--info-light); color: var(--info); }
+
+        .badge-success i, .badge-warning i, .badge-danger i, .badge-info i { font-size: 0.55rem; }
+
+        /* Sessions table */
+        .session-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .session-row:last-child { border-bottom: none; }
+
+        .session-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--light-bg);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .session-row.current .session-icon { background: rgba(22,163,74,0.1); color: var(--success); }
+
+        .session-info { flex: 1; min-width: 0; }
+        .session-info h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .session-info p {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 0.15rem;
+        }
+
+        /* Recovery rows */
+        .recovery-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            transition: border-color 0.2s;
+        }
+
+        .recovery-row:hover { border-color: rgba(255,192,0,0.5); }
+        .recovery-row:last-child { margin-bottom: 0; }
+
+        .recovery-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(193,54,8,0.1);
+            color: var(--accent1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .recovery-info { flex: 1; min-width: 0; }
+        .recovery-info h4 { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+        .recovery-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Activity log table */
+        .activity-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+
+        .activity-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            background: var(--light-bg);
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .activity-table td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .activity-table tr:last-child td { border-bottom: none; }
+        .activity-table tr:hover td { background: var(--light-bg); }
+
+        .activity-table .icon-cell {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .activity-table .icon-cell.ok   { background: var(--success-light); color: var(--success); }
+        .activity-table .icon-cell.warn { background: var(--warning-light); color: #b45309; }
+        .activity-table .icon-cell.bad  { background: var(--danger-light); color: var(--danger); }
+
+        /* Backup codes panel */
+        .backup-codes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .backup-codes code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: var(--light-bg);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            text-align: center;
+            color: var(--text);
+            letter-spacing: 0.05em;
+        }
+
+        .backup-codes.blurred code {
+            filter: blur(4px);
+            user-select: none;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1.75rem;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalPop 0.25s ease;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #1f2937;
+            color: white;
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.88rem;
+            z-index: 3000;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90vw;
+        }
+
+        .toast.show { transform: translateY(0); }
+        .toast i { color: var(--primary); }
+        .toast.success i { color: #4ade80; }
+        .toast.error i { color: #f87171; }
+
+        /* Footer */
+        footer {
+            background: var(--light);
+            color: var(--text);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent1);
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a i { width: 20px; color: var(--accent2); }
+        .footer-links a:hover { color: var(--accent1); }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .contact-info i { color: var(--accent1); width: 20px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 1rem; }
+            .search-bar { width: 100%; max-width: 500px; }
+            .score-card { flex-direction: column; text-align: center; }
+            .session-row { flex-wrap: wrap; }
+            .activity-table { font-size: 0.78rem; }
+            .activity-table th, .activity-table td { padding: 0.6rem 0.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-content { min-width: 250px; right: -20px; }
+            .score-ring { width: 80px; height: 80px; }
+            .score-ring .value { font-size: 1.25rem; }
+            .section-head, .section-body { padding: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============ Header ============ -->
+    <header>
+        <div class="header-container">
+            <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-icons">
+                <div class="account-dropdown">
+                    <a href="#" class="icon-link">
+                        <i class="fas fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                    <div class="dropdown-content">
+                        @auth
+                        <div class="dropdown-header">
+                            <div class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                            <div class="user-info">
+                                <div class="user-name">{{ auth()->user()->name }}</div>
+                                <div class="user-email">{{ auth()->user()->email }}</div>
+                            </div>
+                        </div>
+                        <a href="{{ route('profile') }}"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-box"></i> Orders</a>
+                        <a href="#"><i class="fas fa-history"></i> Order History</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="{{ route('profile.edit') }}"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="{{ route('security') }}"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+                        <div class="dropdown-divider"></div>
+                        <form action="{{ route('logout') }}" method="POST" style="margin:0">
+                            @csrf
+                            <button type="submit" style="all:unset; display:flex; align-items:center; width:100%; cursor:pointer; padding:14px 25px; border-radius:10px; color:var(--accent1); font-weight:600; font-size:0.95rem;">
+                                <i class="fas fa-sign-out-alt" style="margin-right:15px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; background:rgba(193,54,8,0.1); border-radius:8px; padding:5px; color:var(--accent1);"></i>
+                                Sign Out
+                            </button>
+                        </form>
+                        @else
+                        <a href="{{ route('login') }}" style="background-color: var(--primary); justify-content:center;">Sign In</a>
+                        @endauth
+                    </div>
+                </div>
+
+                <a href="#" class="icon-link">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                </a>
+
+                <a href="{{ route('cart') }}" class="icon-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ Main: Security ============ -->
+    <div class="min-h-screen bg-gray-50">
+        <!-- Page header -->
+        <div class="bg-white py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <nav class="flex items-center text-sm text-gray-500 mb-3" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}" class="hover:text-orange-600">Home</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <a href="{{ route('profile') }}" class="hover:text-orange-600">Profile</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <span class="text-gray-900 font-medium">Security</span>
+                </nav>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Security</h1>
+                        <p class="text-gray-500 mt-1 text-sm sm:text-base">
+                            Manage your password, two-factor authentication, sessions and recovery options.
+                        </p>
+                    </div>
+                    <a href="{{ route('profile') }}" class="btn btn-ghost self-start sm:self-auto">
+                        <i class="fas fa-arrow-left"></i> Back to Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+
+                <!-- ============ Sidebar ============ -->
+                <div class="w-full lg:w-1/4">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Account Settings</h2>
+                        </div>
+                        <nav class="p-2">
+                            <a href="{{ route('profile') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition">
+                                <i class="fas fa-user-circle mr-3 w-5 text-center"></i> Profile Overview
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-credit-card mr-3 w-5 text-center"></i> Payment Methods
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-box mr-3 w-5 text-center"></i> My Orders
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-heart mr-3 w-5 text-center"></i> Wishlist
+                            </a>
+                            <a href="{{ route('profile.edit') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-cog mr-3 w-5 text-center"></i> Account Settings
+                            </a>
+                            <a href="{{ route('security') }}" class="flex items-center px-4 py-3 text-sm font-medium text-white rounded-md bg-orange-600 mt-1">
+                                <i class="fas fa-lock mr-3 w-5 text-center"></i> Security
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-bell mr-3 w-5 text-center"></i> Notifications
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-red-700 hover:text-red-800 hover:bg-red-50 rounded-md mt-1 transition">
+                                <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i> Sign Out
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Need Help?</h2>
+                        </div>
+                        <div class="p-5 text-sm text-gray-600 space-y-3">
+                            <p>If you notice any suspicious activity on your account, change your password immediately and sign out of all devices.</p>
+                            <a href="#" class="btn btn-ghost btn-sm w-full">
+                                <i class="fas fa-life-ring"></i> Contact Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============ Main content ============ -->
+                <div class="w-full lg:w-3/4">
+
+                    <!-- Security score card -->
+                    <div class="score-card">
+                        <div class="score-ring">
+                            <svg viewBox="0 0 100 100" aria-hidden="true">
+                                <circle class="track" cx="50" cy="50" r="42"></circle>
+                                <circle class="bar" id="scoreBar" cx="50" cy="50" r="42"
+                                        stroke-dasharray="264" stroke-dashoffset="264"></circle>
+                            </svg>
+                            <div class="value">
+                                <span id="scoreValue">0</span>
+                                <small>score</small>
+                            </div>
+                        </div>
+                        <div class="score-info">
+                            <h3>Your account security is looking good</h3>
+                            <p>Enable all recommended settings to maximize your protection. A higher score means better account safety.</p>
+                            <span class="score-badge"><i class="fas fa-shield-alt"></i> <span id="scoreLabel">Calculating…</span></span>
+                        </div>
+                    </div>
+
+                    {{-- Flash messages --}}
+                    @if(session('status'))
+                        <div class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    <!-- ============ Password ============ -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-key"></i> Password</h2>
+                            <span class="badge badge-success"><i class="fas fa-circle"></i> Last changed 3 months ago</span>
+                        </div>
+                        <div class="section-body">
+                            <form action="{{ route('security.password') }}" method="POST" id="passwordForm" novalidate>
+                                @csrf
+                                @method('PUT')
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div class="md:col-span-2">
+                                        <label class="form-label" for="currentPassword">Current Password <span class="req">*</span></label>
+                                        <div class="input-group">
+                                            <input type="password" id="currentPassword" name="current_password"
+                                                   class="form-input @error('current_password') is-invalid @enderror"
+                                                   autocomplete="current-password" placeholder="Enter your current password" required>
+                                            <button type="button" class="input-toggle" data-target="currentPassword" aria-label="Show password">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        @error('current_password')
+                                            <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
+                                    <div>
+                                        <label class="form-label" for="newPassword">New Password <span class="req">*</span></label>
+                                        <div class="input-group">
+                                            <input type="password" id="newPassword" name="password"
+                                                   class="form-input @error('password') is-invalid @enderror"
+                                                   autocomplete="new-password" placeholder="Create a strong password" required>
+                                            <button type="button" class="input-toggle" data-target="newPassword" aria-label="Show password">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="strength-bar" id="strengthBar">
+                                            <span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <p class="field-hint" id="strengthText">Use 8+ characters with letters, numbers &amp; symbols.</p>
+                                        @error('password')
+                                            <p class="field-error"><i class="fas fa-exclamation-circle"></i>{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
+                                    <div>
+                                        <label class="form-label" for="confirmPassword">Confirm New Password <span class="req">*</span></label>
+                                        <div class="input-group">
+                                            <input type="password" id="confirmPassword" name="password_confirmation"
+                                                   class="form-input" autocomplete="new-password" placeholder="Re-enter new password" required>
+                                            <button type="button" class="input-toggle" data-target="confirmPassword" aria-label="Show password">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <p class="field-error hidden" id="matchError">
+                                            <i class="fas fa-exclamation-circle"></i> Passwords do not match.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end mt-5">
+                                    <button type="submit" class="btn btn-primary" id="passwordBtn">
+                                        <i class="fas fa-check"></i> Update Password
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ============ Two-Factor Authentication ============ -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-shield-alt"></i> Two-Factor Authentication (2FA)</h2>
+                            <span class="badge badge-warning" id="twoFaBadge"><i class="fas fa-circle"></i> Not enabled</span>
+                        </div>
+                        <div class="section-body">
+                            <p class="text-sm text-gray-600 mb-4">
+                                Add an extra layer of protection by requiring a second verification step when signing in.
+                            </p>
+
+                            <div class="method-grid" id="twoFaMethods">
+                                <div class="method-card" data-method="authenticator">
+                                    <div class="method-icon"><i class="fas fa-mobile-screen-button"></i></div>
+                                    <h4>Authenticator App <span class="badge badge-info"><i class="fas fa-circle"></i> Recommended</span></h4>
+                                    <p>Use Google Authenticator, Authy or 1Password to generate codes.</p>
+                                </div>
+                                <div class="method-card" data-method="sms">
+                                    <div class="method-icon"><i class="fas fa-comment-sms"></i></div>
+                                    <h4>SMS Code</h4>
+                                    <p>Receive a one-time code on your registered phone number.</p>
+                                </div>
+                                <div class="method-card" data-method="email">
+                                    <div class="method-icon"><i class="fas fa-envelope"></i></div>
+                                    <h4>Email Code</h4>
+                                    <p>Get a verification code sent to your email address.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap justify-end gap-3 mt-5">
+                                <button type="button" class="btn btn-ghost" id="testTwoFa" disabled>
+                                    <i class="fas fa-vial"></i> Send Test Code
+                                </button>
+                                <button type="button" class="btn btn-primary" id="enableTwoFa">
+                                    <i class="fas fa-shield-alt"></i> Enable 2FA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Active Sessions ============ -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-desktop"></i> Active Sessions</h2>
+                            <button type="button" class="btn btn-danger-ghost btn-sm" id="signOutAll">
+                                <i class="fas fa-right-from-bracket"></i> Sign out all other devices
+                            </button>
+                        </div>
+                        <div class="section-body">
+                            <div id="sessionsList">
+                                <div class="session-row current" data-session="current">
+                                    <div class="session-icon"><i class="fas fa-laptop"></i></div>
+                                    <div class="session-info">
+                                        <h4>MacBook Pro · Chrome
+                                            <span class="badge badge-success"><i class="fas fa-circle"></i> Current session</span>
+                                        </h4>
+                                        <p>New York, United States · IP 192.168.1.45 · Active now</p>
+                                    </div>
+                                </div>
+
+                                <div class="session-row" data-session="iphone">
+                                    <div class="session-icon"><i class="fas fa-mobile-screen"></i></div>
+                                    <div class="session-info">
+                                        <h4>iPhone 15 · Safari</h4>
+                                        <p>New York, United States · IP 192.168.1.62 · 2 hours ago</p>
+                                    </div>
+                                    <button type="button" class="btn btn-ghost btn-sm revoke-session" data-name="iPhone 15 · Safari">
+                                        <i class="fas fa-xmark"></i> Revoke
+                                    </button>
+                                </div>
+
+                                <div class="session-row" data-session="windows">
+                                    <div class="session-icon"><i class="fas fa-laptop"></i></div>
+                                    <div class="session-info">
+                                        <h4>Windows PC · Edge</h4>
+                                        <p>Boston, United States · IP 74.125.24.18 · 3 days ago</p>
+                                    </div>
+                                    <button type="button" class="btn btn-ghost btn-sm revoke-session" data-name="Windows PC · Edge">
+                                        <i class="fas fa-xmark"></i> Revoke
+                                    </button>
+                                </div>
+
+                                <div class="session-row" data-session="tablet">
+                                    <div class="session-icon"><i class="fas fa-tablet-screen-button"></i></div>
+                                    <div class="session-info">
+                                        <h4>iPad Air · Safari</h4>
+                                        <p>Los Angeles, United States · IP 172.217.14.78 · 1 week ago</p>
+                                    </div>
+                                    <button type="button" class="btn btn-ghost btn-sm revoke-session" data-name="iPad Air · Safari">
+                                        <i class="fas fa-xmark"></i> Revoke
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="field-hint mt-3">
+                                <i class="fas fa-circle-info mr-1"></i>
+                                Don't recognize a device? Revoke it immediately and change your password.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ============ Recovery Options ============ -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-life-ring"></i> Recovery Options</h2>
+                        </div>
+                        <div class="section-body">
+                            <p class="text-sm text-gray-600 mb-4">
+                                Keep these up to date so you can regain access if you lose your password or device.
+                            </p>
+
+                            <div class="recovery-row">
+                                <div class="recovery-icon"><i class="fas fa-envelope"></i></div>
+                                <div class="recovery-info">
+                                    <h4>Recovery Email</h4>
+                                    <p>john.doe.backup@example.com</p>
+                                </div>
+                                <span class="badge badge-success"><i class="fas fa-circle"></i> Verified</span>
+                                <button type="button" class="btn btn-ghost btn-sm" data-toast="Recovery email update sent to your primary email.">
+                                    <i class="fas fa-pen"></i> Change
+                                </button>
+                            </div>
+
+                            <div class="recovery-row">
+                                <div class="recovery-icon"><i class="fas fa-phone"></i></div>
+                                <div class="recovery-info">
+                                    <h4>Recovery Phone</h4>
+                                    <p>(123) 456-7890</p>
+                                </div>
+                                <span class="badge badge-warning"><i class="fas fa-circle"></i> Unverified</span>
+                                <button type="button" class="btn btn-primary btn-sm" data-toast="Verification code sent to your phone.">
+                                    <i class="fas fa-check"></i> Verify
+                                </button>
+                            </div>
+
+                            <div class="recovery-row">
+                                <div class="recovery-icon"><i class="fas fa-key"></i></div>
+                                <div class="recovery-info">
+                                    <h4>Backup Codes</h4>
+                                    <p>8 single-use recovery codes · Generated Jul 12, 2026</p>
+                                </div>
+                                <span class="badge badge-info"><i class="fas fa-circle"></i> 8 remaining</span>
+                                <button type="button" class="btn btn-ghost btn-sm" id="toggleBackupCodes">
+                                    <i class="fas fa-eye"></i> <span>Show codes</span>
+                                </button>
+                            </div>
+
+                            <div class="backup-codes blurred" id="backupCodes">
+                                <code>X7T2-K9PL</code>
+                                <code>MQ3D-8WRS</code>
+                                <code>VZ6H-1NBF</code>
+                                <code>R4KJ-5TYE</code>
+                                <code>B9UP-2ACX</code>
+                                <code>L8NM-6QWD</code>
+                                <code>F2YR-3HGT</code>
+                                <code>P5SD-7UVK</code>
+                            </div>
+
+                            <div class="flex flex-wrap justify-end gap-3 mt-4">
+                                <button type="button" class="btn btn-ghost btn-sm" id="copyBackupCodes">
+                                    <i class="fas fa-copy"></i> Copy codes
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm" id="regenerateBackupCodes">
+                                    <i class="fas fa-arrows-rotate"></i> Regenerate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Login Activity ============ -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-clock-rotate-left"></i> Recent Login Activity</h2>
+                            <button type="button" class="btn btn-ghost btn-sm" data-toast="Full activity log exported (demo).">
+                                <i class="fas fa-download"></i> Export log
+                            </button>
+                        </div>
+                        <div class="section-body" style="padding:0;">
+                            <div style="overflow-x:auto;">
+                                <table class="activity-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Status</th>
+                                            <th>Device</th>
+                                            <th>Location</th>
+                                            <th>IP Address</th>
+                                            <th>Date &amp; Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="icon-cell ok"><i class="fas fa-check"></i></span></td>
+                                            <td>MacBook Pro · Chrome</td>
+                                            <td>New York, US</td>
+                                            <td>192.168.1.45</td>
+                                            <td>Today, 9:42 AM</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="icon-cell ok"><i class="fas fa-check"></i></span></td>
+                                            <td>iPhone 15 · Safari</td>
+                                            <td>New York, US</td>
+                                            <td>192.168.1.62</td>
+                                            <td>Today, 7:15 AM</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="icon-cell ok"><i class="fas fa-check"></i></span></td>
+                                            <td>Windows PC · Edge</td>
+                                            <td>Boston, US</td>
+                                            <td>74.125.24.18</td>
+                                            <td>Jul 20, 2026 · 6:30 PM</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="icon-cell warn"><i class="fas fa-triangle-exclamation"></i></span></td>
+                                            <td>Unknown Device</td>
+                                            <td>Lagos, NG</td>
+                                            <td>41.203.72.11</td>
+                                            <td>Jul 18, 2026 · 2:11 AM</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="icon-cell bad"><i class="fas fa-xmark"></i></span></td>
+                                            <td>Unknown Device</td>
+                                            <td>Bucharest, RO</td>
+                                            <td>86.120.45.201</td>
+                                            <td>Jul 17, 2026 · 11:04 PM</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Modal: Confirm action ============ -->
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-box">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i>
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" class="text-lg font-semibold text-gray-900">Confirm action</h3>
+                    <p id="confirmModalText" class="text-sm text-gray-500 mt-2">
+                        Are you sure you want to continue?
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-5">
+                <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Toast ============ -->
+    <div class="toast" id="toast">
+        <i class="fas fa-circle-check"></i>
+        <span id="toastMessage">Done</span>
+    </div>
+
+    <!-- ============ Footer ============ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Information</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Terms &amp; Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Returns &amp; Exchanges</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 1234 Shopping Street, Retail City</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@mart.com</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ProMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ Scripts ============ -->
+    <script>
+        /* ---------- Account dropdown ---------- */
+        const account = document.querySelector('.account-dropdown');
+        const accountDrop = document.querySelector('.dropdown-content');
+        if (account && accountDrop) {
+            account.addEventListener('click', e => {
+                e.stopPropagation();
+                accountDrop.classList.toggle('dropdown-content-clicked');
+            });
+            document.addEventListener('click', ev => {
+                if (!account.contains(ev.target) && !accountDrop.contains(ev.target)) {
+                    accountDrop.classList.remove('dropdown-content-clicked');
+                }
+            });
+        }
+
+        /* ---------- Toast helper ---------- */
+        let toastTimer = null;
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+
+        function showToast(message, type = 'success') {
+            toastMsg.textContent = message;
+            toastEl.className = 'toast show ' + type;
+            toastEl.querySelector('i').className =
+                type === 'error' ? 'fas fa-circle-xmark' :
+                type === 'info'  ? 'fas fa-circle-info' :
+                                    'fas fa-circle-check';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+        }
+
+        document.querySelectorAll('[data-toast]').forEach(btn => {
+            btn.addEventListener('click', () => showToast(btn.dataset.toast, 'info'));
+        });
+
+        /* ---------- Security score ---------- */
+        const securityChecks = {
+            password: true,     // password is set
+            twoFa: false,       // 2FA enabled
+            recoveryEmail: true,
+            recoveryPhone: false,
+            backupCodes: true,
+            loginAlerts: true
+        };
+
+        function updateScore() {
+            const total = Object.keys(securityChecks).length;
+            const done = Object.values(securityChecks).filter(Boolean).length;
+            const percent = Math.round((done / total) * 100);
+
+            const circle = document.getElementById('scoreBar');
+            const value  = document.getElementById('scoreValue');
+            const label  = document.getElementById('scoreLabel');
+            const circ   = 2 * Math.PI * 42;
+
+            circle.style.strokeDashoffset = circ * (1 - percent / 100);
+
+            // count-up
+            let current = 0;
+            const step = Math.max(1, Math.ceil(percent / 20));
+            const countUp = setInterval(() => {
+                current = Math.min(percent, current + step);
+                value.textContent = current;
+                if (current >= percent) clearInterval(countUp);
+            }, 25);
+
+            label.textContent =
+                percent >= 85 ? 'Excellent — well protected' :
+                percent >= 60 ? 'Good — a few steps left' :
+                percent >= 40 ? 'Fair — improve your security' :
+                                'At risk — take action now';
+        }
+        updateScore();
+
+        /* ---------- Password strength ---------- */
+        const newPass    = document.getElementById('newPassword');
+        const confirmPass= document.getElementById('confirmPassword');
+        const strengthBar= document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        const matchError = document.getElementById('matchError');
+        const passwordBtn = document.getElementById('passwordBtn');
+
+        function scorePassword(pwd) {
+            let score = 0;
+            if (pwd.length >= 8) score++;
+            if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) score++;
+            if (/\d/.test(pwd)) score++;
+            if (/[^A-Za-z0-9]/.test(pwd)) score++;
+            return pwd ? Math.max(1, score) : 0;
+        }
+
+        newPass?.addEventListener('input', () => {
+            const pwd = newPass.value;
+            const score = scorePassword(pwd);
+            const labels = [
+                'Use 8+ characters with letters, numbers & symbols.',
+                'Weak password',
+                'Fair password',
+                'Good password',
+                'Strong password'
+            ];
+            strengthBar.classList.remove('score-1','score-2','score-3','score-4');
+            if (score > 0) strengthBar.classList.add('score-' + score);
+            strengthText.textContent = labels[score];
+            strengthText.style.color = score >= 3 ? '#16a34a' : (score === 0 ? '' : '#dc2626');
+        });
+
+        function checkMatch() {
+            if (!newPass || !confirmPass) return true;
+            const bothEmpty = !newPass.value && !confirmPass.value;
+            const matches = newPass.value === confirmPass.value;
+            matchError.classList.toggle('hidden', matches || bothEmpty);
+            return matches || bothEmpty;
+        }
+
+        confirmPass?.addEventListener('input', checkMatch);
+        newPass?.addEventListener('input', checkMatch);
+
+        document.getElementById('passwordForm')?.addEventListener('submit', e => {
+            if (!checkMatch()) {
+                e.preventDefault();
+                confirmPass.focus();
+            }
+        });
+
+        /* ---------- Password visibility toggles ---------- */
+        document.querySelectorAll('.input-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.target);
+                if (!input) return;
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.innerHTML = show ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            });
+        });
+
+        /* ---------- 2FA method selection ---------- */
+        const methodCards = document.querySelectorAll('.method-card');
+        const testTwoFa   = document.getElementById('testTwoFa');
+        const enableTwoFa = document.getElementById('enableTwoFa');
+        const twoFaBadge  = document.getElementById('twoFaBadge');
+        let selectedMethod = null;
+
+        methodCards.forEach(card => {
+            card.addEventListener('click', () => {
+                methodCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedMethod = card.dataset.method;
+                testTwoFa.disabled = false;
+            });
+        });
+
+        testTwoFa?.addEventListener('click', () => {
+            if (!selectedMethod) return;
+            const label = {
+                authenticator: 'Authenticator app',
+                sms: 'SMS code',
+                email: 'Email code'
+            }[selectedMethod];
+            showToast(`${label} test code sent — check your device.`, 'info');
+        });
+
+        enableTwoFa?.addEventListener('click', () => {
+            if (!selectedMethod) {
+                showToast('Please choose a 2FA method first.', 'error');
+                return;
+            }
+            securityChecks.twoFa = true;
+            updateScore();
+            twoFaBadge.className = 'badge badge-success';
+            twoFaBadge.innerHTML = '<i class="fas fa-circle"></i> Enabled';
+            enableTwoFa.disabled = true;
+            enableTwoFa.innerHTML = '<i class="fas fa-check"></i> 2FA Enabled';
+            methodCards.forEach(c => c.style.pointerEvents = 'none');
+            showToast('Two-factor authentication is now enabled.', 'success');
+        });
+
+        /* ---------- Sessions: revoke & sign out all ---------- */
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmTitle = document.getElementById('confirmModalTitle');
+        const confirmText  = document.getElementById('confirmModalText');
+        const confirmOk    = document.getElementById('confirmOk');
+        const confirmCancel= document.getElementById('confirmCancel');
+
+        let pendingAction = null;
+
+        function openConfirm(title, text, onConfirm) {
+            confirmTitle.textContent = title;
+            confirmText.textContent  = text;
+            pendingAction = onConfirm;
+            confirmModal.classList.add('open');
+        }
+
+        function closeConfirm() {
+            confirmModal.classList.remove('open');
+            pendingAction = null;
+        }
+
+        confirmCancel?.addEventListener('click', closeConfirm);
+        confirmModal?.addEventListener('click', e => {
+            if (e.target === confirmModal) closeConfirm();
+        });
+        confirmOk?.addEventListener('click', () => {
+            const action = pendingAction;
+            closeConfirm();
+            if (typeof action === 'function') action();
+        });
+
+        document.querySelectorAll('.revoke-session').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.dataset.name;
+                openConfirm(
+                    'Revoke session?',
+                    `You'll be signed out of ${name}. You can always sign back in later.`,
+                    () => {
+                        btn.closest('.session-row').remove();
+                        showToast(`${name} signed out.`, 'success');
+                    }
+                );
+            });
+        });
+
+        document.getElementById('signOutAll')?.addEventListener('click', () => {
+            openConfirm(
+                'Sign out all other devices?',
+                'This will immediately end every session except the one you are using right now.',
+                () => {
+                    document.querySelectorAll('.session-row:not(.current)').forEach(row => row.remove());
+                    showToast('All other devices have been signed out.', 'success');
+                }
+            );
+        });
+
+        /* ---------- Backup codes: reveal / copy / regenerate ---------- */
+        const backupCodes = document.getElementById('backupCodes');
+        const toggleBackupBtn = document.getElementById('toggleBackupCodes');
+        const copyBackupBtn   = document.getElementById('copyBackupCodes');
+        const regenBackupBtn  = document.getElementById('regenerateBackupCodes');
+
+        toggleBackupBtn?.addEventListener('click', () => {
+            const blurred = backupCodes.classList.toggle('blurred');
+            const span = toggleBackupBtn.querySelector('span');
+            const icon = toggleBackupBtn.querySelector('i');
+            if (span) span.textContent = blurred ? 'Show codes' : 'Hide codes';
+            if (icon) icon.className = blurred ? 'fas fa-eye' : 'fas fa-eye-slash';
+        });
+
+        copyBackupBtn?.addEventListener('click', () => {
+            const codes = Array.from(backupCodes.querySelectorAll('code'))
+                               .map(c => c.textContent)
+                               .join('\n');
+            if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(codes)
+                    .then(() => showToast('Backup codes copied to clipboard.', 'success'))
+                    .catch(() => showToast('Could not copy — please copy manually.', 'error'));
+            } else {
+                showToast('Clipboard not supported in this browser.', 'error');
+            }
+        });
+
+        regenBackupBtn?.addEventListener('click', () => {
+            openConfirm(
+                'Regenerate backup codes?',
+                'Your existing codes will stop working immediately. Store the new ones somewhere safe.',
+                () => {
+                    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                    const make = () => Array.from({length: 4}, () =>
+                        chars[Math.floor(Math.random() * chars.length)]).join('');
+                    const codes = backupCodes.querySelectorAll('code');
+                    codes.forEach(c => c.textContent = `${make()}-${make()}`);
+                    showToast('New backup codes generated.', 'success');
+                }
+            );
+        });
+
+        /* ---------- Escape closes modal ---------- */
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && confirmModal.classList.contains('open')) {
+                closeConfirm();
+            }
+        });
+    </script>
+</body>
+</html>

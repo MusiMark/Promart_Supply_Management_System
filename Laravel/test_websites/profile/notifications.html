@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications — @yield('title', config('app.name'))</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --info: #2563eb;
+            --info-light: #eff6ff;
+            --warning: #f59e0b;
+            --warning-light: #fffbeb;
+            --purple: #7c3aed;
+            --purple-light: #f5f3ff;
+            --pink: #db2777;
+            --pink-light: #fdf2f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============ Header ============ */
+        header {
+            background-color: var(--light);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .search-bar {
+            flex: 0 0 45%;
+            display: flex;
+            background: var(--light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar:focus-within { box-shadow: 0 0 0 2px var(--primary); }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover { background: #e6ac00; }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.8rem;
+            position: relative;
+        }
+
+        .icon-link {
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover { color: var(--accent1); }
+        .icon-link i { font-size: 1.4rem; margin-bottom: 0.2rem; }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Account Dropdown */
+        .account-dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 1000;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -100px;
+            background-color: var(--light);
+            min-width: 280px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            z-index: 100;
+            padding: 20px 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .account-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-content-clicked {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-header {
+            padding: 0 25px 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info { flex: 1; }
+        .user-name { font-weight: 600; margin-bottom: 3px; color: var(--text); }
+        .user-email { font-size: 0.85rem; color: var(--text-light); }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .dropdown-content a:hover::before { left: 100%; }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 192, 0, 0.08);
+            color: var(--accent1);
+            padding-left: 30px;
+        }
+
+        .dropdown-content a i {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(193, 54, 8, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            color: var(--accent1);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover i {
+            background: var(--accent1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+            margin: 10px 0;
+        }
+
+        /* ============ Reusable form styles ============ */
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: var(--light);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.2);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        /* Switch */
+        .switch {
+            position: relative;
+            width: 46px;
+            height: 26px;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #ccc;
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .switch input:checked + .slider { background: var(--accent1); }
+        .switch input:checked + .slider::before { transform: translateX(20px); }
+        .switch input:focus-visible + .slider { box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.4); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.35rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+
+        .btn-primary {
+            background: var(--accent1);
+            color: white;
+            box-shadow: 0 4px 14px rgba(193, 54, 8, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(193, 54, 8, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            background: var(--light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--light-bg);
+            border-color: var(--primary);
+            color: var(--accent1);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+        }
+
+        .btn-danger:hover { background: #b91c1c; transform: translateY(-1px); }
+
+        .btn-danger-ghost {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        .btn-danger-ghost:hover { background: var(--danger-light); border-color: var(--danger); }
+
+        .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.8rem; border-radius: 8px; }
+
+        /* ============ Notifications specific ============ */
+        .section-card {
+            background: var(--light);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-head {
+            padding: 1.1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .section-head h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-head h2 i { color: var(--accent1); }
+        .section-body { padding: 1.5rem; }
+
+        /* Summary bar */
+        .summary-bar {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-bar::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: -30px;
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(255,192,0,0.18), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .summary-info { display: flex; align-items: center; gap: 1rem; position: relative; z-index: 1; }
+
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255,192,0,0.2);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .summary-info h3 { font-size: 1rem; font-weight: 600; }
+        .summary-info p { font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
+
+        .summary-actions {
+            display: flex;
+            gap: 0.6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-actions .btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        .summary-actions .btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-1px);
+        }
+
+        .summary-actions .btn-primary {
+            background: var(--primary);
+            color: var(--text);
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .summary-actions .btn-primary:hover { background: #e6ac00; }
+
+        /* Filter tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 0.4rem;
+            padding: 0.75rem 1rem 0;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            border-bottom: 1px solid var(--border);
+            background: var(--light);
+        }
+
+        .filter-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-light);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s;
+            font-family: inherit;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .filter-tab:hover { color: var(--accent1); background: rgba(255,192,0,0.06); }
+        .filter-tab.active { color: var(--accent1); border-bottom-color: var(--primary); font-weight: 600; }
+
+        .filter-tab .count {
+            background: var(--light-bg);
+            color: var(--text-light);
+            padding: 0.1rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .filter-tab.active .count { background: var(--accent1); color: white; }
+
+        /* Notification list */
+        .notif-list { padding: 0.5rem 0; }
+
+        .notif-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .notif-item:last-child { border-bottom: none; }
+        .notif-item:hover { background: var(--light-bg); }
+
+        .notif-item.unread { background: rgba(255, 192, 0, 0.035); }
+        .notif-item.unread:hover { background: rgba(255, 192, 0, 0.07); }
+
+        .notif-item.unread::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent1);
+        }
+
+        .notif-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .notif-icon.order      { background: var(--info-light); color: var(--info); }
+        .notif-icon.promotion  { background: var(--pink-light); color: var(--pink); }
+        .notif-icon.security   { background: var(--danger-light); color: var(--danger); }
+        .notif-icon.account    { background: var(--purple-light); color: var(--purple); }
+        .notif-icon.wishlist   { background: var(--warning-light); color: #b45309; }
+        .notif-icon.system     { background: var(--light-bg); color: var(--text-light); }
+
+        .notif-content { flex: 1; min-width: 0; }
+
+        .notif-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.25rem;
+        }
+
+        .notif-head h4 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .notif-item.unread .notif-head h4 { color: var(--text); }
+
+        .notif-time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .notif-content > p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .notif-content > p a {
+            color: var(--accent1);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .notif-content > p a:hover { text-decoration: underline; }
+
+        .notif-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .notif-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .notif-badge.order      { background: var(--info-light); color: var(--info); }
+        .notif-badge.promotion  { background: var(--pink-light); color: var(--pink); }
+        .notif-badge.security   { background: var(--danger-light); color: var(--danger); }
+        .notif-badge.account    { background: var(--purple-light); color: var(--purple); }
+
+        .notif-actions {
+            display: flex;
+            gap: 0.3rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .notif-action {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .notif-action:hover {
+            background: var(--light-bg);
+            color: var(--accent1);
+            border-color: var(--border);
+        }
+
+        .notif-action.delete:hover {
+            background: var(--danger-light);
+            color: var(--danger);
+            border-color: #fca5a5;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            display: none;
+        }
+
+        .empty-state.show { display: block; }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: var(--light-bg);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            max-width: 340px;
+            margin: 0 auto;
+        }
+
+        /* Load more */
+        .load-more-wrap {
+            padding: 1.25rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Preferences grid */
+        .pref-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pref-row:last-child { border-bottom: none; }
+
+        .pref-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(193,54,8,0.08);
+            color: var(--accent1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .pref-info { flex: 1; min-width: 0; }
+        .pref-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+        }
+
+        .pref-info p { font-size: 0.8rem; color: var(--text-light); }
+
+        /* Channel pills */
+        .channel-pills {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .channel-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 20px;
+            border: 1.5px solid var(--border);
+            background: var(--light);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .channel-pill:hover { border-color: rgba(255,192,0,0.6); }
+
+        .channel-pill.active {
+            background: var(--accent1);
+            color: white;
+            border-color: var(--accent1);
+        }
+
+        .channel-pill i { font-size: 0.7rem; }
+
+        /* Quiet hours */
+        .quiet-hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #1f2937;
+            color: white;
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.88rem;
+            z-index: 3000;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90vw;
+        }
+
+        .toast.show { transform: translateY(0); }
+        .toast i { color: var(--primary); }
+        .toast.success i { color: #4ade80; }
+        .toast.error i { color: #f87171; }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1.75rem;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalPop 0.25s ease;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light);
+            color: var(--text);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent1);
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a i { width: 20px; color: var(--accent2); }
+        .footer-links a:hover { color: var(--accent1); }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .contact-info i { color: var(--accent1); width: 20px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 1rem; }
+            .search-bar { width: 100%; max-width: 500px; }
+            .summary-bar { flex-direction: column; align-items: flex-start; }
+            .summary-actions { width: 100%; }
+            .summary-actions .btn { flex: 1; }
+            .notif-item { padding: 1rem; }
+            .notif-actions { flex-direction: column; }
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-content { min-width: 250px; right: -20px; }
+            .section-head, .section-body { padding: 1rem; }
+            .filter-tabs { padding: 0.5rem 0.5rem 0; }
+            .filter-tab { padding: 0.5rem 0.7rem; font-size: 0.8rem; }
+            .pref-row { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============ Header ============ -->
+    <header>
+        <div class="header-container">
+            <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-icons">
+                <div class="account-dropdown">
+                    <a href="#" class="icon-link">
+                        <i class="fas fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                    <div class="dropdown-content">
+                        @auth
+                        <div class="dropdown-header">
+                            <div class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                            <div class="user-info">
+                                <div class="user-name">{{ auth()->user()->name }}</div>
+                                <div class="user-email">{{ auth()->user()->email }}</div>
+                            </div>
+                        </div>
+                        <a href="{{ route('profile') }}"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-box"></i> Orders</a>
+                        <a href="#"><i class="fas fa-history"></i> Order History</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="{{ route('profile.edit') }}"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="{{ route('security') }}"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="{{ route('notifications') }}"><i class="fas fa-bell"></i> Notifications</a>
+                        <div class="dropdown-divider"></div>
+                        <form action="{{ route('logout') }}" method="POST" style="margin:0">
+                            @csrf
+                            <button type="submit" style="all:unset; display:flex; align-items:center; width:100%; cursor:pointer; padding:14px 25px; border-radius:10px; color:var(--accent1); font-weight:600; font-size:0.95rem;">
+                                <i class="fas fa-sign-out-alt" style="margin-right:15px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; background:rgba(193,54,8,0.1); border-radius:8px; padding:5px; color:var(--accent1);"></i>
+                                Sign Out
+                            </button>
+                        </form>
+                        @else
+                        <a href="{{ route('login') }}" style="background-color: var(--primary); justify-content:center;">Sign In</a>
+                        @endauth
+                    </div>
+                </div>
+
+                <a href="#" class="icon-link">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                </a>
+
+                <a href="{{ route('cart') }}" class="icon-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ Main: Notifications ============ -->
+    <div class="min-h-screen bg-gray-50">
+        <!-- Page header -->
+        <div class="bg-white py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <nav class="flex items-center text-sm text-gray-500 mb-3" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}" class="hover:text-orange-600">Home</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <a href="{{ route('profile') }}" class="hover:text-orange-600">Profile</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <span class="text-gray-900 font-medium">Notifications</span>
+                </nav>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Notifications</h1>
+                        <p class="text-gray-500 mt-1 text-sm sm:text-base">
+                            Stay up to date with your orders, offers and account activity.
+                        </p>
+                    </div>
+                    <a href="{{ route('profile') }}" class="btn btn-ghost self-start sm:self-auto">
+                        <i class="fas fa-arrow-left"></i> Back to Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+
+                <!-- ============ Sidebar ============ -->
+                <div class="w-full lg:w-1/4">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Account Settings</h2>
+                        </div>
+                        <nav class="p-2">
+                            <a href="{{ route('profile') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition">
+                                <i class="fas fa-user-circle mr-3 w-5 text-center"></i> Profile Overview
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-credit-card mr-3 w-5 text-center"></i> Payment Methods
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-box mr-3 w-5 text-center"></i> My Orders
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-heart mr-3 w-5 text-center"></i> Wishlist
+                            </a>
+                            <a href="{{ route('profile.edit') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-cog mr-3 w-5 text-center"></i> Account Settings
+                            </a>
+                            <a href="{{ route('security') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-lock mr-3 w-5 text-center"></i> Security
+                            </a>
+                            <a href="{{ route('notifications') }}" class="flex items-center px-4 py-3 text-sm font-medium text-white rounded-md bg-orange-600 mt-1">
+                                <i class="fas fa-bell mr-3 w-5 text-center"></i> Notifications
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-red-700 hover:text-red-800 hover:bg-red-50 rounded-md mt-1 transition">
+                                <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i> Sign Out
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">At a Glance</h2>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Unread</span>
+                                <span class="badge badge-warning" id="unreadPill">
+                                    <i class="fas fa-circle"></i> 0
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Total</span>
+                                <span class="text-sm font-semibold text-gray-900" id="totalPill">0</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">This week</span>
+                                <span class="text-sm font-semibold text-gray-900" id="weekPill">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Tip</h2>
+                        </div>
+                        <div class="p-5 text-sm text-gray-600 space-y-3">
+                            <p>You can fine-tune which notifications you receive and where they're delivered.</p>
+                            <button type="button" class="btn btn-ghost btn-sm w-full" id="scrollToPrefs">
+                                <i class="fas fa-sliders"></i> Manage Preferences
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============ Main content ============ -->
+                <div class="w-full lg:w-3/4">
+
+                    {{-- Flash --}}
+                    @if(session('status'))
+                        <div class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    <!-- Summary bar -->
+                    <div class="summary-bar">
+                        <div class="summary-info">
+                            <div class="summary-icon"><i class="fas fa-bell"></i></div>
+                            <div>
+                                <h3>You have <span id="summaryCount">0</span> unread notifications</h3>
+                                <p>Keep on top of orders, offers and security alerts.</p>
+                            </div>
+                        </div>
+                        <div class="summary-actions">
+                            <button type="button" class="btn btn-primary" id="markAllReadBtn">
+                                <i class="fas fa-check-double"></i> Mark all read
+                            </button>
+                            <button type="button" class="btn" id="clearAllBtn">
+                                <i class="fas fa-broom"></i> Clear all
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inbox -->
+                    <div class="section-card">
+                        <div class="section-head">
+                            <h2><i class="fas fa-inbox"></i> Inbox</h2>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs text-gray-500">Showing <strong id="visibleCount">0</strong></span>
+                                <div class="h-4 w-px bg-gray-300"></div>
+                                <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">
+                                    <i class="fas fa-arrows-rotate"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filter tabs -->
+                        <div class="filter-tabs" id="filterTabs">
+                            <button type="button" class="filter-tab active" data-filter="all">
+                                <i class="fas fa-list"></i> All <span class="count" data-count="all">0</span>
+                            </button>
+                            <button type="button" class="filter-tab" data-filter="unread">
+                                <i class="fas fa-envelope"></i> Unread <span class="count" data-count="unread">0</span>
+                            </button>
+                            <button type="button" class="filter-tab" data-filter="order">
+                                <i class="fas fa-box"></i> Orders <span class="count" data-count="order">0</span>
+                            </button>
+                            <button type="button" class="filter-tab" data-filter="promotion">
+                                <i class="fas fa-tag"></i> Offers <span class="count" data-count="promotion">0</span>
+                            </button>
+                            <button type="button" class="filter-tab" data-filter="security">
+                                <i class="fas fa-shield-alt"></i> Security <span class="count" data-count="security">0</span>
+                            </button>
+                            <button type="button" class="filter-tab" data-filter="account">
+                                <i class="fas fa-user"></i> Account <span class="count" data-count="account">0</span>
+                            </button>
+                        </div>
+
+                        <!-- Notification list -->
+                        <div class="notif-list" id="notifList">
+
+                            <!-- Order shipped -->
+                            <div class="notif-item unread" data-type="order">
+                                <div class="notif-icon order"><i class="fas fa-box"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>Your order #PM-12458 has shipped</h4>
+                                        <span class="notif-time">2 min ago</span>
+                                    </div>
+                                    <p>Good news! Your package is on the way and is expected to arrive on <strong>July 15</strong>.
+                                        <a href="#">Track order →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge order"><i class="fas fa-box"></i> Order update</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Security alert -->
+                            <div class="notif-item unread" data-type="security">
+                                <div class="notif-icon security"><i class="fas fa-shield-alt"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>New sign-in from an unrecognized device</h4>
+                                        <span class="notif-time">1 hour ago</span>
+                                    </div>
+                                    <p>We detected a sign-in from <strong>Chrome · Windows</strong> in Boston, US. If this wasn't you,
+                                        <a href="{{ route('security') }}">secure your account →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge security"><i class="fas fa-triangle-exclamation"></i> Security alert</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Promotion -->
+                            <div class="notif-item unread" data-type="promotion">
+                                <div class="notif-icon promotion"><i class="fas fa-tag"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>Flash sale: up to 40% off electronics</h4>
+                                        <span class="notif-time">3 hours ago</span>
+                                    </div>
+                                    <p>Today only — grab your favorite gadgets at unbeatable prices before they run out.
+                                        <a href="#">Shop the sale →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge promotion"><i class="fas fa-tag"></i> Promotion</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Wishlist back in stock -->
+                            <div class="notif-item" data-type="promotion">
+                                <div class="notif-icon wishlist"><i class="fas fa-heart"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>Back in stock: Wireless Noise-Cancelling Headphones</h4>
+                                        <span class="notif-time">Yesterday</span>
+                                    </div>
+                                    <p>The item on your wishlist is available again — limited quantities.
+                                        <a href="#">View product →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge promotion"><i class="fas fa-heart"></i> Wishlist</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Order delivered -->
+                            <div class="notif-item" data-type="order">
+                                <div class="notif-icon order"><i class="fas fa-circle-check"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>Order #PM-12432 delivered</h4>
+                                        <span class="notif-time">2 days ago</span>
+                                    </div>
+                                    <p>Your order was delivered on July 13. We'd love to hear your feedback.
+                                        <a href="#">Leave a review →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge order"><i class="fas fa-box"></i> Order update</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Account update -->
+                            <div class="notif-item" data-type="account">
+                                <div class="notif-icon account"><i class="fas fa-user-pen"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>Profile information updated</h4>
+                                        <span class="notif-time">3 days ago</span>
+                                    </div>
+                                    <p>Your email address and phone number were updated from Chrome on MacBook Pro.
+                                        <a href="{{ route('profile.edit') }}">Review changes →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge account"><i class="fas fa-user"></i> Account</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Promotion 2 -->
+                            <div class="notif-item" data-type="promotion">
+                                <div class="notif-icon promotion"><i class="fas fa-gift"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>You've unlocked 500 bonus reward points</h4>
+                                        <span class="notif-time">5 days ago</span>
+                                    </div>
+                                    <p>Thanks for being a Gold Member! Use your points at checkout to save on your next order.
+                                        <a href="#">View rewards →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge promotion"><i class="fas fa-gift"></i> Rewards</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Security 2 -->
+                            <div class="notif-item" data-type="security">
+                                <div class="notif-icon security"><i class="fas fa-key"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>Your password was changed</h4>
+                                        <span class="notif-time">1 week ago</span>
+                                    </div>
+                                    <p>Your account password was changed successfully. If this wasn't you,
+                                        <a href="{{ route('security') }}">reset it immediately →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge security"><i class="fas fa-shield-alt"></i> Security alert</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- System -->
+                            <div class="notif-item" data-type="account">
+                                <div class="notif-icon system"><i class="fas fa-megaphone"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-head">
+                                        <h4>We've updated our Privacy Policy</h4>
+                                        <span class="notif-time">2 weeks ago</span>
+                                    </div>
+                                    <p>Read about the changes and how they affect your account.
+                                        <a href="#">View policy →</a></p>
+                                    <div class="notif-meta">
+                                        <span class="notif-badge account"><i class="fas fa-info-circle"></i> System</span>
+                                    </div>
+                                </div>
+                                <div class="notif-actions">
+                                    <button type="button" class="notif-action mark-read" title="Mark as read" aria-label="Mark as read">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button type="button" class="notif-action delete" title="Delete" aria-label="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Empty state -->
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+                            <h3>You're all caught up</h3>
+                            <p id="emptyText">No notifications to show in this category.</p>
+                        </div>
+
+                        <div class="load-more-wrap" id="loadMoreWrap">
+                            <button type="button" class="btn btn-ghost" id="loadMoreBtn">
+                                <i class="fas fa-arrows-rotate"></i> Load older notifications
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ============ Preferences ============ -->
+                    <div class="section-card" id="preferencesSection">
+                        <div class="section-head">
+                            <h2><i class="fas fa-sliders"></i> Notification Preferences</h2>
+                            <span class="text-xs text-gray-500">Changes save automatically</span>
+                        </div>
+                        <div class="section-body" style="padding-top:0.5rem;">
+
+                            <!-- Channels -->
+                            <div class="border-b border-gray-200 pb-2 mb-2">
+                                <h3 class="text-sm font-semibold text-gray-900 mt-4 mb-3">Delivery Channels</h3>
+
+                                <div class="pref-row">
+                                    <div class="pref-icon"><i class="fas fa-envelope"></i></div>
+                                    <div class="pref-info">
+                                        <h4>Email</h4>
+                                        <p>Receive notifications in your inbox.</p>
+                                    </div>
+                                    <div class="channel-pills" data-pref="email">
+                                        <button type="button" class="channel-pill active" data-value="1">On</button>
+                                        <button type="button" class="channel-pill" data-value="0">Off</button>
+                                    </div>
+                                </div>
+
+                                <div class="pref-row">
+                                    <div class="pref-icon"><i class="fas fa-mobile-screen-button"></i></div>
+                                    <div class="pref-info">
+                                        <h4>Push Notifications</h4>
+                                        <p>Get instant alerts on your devices.</p>
+                                    </div>
+                                    <div class="channel-pills" data-pref="push">
+                                        <button type="button" class="channel-pill active" data-value="1">On</button>
+                                        <button type="button" class="channel-pill" data-value="0">Off</button>
+                                    </div>
+                                </div>
+
+                                <div class="pref-row">
+                                    <div class="pref-icon"><i class="fas fa-comment-sms"></i></div>
+                                    <div class="pref-info">
+                                        <h4>SMS</h4>
+                                        <p>Text messages for critical alerts only.</p>
+                                    </div>
+                                    <div class="channel-pills" data-pref="sms">
+                                        <button type="button" class="channel-pill" data-value="1">On</button>
+                                        <button type="button" class="channel-pill active" data-value="0">Off</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Categories -->
+                            <div class="pb-2 mb-2">
+                                <h3 class="text-sm font-semibold text-gray-900 mt-4 mb-3">Categories</h3>
+
+                                <label class="pref-row" for="catOrders" style="cursor:pointer;">
+                                    <div class="pref-icon" style="background:var(--info-light); color:var(--info);"><i class="fas fa-box"></i></div>
+                                    <div class="pref-info">
+                                        <h4>Order Updates</h4>
+                                        <p>Shipping, delivery and returns.</p>
+                                    </div>
+                                    <span class="switch">
+                                        <input type="checkbox" id="catOrders" name="cat_orders" checked>
+                                        <span class="slider"></span>
+                                    </span>
+                                </label>
+
+                                <label class="pref-row" for="catPromos" style="cursor:pointer;">
+                                    <div class="pref-icon" style="background:var(--pink-light); color:var(--pink);"><i class="fas fa-tag"></i></div>
+                                    <div class="pref-info">
+                                        <h4>Promotions &amp; Offers</h4>
+                                        <p>Deals, coupons and sale announcements.</p>
+                                    </div>
+                                    <span class="switch">
+                                        <input type="checkbox" id="catPromos" name="cat_promos" checked>
+                                        <span class="slider"></span>
+                                    </span>
+                                </label>
+
+                                <label class="pref-row" for="catSecurity" style="cursor:pointer;">
+                                    <div class="pref-icon" style="background:var(--danger-light); color:var(--danger);"><i class="fas fa-shield-alt"></i></div>
+                                    <div class="pref-info">
+                                        <h4>Security Alerts</h4>
+                                        <p>Login attempts, password and 2FA changes.</p>
+                                    </div>
+                                    <span class="switch">
+                                        <input type="checkbox" id="catSecurity" name="cat_security" checked>
+                                        <span class="slider"></span>
+                                    </span>
+                                </label>
+
+                                <label class="pref-row" for="catAccount" style="cursor:pointer;">
+                                    <div class="pref-icon" style="background:var(--purple-light); color:var(--purple);"><i class="fas fa-user"></i></div>
+                                    <div class="pref-info">
+                                        <h4>Account Activity</h4>
+                                        <p>Profile changes and newsletter.</p>
+                                    </div>
+                                    <span class="switch">
+                                        <input type="checkbox" id="catAccount" name="cat_account" checked>
+                                        <span class="slider"></span>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <!-- Quiet hours -->
+                            <div class="border-t border-gray-200 pt-5 mt-3">
+                                <label class="pref-row" for="quietHoursEnabled" style="cursor:pointer; border-bottom:none;">
+                                    <div class="pref-icon"><i class="fas fa-moon"></i></div>
+                                    <div class="pref-info">
+                                        <h4>Quiet Hours</h4>
+                                        <p>Pause non-critical notifications during these hours.</p>
+                                    </div>
+                                    <span class="switch">
+                                        <input type="checkbox" id="quietHoursEnabled" name="quiet_hours_enabled" checked>
+                                        <span class="slider"></span>
+                                    </span>
+                                </label>
+
+                                <div class="quiet-hours-grid" id="quietHoursFields">
+                                    <div>
+                                        <label class="form-label" for="quietFrom">From</label>
+                                        <input type="time" id="quietFrom" name="quiet_from" value="22:00" class="form-input">
+                                    </div>
+                                    <div>
+                                        <label class="form-label" for="quietTo">To</label>
+                                        <input type="time" id="quietTo" name="quiet_to" value="07:00" class="form-input">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Confirm modal ============ -->
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-box">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i>
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" class="text-lg font-semibold text-gray-900">Confirm action</h3>
+                    <p id="confirmModalText" class="text-sm text-gray-500 mt-2">
+                        Are you sure you want to continue?
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-5">
+                <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-circle-check"></i>
+        <span id="toastMessage">Done</span>
+    </div>
+
+    <!-- ============ Footer ============ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Information</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Terms &amp; Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Returns &amp; Exchanges</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 1234 Shopping Street, Retail City</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@mart.com</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ProMart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ Scripts ============ -->
+    <script>
+        /* ---------- Account dropdown ---------- */
+        const account = document.querySelector('.account-dropdown');
+        const accountDrop = document.querySelector('.dropdown-content');
+        if (account && accountDrop) {
+            account.addEventListener('click', e => {
+                e.stopPropagation();
+                accountDrop.classList.toggle('dropdown-content-clicked');
+            });
+            document.addEventListener('click', ev => {
+                if (!account.contains(ev.target) && !accountDrop.contains(ev.target)) {
+                    accountDrop.classList.remove('dropdown-content-clicked');
+                }
+            });
+        }
+
+        /* ---------- Toast helper ---------- */
+        let toastTimer = null;
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+
+        function showToast(message, type = 'success') {
+            toastMsg.textContent = message;
+            toastEl.className = 'toast show ' + type;
+            toastEl.querySelector('i').className =
+                type === 'error' ? 'fas fa-circle-xmark' :
+                type === 'info'  ? 'fas fa-circle-info' :
+                                    'fas fa-circle-check';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+        }
+
+        /* ---------- State ---------- */
+        const notifList = document.getElementById('notifList');
+        const emptyState = document.getElementById('emptyState');
+        const emptyText = document.getElementById('emptyText');
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        let currentFilter = 'all';
+
+        function getItems() {
+            return Array.from(notifList.querySelectorAll('.notif-item'));
+        }
+
+        function itemMatches(item, filter) {
+            if (filter === 'all')    return true;
+            if (filter === 'unread') return item.classList.contains('unread');
+            return item.dataset.type === filter;
+        }
+
+        function refreshStats() {
+            const items = getItems();
+
+            // per-category counts (not affected by current filter)
+            const counts = { all: items.length, unread: 0, order: 0, promotion: 0, security: 0, account: 0 };
+            items.forEach(item => {
+                if (item.classList.contains('unread')) counts.unread++;
+                const t = item.dataset.type;
+                if (counts[t] !== undefined) counts[t]++;
+            });
+
+            document.querySelectorAll('[data-count]').forEach(el => {
+                const key = el.dataset.count;
+                el.textContent = counts[key] ?? 0;
+            });
+
+            // sidebar + summary
+            document.getElementById('unreadPill').innerHTML = '<i class="fas fa-circle"></i> ' + counts.unread;
+            document.getElementById('totalPill').textContent = counts.all;
+            document.getElementById('summaryCount').textContent = counts.unread;
+            document.getElementById('weekPill').textContent = Math.min(counts.all, 7);
+
+            // visible count after applying filter
+            const visible = items.filter(i => itemMatches(i, currentFilter)).length;
+            document.getElementById('visibleCount').textContent = visible;
+
+            // empty state per filter
+            emptyState.classList.toggle('show', visible === 0);
+            loadMoreWrap.style.display = visible === 0 ? 'none' : '';
+            const emptyByFilter = {
+                all: 'You have no notifications yet.',
+                unread: 'You have no unread notifications. Nice!',
+                order: 'No order updates right now.',
+                promotion: 'No offers at the moment.',
+                security: 'No security alerts.',
+                account: 'No account activity to show.'
+            };
+            emptyText.textContent = emptyByFilter[currentFilter] || 'Nothing here.';
+        }
+
+        function applyFilter(filter) {
+            currentFilter = filter;
+            getItems().forEach(item => {
+                item.style.display = itemMatches(item, filter) ? '' : 'none';
+            });
+            document.querySelectorAll('.filter-tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.filter === filter);
+            });
+            refreshStats();
+        }
+
+        /* ---------- Filter tabs ---------- */
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+        });
+
+        /* ---------- Mark as read ---------- */
+        function markRead(item) {
+            if (!item) return;
+            const wasUnread = item.classList.contains('unread');
+            item.classList.remove('unread');
+            if (wasUnread && currentFilter === 'unread') item.style.display = 'none';
+            refreshStats();
+        }
+
+        notifList.addEventListener('click', e => {
+            const markBtn = e.target.closest('.mark-read');
+            if (markBtn) {
+                const item = markBtn.closest('.notif-item');
+                markRead(item);
+                showToast('Marked as read', 'success');
+                return;
+            }
+
+            const delBtn = e.target.closest('.notif-action.delete');
+            if (delBtn) {
+                const item = delBtn.closest('.notif-item');
+                item.style.transition = 'opacity 0.25s, transform 0.25s';
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-10px)';
+                setTimeout(() => {
+                    item.remove();
+                    refreshStats();
+                }, 220);
+                showToast('Notification removed', 'info');
+            }
+        });
+
+        /* ---------- Mark all read ---------- */
+        document.getElementById('markAllReadBtn').addEventListener('click', () => {
+            const items = getItems();
+            const unread = items.filter(i => i.classList.contains('unread'));
+            if (unread.length === 0) {
+                showToast('Nothing to mark — you\u2019re all caught up.', 'info');
+                return;
+            }
+            unread.forEach(i => i.classList.remove('unread'));
+            if (currentFilter === 'unread') {
+                unread.forEach(i => i.style.display = 'none');
+            }
+            refreshStats();
+            showToast(`Marked ${unread.length} notification${unread.length === 1 ? '' : 's'} as read.`, 'success');
+        });
+
+        /* ---------- Confirm modal helper ---------- */
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmTitle = document.getElementById('confirmModalTitle');
+        const confirmText  = document.getElementById('confirmModalText');
+        const confirmOk    = document.getElementById('confirmOk');
+        const confirmCancel= document.getElementById('confirmCancel');
+        let pendingAction  = null;
+
+        function openConfirm(title, text, onConfirm) {
+            confirmTitle.textContent = title;
+            confirmText.textContent  = text;
+            pendingAction = onConfirm;
+            confirmModal.classList.add('open');
+        }
+
+        function closeConfirm() {
+            confirmModal.classList.remove('open');
+            pendingAction = null;
+        }
+
+        confirmCancel.addEventListener('click', closeConfirm);
+        confirmModal.addEventListener('click', e => {
+            if (e.target === confirmModal) closeConfirm();
+        });
+        confirmOk.addEventListener('click', () => {
+            const action = pendingAction;
+            closeConfirm();
+            if (typeof action === 'function') action();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && confirmModal.classList.contains('open')) closeConfirm();
+        });
+
+        /* ---------- Clear all ---------- */
+        document.getElementById('clearAllBtn').addEventListener('click', () => {
+            const total = getItems().length;
+            if (total === 0) {
+                showToast('Your inbox is already empty.', 'info');
+                return;
+            }
+            openConfirm(
+                'Clear all notifications?',
+                `This will permanently remove all ${total} notifications. This cannot be undone.`,
+                () => {
+                    notifList.innerHTML = '';
+                    refreshStats();
+                    showToast('All notifications cleared.', 'success');
+                }
+            );
+        });
+
+        /* ---------- Refresh (demo) ---------- */
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            showToast('Notifications refreshed.', 'info');
+            refreshStats();
+        });
+
+        /* ---------- Load more (demo) ---------- */
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+            showToast('No older notifications available (demo).', 'info');
+        });
+
+        /* ---------- Preferences: channel pills ---------- */
+        document.querySelectorAll('.channel-pills').forEach(group => {
+            group.querySelectorAll('.channel-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    group.querySelectorAll('.channel-pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    const pref = group.dataset.pref;
+                    const label = { email: 'Email', push: 'Push', sms: 'SMS' }[pref] || pref;
+                    const on = pill.dataset.value === '1';
+                    showToast(`${label} notifications turned ${on ? 'on' : 'off'}.`, on ? 'success' : 'info');
+                });
+            });
+        });
+
+        /* ---------- Preferences: category switches ---------- */
+        [
+            { id: 'catOrders',   label: 'Order updates' },
+            { id: 'catPromos',   label: 'Promotions' },
+            { id: 'catSecurity', label: 'Security alerts' },
+            { id: 'catAccount',  label: 'Account activity' }
+        ].forEach(({ id, label }) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('change', () => {
+                showToast(`${label} ${el.checked ? 'enabled' : 'disabled'}.`, el.checked ? 'success' : 'info');
+            });
+        });
+
+        /* ---------- Quiet hours ---------- */
+        const quietHoursEnabled = document.getElementById('quietHoursEnabled');
+        const quietHoursFields  = document.getElementById('quietHoursFields');
+
+        function updateQuietHoursUI() {
+            const on = quietHoursEnabled.checked;
+            quietHoursFields.style.opacity = on ? '1' : '0.45';
+            quietHoursFields.style.pointerEvents = on ? '' : 'none';
+        }
+        if (quietHoursEnabled) {
+            updateQuietHoursUI();
+            quietHoursEnabled.addEventListener('change', () => {
+                updateQuietHoursUI();
+                showToast(`Quiet hours ${quietHoursEnabled.checked ? 'enabled' : 'disabled'}.`, quietHoursEnabled.checked ? 'success' : 'info');
+            });
+        }
+
+        /* ---------- Scroll to preferences ---------- */
+        document.getElementById('scrollToPrefs').addEventListener('click', () => {
+            document.getElementById('preferencesSection')
+                .scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        /* ---------- Init ---------- */
+        refreshStats();
+    </script>
+</body>
+</html>

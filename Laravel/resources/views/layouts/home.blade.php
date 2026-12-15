@@ -1232,7 +1232,7 @@
 
                         <a href="#"><i class="fas fa-cog"></i> Account Settings</a>
                         <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
-                        <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+                        <a href="{{ route('notifications') }}"><i class="fas fa-bell"></i> Notifications</a>
 
                         <div class="dropdown-divider"></div>
                         <form method="POST" action="{{ route('logout') }}">

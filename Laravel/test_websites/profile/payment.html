@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Methods — @yield('title', config('app.name'))</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============ HEADER (kept as custom CSS) ============ */
+        header {
+            background-color: var(--light);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .search-bar {
+            flex: 0 0 45%;
+            display: flex;
+            background: var(--light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar:focus-within { box-shadow: 0 0 0 2px var(--primary); }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover { background: #e6ac00; }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.8rem;
+            position: relative;
+        }
+
+        .icon-link {
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover { color: var(--accent1); }
+        .icon-link i { font-size: 1.4rem; margin-bottom: 0.2rem; }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .account-dropdown { position: relative; display: inline-block; z-index: 1000; }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -100px;
+            background-color: var(--light);
+            min-width: 280px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            z-index: 100;
+            padding: 20px 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .account-dropdown:hover .dropdown-content,
+        .dropdown-content-clicked {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-header {
+            padding: 0 25px 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info { flex: 1; }
+        .user-name { font-weight: 600; margin-bottom: 3px; color: var(--text); }
+        .user-email { font-size: 0.85rem; color: var(--text-light); }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .dropdown-content a:hover::before { left: 100%; }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 192, 0, 0.08);
+            color: var(--accent1);
+            padding-left: 30px;
+        }
+
+        .dropdown-content a i {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(193, 54, 8, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            color: var(--accent1);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover i {
+            background: var(--accent1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dropdown-divider { height: 1px; background: rgba(0,0,0,0.05); margin: 10px 0; }
+
+        /* ============ FOOTER (kept as custom CSS) ============ */
+        footer {
+            background: var(--light); color: var(--text);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem; margin-bottom: 1.5rem;
+            color: var(--accent1); position: relative; padding-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-column h3::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 40px; height: 3px; background: var(--primary); border-radius: 2px;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a {
+            color: var(--text-light); text-decoration: none;
+            transition: color 0.3s; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .footer-links a i { width: 20px; color: var(--accent2); }
+        .footer-links a:hover { color: var(--accent1); }
+
+        .social-icons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-icons a {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; background: var(--light-bg);
+            border-radius: 50%; color: var(--text); font-size: 1.2rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .social-icons a:hover { background: var(--primary); transform: translateY(-3px); }
+
+        .contact-info p {
+            display: flex; align-items: center; gap: 0.8rem;
+            margin-bottom: 0.8rem; color: var(--text-light);
+        }
+        .contact-info i { color: var(--accent1); width: 20px; }
+
+        .footer-bottom {
+            text-align: center; padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light); font-size: 0.9rem;
+        }
+
+        /* Header-only responsive */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 1rem; }
+            .search-bar { width: 100%; max-width: 500px; }
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-content { min-width: 250px; right: -20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============ Header ============ -->
+    <header>
+        <div class="header-container">
+            <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-icons">
+                <div class="account-dropdown">
+                    <a href="#" class="icon-link">
+                        <i class="fas fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                    <div class="dropdown-content">
+                        @auth
+                        <div class="dropdown-header">
+                            <div class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                            <div class="user-info">
+                                <div class="user-name">{{ auth()->user()->name }}</div>
+                                <div class="user-email">{{ auth()->user()->email }}</div>
+                            </div>
+                        </div>
+                        <a href="{{ route('profile') }}"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-box"></i> Orders</a>
+                        <a href="#"><i class="fas fa-history"></i> Order History</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="{{ route('account.settings') }}"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="{{ route('security') }}"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="{{ route('notifications') }}"><i class="fas fa-bell"></i> Notifications</a>
+                        <div class="dropdown-divider"></div>
+                        <form action="{{ route('logout') }}" method="POST" style="margin:0">
+                            @csrf
+                            <button type="submit" style="all:unset; display:flex; align-items:center; width:100%; cursor:pointer; padding:14px 25px; border-radius:10px; color:var(--accent1); font-weight:600; font-size:0.95rem;">
+                                <i class="fas fa-sign-out-alt" style="margin-right:15px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; background:rgba(193,54,8,0.1); border-radius:8px; padding:5px; color:var(--accent1);"></i>
+                                Sign Out
+                            </button>
+                        </form>
+                        @else
+                        <a href="{{ route('login') }}" style="background-color: var(--primary); justify-content:center;">Sign In</a>
+                        @endauth
+                    </div>
+                </div>
+
+                <a href="#" class="icon-link"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+                <a href="{{ route('cart') }}" class="icon-link cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ Main (all Tailwind) ============ -->
+    <div class="min-h-screen bg-gray-50">
+        <!-- Page header -->
+        <div class="bg-white py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <nav class="flex items-center text-sm text-gray-500 mb-3" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}" class="hover:text-orange-600">Home</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <a href="{{ route('account.settings') }}" class="hover:text-orange-600">Account Settings</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
+                    <span class="text-gray-900 font-medium">Payment Methods</span>
+                </nav>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Payment Methods</h1>
+                        <p class="text-gray-500 mt-1 text-sm sm:text-base">
+                            Set up the payment methods you want to use at checkout. Your default is pre-selected automatically.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+
+                <!-- Sidebar -->
+                <div class="w-full lg:w-1/4">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Account Settings</h2>
+                        </div>
+                        <nav class="p-2">
+                            <a href="{{ route('profile') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition">
+                                <i class="fas fa-user-circle mr-3 w-5 text-center"></i> Profile Overview
+                            </a>
+                            <a href="{{ route('payments') }}" class="flex items-center px-4 py-3 text-sm font-medium text-white rounded-md bg-orange-600 mt-1">
+                                <i class="fas fa-credit-card mr-3 w-5 text-center"></i> Payment Methods
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-box mr-3 w-5 text-center"></i> My Orders
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-heart mr-3 w-5 text-center"></i> Wishlist
+                            </a>
+                            <a href="{{ route('account.settings') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-cog mr-3 w-5 text-center"></i> Account Settings
+                            </a>
+                            <a href="{{ route('security') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-lock mr-3 w-5 text-center"></i> Security
+                            </a>
+                            <a href="{{ route('notifications') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                                <i class="fas fa-bell mr-3 w-5 text-center"></i> Notifications
+                            </a>
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-red-700 hover:text-red-800 hover:bg-red-50 rounded-md mt-1 transition">
+                                <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i> Sign Out
+                            </a>
+                        </nav>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Payment Summary</h2>
+                        </div>
+                        <div class="p-5 space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Mobile money</span>
+                                <span class="font-semibold text-gray-900" id="summaryMomoCount">0</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Cards</span>
+                                <span class="font-semibold text-gray-900" id="summaryCardCount">0</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Default method</span>
+                                <span class="font-semibold text-gray-900 text-right" id="summaryDefaultLabel">None</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Wallet balance</span>
+                                <span class="font-semibold text-gray-900">UGX 850,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Help -->
+                    <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h2 class="text-lg font-medium text-gray-900">Need Help?</h2>
+                        </div>
+                        <div class="p-5 text-sm text-gray-600 space-y-3">
+                            <p>Having trouble with mobile money or cash on delivery? Our support team is available 24/7.</p>
+                            <a href="#" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition w-full">
+                                <i class="fas fa-life-ring"></i> Contact Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main content -->
+                <div class="w-full lg:w-3/4">
+
+                    @if(session('status'))
+                        <div class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    <!-- Wallet -->
+                    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-gradient-to-br from-gray-800 to-gray-700 p-6 text-white relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-yellow-400/20 blur-2xl pointer-events-none"></div>
+                        <div class="relative z-10">
+                            <div class="text-xs font-medium uppercase tracking-wider text-white/70">Wallet Balance</div>
+                            <div class="mt-1 flex items-baseline gap-1 text-3xl font-bold">UGX 850,000 <small class="text-sm font-normal text-white/60">UGX</small></div>
+                            <div class="mt-2 inline-flex items-center gap-1 rounded-full bg-yellow-400/15 px-3 py-1 text-xs font-semibold text-yellow-300">
+                                <i class="fas fa-star"></i> 1,250 reward points · Gold Member
+                            </div>
+                        </div>
+                        <div class="relative z-10 flex flex-wrap gap-2">
+                            <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm hover:bg-white/20 transition" id="topUpBtn">
+                                <i class="fas fa-plus"></i> Top Up
+                            </button>
+                            <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-yellow-300 transition" id="useWalletBtn">
+                                <i class="fas fa-bolt"></i> Auto-apply at Checkout
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ============ Mobile Money Section ============ -->
+                    <div class="mb-6 overflow-hidden rounded-xl bg-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+                            <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
+                                <i class="fas fa-mobile-alt text-orange-700"></i> Mobile Money
+                            </h2>
+                            <span class="text-xs text-gray-500" id="momoCountLabel">0 accounts on file</span>
+                        </div>
+                        <div class="p-6">
+                            <div id="momoEmpty" class="hidden flex-col items-center justify-center py-10 text-center">
+                                <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                                    <i class="fas fa-mobile-alt text-2xl text-gray-400"></i>
+                                </div>
+                                <p class="text-sm font-medium text-gray-700">No mobile money accounts yet</p>
+                                <p class="text-xs text-gray-500 mt-1">Add an MTN MoMo or Airtel Money number to get started.</p>
+                                <button type="button" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600 transition" onclick="openMomoModal()">
+                                    <i class="fas fa-plus"></i> Add Mobile Money
+                                </button>
+                            </div>
+
+                            <div id="momoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <!-- JS-populated -->
+                            </div>
+
+                            <div class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
+                                <i class="fas fa-lock mt-0.5 shrink-0 text-base"></i>
+                                <div>
+                                    <strong>Your payment information is secure.</strong>
+                                    We use industry-standard encryption and never store your full mobile money number on our servers.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Cards Section ============ -->
+                    <div class="mb-6 overflow-hidden rounded-xl bg-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+                            <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
+                                <i class="fas fa-credit-card text-orange-700"></i> Cards
+                            </h2>
+                            <span class="text-xs text-gray-500" id="cardCountLabel">0 cards on file</span>
+                        </div>
+                        <div class="p-6">
+                            <div id="cardEmpty" class="hidden flex-col items-center justify-center py-10 text-center">
+                                <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                                    <i class="fas fa-credit-card text-2xl text-gray-400"></i>
+                                </div>
+                                <p class="text-sm font-medium text-gray-700">No cards saved yet</p>
+                                <p class="text-xs text-gray-500 mt-1">Add a Visa, Mastercard or Amex card to pay by card.</p>
+                                <button type="button" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600 transition" onclick="openCardModal()">
+                                    <i class="fas fa-plus"></i> Add Card
+                                </button>
+                            </div>
+
+                            <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                                <!-- JS-populated -->
+                            </div>
+
+                            <div class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
+                                <i class="fas fa-lock mt-0.5 shrink-0 text-base"></i>
+                                <div>
+                                    <strong>Your card details are secure.</strong>
+                                    We use 256-bit encryption and PCI-DSS compliant processing. Your full card number is never stored.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Cash on Delivery ============ -->
+                    <div class="mb-6 overflow-hidden rounded-xl bg-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+                            <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
+                                <i class="fas fa-truck text-orange-700"></i> Cash on Delivery
+                            </h2>
+                        </div>
+                        <div class="p-6">
+                            <div id="codRow" class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-gray-200 p-4 transition" data-payment-id="cod" data-payment-label="Cash on Delivery" data-type="cod">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+                                        <i class="fas fa-truck text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-900">
+                                            Cash on Delivery
+                                            <span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600" id="codBadge"><i class="fas fa-circle text-[0.55rem]"></i> Enabled</span>
+                                        </h4>
+                                        <p class="mt-0.5 text-xs text-gray-500">Pay in cash when your order arrives</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" id="codDefaultBtn" class="set-default-btn inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-500 transition disabled:cursor-not-allowed [&:not(.active):hover]:border-yellow-400 [&:not(.active):hover]:text-orange-700 [&.active]:border-green-600 [&.active]:bg-green-50 [&.active]:text-green-600">
+                                        <i class="fas fa-star"></i> Set Default
+                                    </button>
+                                    <label class="relative inline-flex h-[26px] w-[46px] cursor-pointer items-center">
+                                        <input type="checkbox" id="codToggle" class="peer sr-only" checked>
+                                        <span class="absolute inset-0 rounded-full bg-gray-300 transition peer-checked:bg-orange-700 peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-400/40 after:absolute after:bottom-[3px] after:left-[3px] after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition after:content-[''] peer-checked:after:translate-x-5"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Bank Transfer (Coming Soon) ============ -->
+                    <div class="mb-6 overflow-hidden rounded-xl bg-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+                            <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
+                                <i class="fas fa-building-columns text-orange-700"></i> Bank Transfer
+                            </h2>
+                            <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-gray-500">Coming Soon</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-col items-center justify-center py-8 text-center">
+                                <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                                    <i class="fas fa-hourglass-half text-2xl text-gray-400"></i>
+                                </div>
+                                <p class="text-sm font-medium text-gray-700">Coming Soon</p>
+                                <p class="text-xs text-gray-500 mt-1 max-w-sm">
+                                    We're working on adding bank transfer support for Stanbic, Centenary, DFCU, Standard Chartered and more.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ International Payments (Coming Soon) ============ -->
+                    <div class="mb-6 overflow-hidden rounded-xl bg-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+                            <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
+                                <i class="fas fa-globe text-orange-700"></i> International Payments
+                            </h2>
+                            <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-gray-500">Coming Soon</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex flex-col items-center justify-center py-8 text-center">
+                                <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                                    <i class="fas fa-hourglass-half text-2xl text-gray-400"></i>
+                                </div>
+                                <p class="text-sm font-medium text-gray-700">Coming Soon</p>
+                                <p class="text-xs text-gray-500 mt-1 max-w-sm">
+                                    PayPal, Flutterwave, Pesapal and other international gateways are on the way.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Billing Address ============ -->
+                    <div class="mb-6 overflow-hidden rounded-xl bg-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+                            <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
+                                <i class="fas fa-map-location-dot text-orange-700"></i> Billing Address
+                            </h2>
+                            <button type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition" id="addBillingBtn">
+                                <i class="fas fa-plus"></i> Add Address
+                            </button>
+                        </div>
+                        <div class="p-6" id="billingList">
+                            <div class="group mb-3 flex cursor-pointer items-center gap-4 rounded-lg border border-gray-200 p-4 transition last:mb-0 hover:border-yellow-400/50 [&.selected]:border-orange-700 [&.selected]:bg-yellow-400/5" data-address="home">
+                                <div class="relative h-5 w-5 shrink-0 rounded-full border-2 border-gray-200 transition [.selected_&]:border-orange-700">
+                                    <div class="absolute inset-[3px] hidden rounded-full bg-orange-700 [.selected_&]:block"></div>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-sm font-semibold text-gray-900">Home <span class="ml-1 inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-blue-600"><i class="fas fa-circle text-[0.55rem]"></i> Default</span></h4>
+                                    <p class="mt-0.5 text-xs text-gray-500">Plot 12, Ntinda Road, Kampala, Uganda</p>
+                                </div>
+                                <button type="button" class="edit-billing inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                                    <i class="fas fa-pen"></i> Edit
+                                </button>
+                            </div>
+                            <div class="group mb-3 flex cursor-pointer items-center gap-4 rounded-lg border border-gray-200 p-4 transition last:mb-0 hover:border-yellow-400/50 [&.selected]:border-orange-700 [&.selected]:bg-yellow-400/5" data-address="work">
+                                <div class="relative h-5 w-5 shrink-0 rounded-full border-2 border-gray-200 transition [.selected_&]:border-orange-700">
+                                    <div class="absolute inset-[3px] hidden rounded-full bg-orange-700 [.selected_&]:block"></div>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="text-sm font-semibold text-gray-900">Work</h4>
+                                    <p class="mt-0.5 text-xs text-gray-500">Innovation Village, Ntinda, Kampala, Uganda</p>
+                                </div>
+                                <button type="button" class="edit-billing inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                                    <i class="fas fa-pen"></i> Edit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ Recent Transactions ============ -->
+                    <div class="mb-6 overflow-hidden rounded-xl bg-white shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-6 py-4">
+                            <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
+                                <i class="fas fa-receipt text-orange-700"></i> Recent Transactions
+                            </h2>
+                            <a href="#" class="text-sm font-medium text-orange-600 hover:text-orange-500">View all →</a>
+                        </div>
+                        <div class="p-0">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                            <th class="px-4 py-3">Date</th>
+                                            <th class="px-4 py-3">Description</th>
+                                            <th class="px-4 py-3">Method</th>
+                                            <th class="px-4 py-3">Amount</th>
+                                            <th class="px-4 py-3">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-4 py-3">Jul 12, 2026</td>
+                                            <td class="px-4 py-3">Order #PM-12458</td>
+                                            <td class="px-4 py-3">MTN MoMo •••• 7712</td>
+                                            <td class="px-4 py-3">UGX 247,500</td>
+                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Paid</span></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-4 py-3">Jul 5, 2026</td>
+                                            <td class="px-4 py-3">Order #PM-12432</td>
+                                            <td class="px-4 py-3">Visa •••• 4242</td>
+                                            <td class="px-4 py-3">UGX 89,900</td>
+                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Paid</span></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-4 py-3">Jul 3, 2026</td>
+                                            <td class="px-4 py-3">Wallet top-up</td>
+                                            <td class="px-4 py-3">MTN MoMo •••• 7712</td>
+                                            <td class="px-4 py-3">+UGX 100,000</td>
+                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Completed</span></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-4 py-3">Jun 28, 2026</td>
+                                            <td class="px-4 py-3">Order #PM-12389</td>
+                                            <td class="px-4 py-3">Cash on Delivery</td>
+                                            <td class="px-4 py-3">UGX 420,750</td>
+                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-amber-700"><i class="fas fa-circle text-[0.55rem]"></i> Refunded</span></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50">
+                                            <td class="px-4 py-3">Jun 20, 2026</td>
+                                            <td class="px-4 py-3">Order #PM-12301</td>
+                                            <td class="px-4 py-3">Airtel Money •••• 2345</td>
+                                            <td class="px-4 py-3">UGX 59,900</td>
+                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Paid</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Mobile Money Modal ============ -->
+    <div class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/50 p-4" id="momoModal" role="dialog" aria-modal="true" aria-labelledby="momoModalTitle">
+        <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="momoModalTitle" class="text-lg font-semibold text-gray-900">Add Mobile Money</h3>
+                <button type="button" class="text-gray-400 hover:text-gray-600" id="momoModalClose">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="momoForm" novalidate>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoProvider">Provider <span class="text-orange-700">*</span></label>
+                        <div class="relative">
+                            <select id="momoProvider" class="w-full appearance-none rounded-lg border border-gray-200 bg-white px-4 py-2.5 pr-10 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" required>
+                                <option value="mtn">MTN MoMo</option>
+                                <option value="airtel">Airtel Money</option>
+                            </select>
+                            <i class="fas fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNumberInput">Phone Number <span class="text-orange-700">*</span></label>
+                        <input type="tel" id="momoNumberInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="0771234567" maxlength="13" required>
+                        <p class="text-xs text-gray-500 mt-1.5">Ugandan number starting with 077/078/076/039 (MTN) or 070/075/074 (Airtel).</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNameInput">Account Name <span class="text-orange-700">*</span></label>
+                        <input type="text" id="momoNameInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="As registered with the provider" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNicknameInput">Nickname</label>
+                        <input type="text" id="momoNicknameInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="e.g. Personal, Work">
+                    </div>
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" id="momoSetDefault" class="mt-1 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                        <span class="text-sm text-gray-700">
+                            <strong>Set as default payment method</strong><br>
+                            <span class="text-gray-500">This account will be pre-selected at checkout.</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:border-yellow-400 hover:text-orange-700" id="momoModalCancel">Cancel</button>
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-orange-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-orange-700/25 transition hover:bg-orange-600 hover:-translate-y-px hover:shadow-xl hover:shadow-orange-700/30">
+                        <i class="fas fa-lock"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ Card Modal ============ -->
+    <div class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/50 p-4" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+        <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="cardModalTitle" class="text-lg font-semibold text-gray-900">Add Card</h3>
+                <button type="button" class="text-gray-400 hover:text-gray-600" id="cardModalClose">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="cardForm" novalidate>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardNumberInput">Card Number <span class="text-orange-700">*</span></label>
+                        <input type="text" id="cardNumberInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19" autocomplete="cc-number" required>
+                        <p class="text-xs text-gray-500 mt-1.5" id="cardBrandHint">Enter your 16-digit card number.</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardHolderInput">Cardholder Name <span class="text-orange-700">*</span></label>
+                        <input type="text" id="cardHolderInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="As printed on card" autocomplete="cc-name" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardExpiryInput">Expiry <span class="text-orange-700">*</span></label>
+                            <input type="text" id="cardExpiryInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="cc-exp" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardCvvInput">CVV <span class="text-orange-700">*</span></label>
+                            <input type="password" id="cardCvvInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="•••" maxlength="4" inputmode="numeric" autocomplete="cc-csc" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardNicknameInput">Nickname</label>
+                        <input type="text" id="cardNicknameInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="e.g. Personal, Business">
+                    </div>
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" id="cardSetDefault" class="mt-1 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                        <span class="text-sm text-gray-700">
+                            <strong>Set as default payment method</strong><br>
+                            <span class="text-gray-500">This card will be pre-selected at checkout.</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:border-yellow-400 hover:text-orange-700" id="cardModalCancel">Cancel</button>
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-orange-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-orange-700/25 transition hover:bg-orange-600 hover:-translate-y-px hover:shadow-xl hover:shadow-orange-700/30">
+                        <i class="fas fa-lock"></i> Save Card
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ Confirm modal ============ -->
+    <div class="fixed inset-0 z-[2100] hidden items-center justify-center bg-black/50 p-4" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+            <div class="flex items-start gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-100">
+                    <i class="fas fa-exclamation-triangle text-xl text-orange-600"></i>
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" class="text-lg font-semibold text-gray-900">Confirm action</h3>
+                    <p id="confirmModalText" class="mt-2 text-sm text-gray-500">
+                        Are you sure you want to continue?
+                    </p>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-3">
+                <button type="button" class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50" id="confirmCancel">Cancel</button>
+                <button type="button" class="inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-red-700" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="fixed bottom-6 right-6 z-[3000] flex max-w-[90vw] translate-y-[150%] items-center gap-3 rounded-lg bg-gray-800 px-5 py-3.5 text-sm text-white shadow-xl transition-transform duration-400" id="toast">
+        <i class="fas fa-circle-check text-yellow-400"></i>
+        <span id="toastMessage">Done</span>
+    </div>
+
+    <!-- ============ Footer ============ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Information</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Terms &amp; Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Returns &amp; Exchanges</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Plot 12, Ntinda Road, Kampala, Uganda</p>
+                    <p><i class="fas fa-phone"></i> +256 414 123456</p>
+                    <p><i class="fas fa-envelope"></i> info@promart.ug</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ProMart Uganda. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ Scripts ============ -->
+    <script>
+        /* ---------- Account dropdown ---------- */
+        const account = document.querySelector('.account-dropdown');
+        const accountDrop = document.querySelector('.dropdown-content');
+        if (account && accountDrop) {
+            account.addEventListener('click', e => {
+                e.stopPropagation();
+                accountDrop.classList.toggle('dropdown-content-clicked');
+            });
+            document.addEventListener('click', ev => {
+                if (!account.contains(ev.target) && !accountDrop.contains(ev.target)) {
+                    accountDrop.classList.remove('dropdown-content-clicked');
+                }
+            });
+        }
+
+        /* ---------- Toast ---------- */
+        let toastTimer = null;
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+
+        function showToast(message, type = 'success') {
+            toastMsg.textContent = message;
+            toastEl.className = 'fixed bottom-6 right-6 z-[3000] flex max-w-[90vw] items-center gap-3 rounded-lg bg-gray-800 px-5 py-3.5 text-sm text-white shadow-xl transition-transform duration-400 show';
+            toastEl.querySelector('i').className =
+                type === 'error' ? 'fas fa-circle-xmark text-red-400' :
+                type === 'info'  ? 'fas fa-circle-info text-blue-400' :
+                                    'fas fa-circle-check text-yellow-400';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+        }
+
+        /* ---------- Confirm modal ---------- */
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmTitle = document.getElementById('confirmModalTitle');
+        const confirmText  = document.getElementById('confirmModalText');
+        const confirmOk    = document.getElementById('confirmOk');
+        const confirmCancel= document.getElementById('confirmCancel');
+        let pendingAction  = null;
+
+        function openConfirm(title, text, onConfirm, opts = {}) {
+            confirmTitle.textContent = title;
+            confirmText.textContent  = text;
+            pendingAction = onConfirm;
+            confirmOk.textContent = opts.okText || 'Confirm';
+            confirmOk.className = 'inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition ' + (opts.danger !== false ? 'bg-red-600 hover:bg-red-700' : 'bg-orange-700 hover:bg-orange-600');
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        }
+
+        function closeConfirm() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+            pendingAction = null;
+        }
+
+        confirmCancel.addEventListener('click', closeConfirm);
+        confirmModal.addEventListener('click', e => { if (e.target === confirmModal) closeConfirm(); });
+        confirmOk.addEventListener('click', () => {
+            const action = pendingAction;
+            closeConfirm();
+            if (typeof action === 'function') action();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !confirmModal.classList.contains('hidden')) closeConfirm();
+        });
+
+        /* ============================================================
+           SHARED TAILWIND CLASS STRINGS
+        ============================================================ */
+        const BTN_ACTION = 'inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-500 transition';
+        const BTN_SET_DEFAULT = BTN_ACTION + ' disabled:cursor-not-allowed [&:not(.active):hover]:border-yellow-400 [&:not(.active):hover]:text-orange-700 [&.active]:border-green-600 [&.active]:bg-green-50 [&.active]:text-green-600';
+        const BTN_EDIT = BTN_ACTION + ' hover:border-yellow-400 hover:text-orange-700';
+        const BTN_REMOVE = BTN_ACTION + ' hover:border-red-600 hover:bg-red-50 hover:text-red-600';
+
+        const ADD_TILE_BASE = 'group flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-gray-200 bg-white text-gray-500 transition hover:border-orange-700 hover:bg-yellow-400/5 hover:text-orange-700';
+        const ADD_TILE_ICON = 'flex h-[52px] w-[52px] items-center justify-center rounded-full bg-gray-100 text-xl transition group-hover:bg-yellow-400/15';
+
+        const MOMO_TILE_BASE = 'relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg';
+        const MOMO_BADGE = 'hidden absolute right-3 top-3 z-[1] flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-orange-700 shadow-sm';
+
+        const CARD_WRAPPER = 'card-wrapper';
+        const CARD_VISUAL_BASE = 'relative flex min-h-[190px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-white shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl before:absolute before:-right-12 before:-top-12 before:h-[200px] before:w-[200px] before:rounded-full before:bg-[radial-gradient(circle,rgba(255,255,255,0.12),transparent_70%)] before:content-[\'\'] before:pointer-events-none after:absolute after:-bottom-20 after:-left-20 after:h-[220px] after:w-[220px] after:rounded-full after:bg-[radial-gradient(circle,rgba(255,255,255,0.06),transparent_70%)] after:content-[\'\'] after:pointer-events-none';
+        const CARD_BADGE = 'hidden absolute right-4 top-4 z-[2] flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-bold text-orange-700 shadow-lg';
+
+        /* ============================================================
+           STATE
+        ============================================================ */
+        let currentDefaultId = 'momo-1';
+
+        function getAllPaymentItems() {
+            return Array.from(document.querySelectorAll('[data-payment-id]'));
+        }
+
+        function refreshAllDefaults() {
+            getAllPaymentItems().forEach(item => {
+                const isDefault = item.dataset.paymentId === currentDefaultId;
+
+                const badge = item.querySelector('[data-default-badge]');
+                if (badge) {
+                    badge.classList.toggle('hidden', !isDefault);
+                    badge.classList.toggle('flex', isDefault);
+                }
+
+                const btn = item.querySelector('.set-default-btn');
+                if (btn) {
+                    if (isDefault) {
+                        btn.classList.add('active');
+                        btn.disabled = true;
+                        btn.innerHTML = '<i class="fas fa-check-circle"></i> Default';
+                    } else {
+                        btn.classList.remove('active');
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-star"></i> Set Default';
+                    }
+                }
+            });
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('summaryDefaultLabel');
+            const defItem = getAllPaymentItems().find(i => i.dataset.paymentId === currentDefaultId);
+            summary.textContent = defItem ? (defItem.dataset.paymentLabel || currentDefaultId) : 'None';
+        }
+
+        function setDefaultInternal(id) {
+            currentDefaultId = id;
+            refreshAllDefaults();
+            updateSummary();
+        }
+
+        function autoPromoteDefault() {
+            const items = getAllPaymentItems();
+            if (!items.find(i => i.dataset.paymentId === currentDefaultId)) {
+                const momo = document.querySelector('#momoGrid [data-payment-id]');
+                const card = document.querySelector('#cardsGrid [data-payment-id]');
+                const cod  = document.getElementById('codRow');
+                if (momo) currentDefaultId = momo.dataset.paymentId;
+                else if (card) currentDefaultId = card.dataset.paymentId;
+                else if (cod && document.getElementById('codToggle').checked) currentDefaultId = 'cod';
+                else currentDefaultId = null;
+            }
+            refreshAllDefaults();
+            updateSummary();
+        }
+
+        function refreshCounts() {
+            const momoCount = document.querySelectorAll('#momoGrid [data-payment-id]').length;
+            const cardCount = document.querySelectorAll('#cardsGrid [data-payment-id]').length;
+
+            document.getElementById('momoEmpty').classList.toggle('hidden', momoCount > 0);
+            document.getElementById('momoEmpty').classList.toggle('flex', momoCount === 0);
+            document.getElementById('momoGrid').classList.toggle('hidden', momoCount === 0);
+
+            document.getElementById('cardEmpty').classList.toggle('hidden', cardCount > 0);
+            document.getElementById('cardEmpty').classList.toggle('flex', cardCount === 0);
+            document.getElementById('cardsGrid').classList.toggle('hidden', cardCount === 0);
+
+            document.getElementById('momoCountLabel').textContent = `${momoCount} account${momoCount === 1 ? '' : 's'} on file`;
+            document.getElementById('cardCountLabel').textContent = `${cardCount} card${cardCount === 1 ? '' : 's'} on file`;
+            document.getElementById('summaryMomoCount').textContent = momoCount;
+            document.getElementById('summaryCardCount').textContent = cardCount;
+        }
+
+        /* ============================================================
+           MOBILE MONEY
+        ============================================================ */
+        let editingMomoId = null;
+
+        function providerMeta(provider) {
+            return provider === 'mtn'
+                ? { label: 'MTN MoMo', logo: 'M', prefix: '+256 77', border: 'border-l-4 border-l-yellow-400', logoBg: 'bg-yellow-400 text-black' }
+                : { label: 'Airtel Money', logo: 'A', prefix: '+256 70', border: 'border-l-4 border-l-red-600', logoBg: 'bg-red-600 text-white' };
+        }
+
+        function createMomoTile(data) {
+            const meta = providerMeta(data.provider);
+            const tile = document.createElement('div');
+            tile.className = `${MOMO_TILE_BASE} ${meta.border}`;
+            tile.dataset.paymentId = data.id;
+            tile.dataset.paymentLabel = `${meta.label} •••• ${data.last4}`;
+            tile.dataset.type = 'momo';
+            tile.dataset.provider = data.provider;
+            tile.dataset.number = data.number;
+            tile.dataset.name = data.name;
+            tile.dataset.last4 = data.last4;
+            tile.dataset.nickname = data.nickname || '';
+
+            tile.innerHTML = `
+                <div data-default-badge class="${MOMO_BADGE}">
+                    <i class="fas fa-check-circle"></i> Default
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl font-bold ${meta.logoBg}">${meta.logo}</div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-900">${meta.label}</h4>
+                        <p class="mt-0.5 text-xs text-gray-500">${data.nickname || 'Mobile Money'}</p>
+                    </div>
+                </div>
+                <div class="my-3 font-mono text-base font-medium text-gray-900">${meta.prefix} •••• ${data.last4}</div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="set-default-btn ${BTN_SET_DEFAULT}"><i class="fas fa-star"></i> Set Default</button>
+                    <button type="button" class="edit-btn ${BTN_EDIT}"><i class="fas fa-pen"></i> Edit</button>
+                    <button type="button" class="remove-btn ${BTN_REMOVE}"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+            `;
+            return tile;
+        }
+
+        function openMomoModal(id = null) {
+            editingMomoId = id;
+            const modal = document.getElementById('momoModal');
+            const title = document.getElementById('momoModalTitle');
+            const form = document.getElementById('momoForm');
+            form.reset();
+
+            if (id) {
+                title.textContent = 'Edit Mobile Money';
+                const tile = document.querySelector(`[data-payment-id="${id}"]`);
+                if (tile) {
+                    document.getElementById('momoProvider').value = tile.dataset.provider;
+                    document.getElementById('momoNumberInput').value = tile.dataset.number;
+                    document.getElementById('momoNameInput').value = tile.dataset.name;
+                    document.getElementById('momoNicknameInput').value = tile.dataset.nickname || '';
+                }
+            } else {
+                title.textContent = 'Add Mobile Money';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('momoNumberInput').focus(), 100);
+        }
+
+        function closeMomoModal() {
+            document.getElementById('momoModal').classList.add('hidden');
+            document.getElementById('momoModal').classList.remove('flex');
+            editingMomoId = null;
+        }
+
+        document.getElementById('momoModalClose').addEventListener('click', closeMomoModal);
+        document.getElementById('momoModalCancel').addEventListener('click', closeMomoModal);
+        document.getElementById('momoModal').addEventListener('click', e => {
+            if (e.target === document.getElementById('momoModal')) closeMomoModal();
+        });
+
+        document.getElementById('momoNumberInput').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 13);
+        });
+
+        document.getElementById('momoForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            const provider = document.getElementById('momoProvider').value;
+            const number   = document.getElementById('momoNumberInput').value.replace(/\D/g, '');
+            const name     = document.getElementById('momoNameInput').value.trim();
+            const nickname = document.getElementById('momoNicknameInput').value.trim();
+            const setDef   = document.getElementById('momoSetDefault').checked;
+
+            if (number.length < 10) { showToast('Enter a valid Ugandan mobile money number.', 'error'); return; }
+            if (!name) { showToast('Enter the account name.', 'error'); return; }
+
+            const last4 = number.slice(-4);
+
+            if (editingMomoId) {
+                const old = document.querySelector(`[data-payment-id="${editingMomoId}"]`);
+                const data = { id: editingMomoId, provider, number, name, last4, nickname };
+                old.replaceWith(createMomoTile(data));
+                if (setDef) setDefaultInternal(editingMomoId);
+                showToast('Mobile money account updated.', 'success');
+            } else {
+                const id = 'momo-' + Date.now();
+                const data = { id, provider, number, name, last4, nickname };
+                const grid = document.getElementById('momoGrid');
+                const addTile = grid.querySelector('.add-momo-tile');
+                grid.insertBefore(createMomoTile(data), addTile || grid.firstChild);
+                if (setDef) setDefaultInternal(id);
+                showToast(`${providerMeta(provider).label} ending in ${last4} added.`, 'success');
+            }
+
+            closeMomoModal();
+            refreshCounts();
+            refreshAllDefaults();
+            updateSummary();
+        });
+
+        /* ============================================================
+           CARDS
+        ============================================================ */
+        let editingCardId = null;
+
+        function brandMeta(brand) {
+            return brand === 'mastercard'
+                ? { label: 'Mastercard', gradient: 'bg-[linear-gradient(135deg,#b71c1c_0%,#c62828_50%,#e53935_100%)]', mark: '<div class="flex items-center"><span class="inline-block h-[26px] w-[26px] rounded-full bg-[#eb001b]"></span><span class="inline-block -ml-2.5 h-[26px] w-[26px] rounded-full bg-[#f79e1b] opacity-85"></span></div>' }
+                : brand === 'amex'
+                    ? { label: 'Amex', gradient: 'bg-[linear-gradient(135deg,#004d40_0%,#00695c_50%,#00897b_100%)]', mark: '<div class="text-2xl font-bold italic tracking-wide opacity-95 font-[Montserrat,sans-serif]">AMEX</div>' }
+                    : { label: 'Visa', gradient: 'bg-[linear-gradient(135deg,#1a237e_0%,#283593_50%,#3949ab_100%)]', mark: '<div class="text-2xl font-bold italic tracking-wide opacity-95 font-[Montserrat,sans-serif]">VISA</div>' };
+        }
+
+        function detectBrand(num) {
+            const n = num.replace(/\s/g, '');
+            if (/^4/.test(n)) return 'visa';
+            if (/^5[1-5]/.test(n) || /^2[2-7]/.test(n)) return 'mastercard';
+            if (/^3[47]/.test(n)) return 'amex';
+            return null;
+        }
+
+        function createCardTile(data) {
+            const meta = brandMeta(data.brand);
+            const wrapper = document.createElement('div');
+            wrapper.className = CARD_WRAPPER;
+            wrapper.dataset.paymentId = data.id;
+            wrapper.dataset.paymentLabel = `${meta.label} •••• ${data.last4}`;
+            wrapper.dataset.type = 'card';
+            wrapper.dataset.brand = data.brand;
+            wrapper.dataset.last4 = data.last4;
+            wrapper.dataset.holder = data.holder;
+            wrapper.dataset.expiry = data.expiry;
+            wrapper.dataset.nickname = data.nickname || '';
+
+            wrapper.innerHTML = `
+                <div class="${CARD_VISUAL_BASE} ${meta.gradient}">
+                    <div data-default-badge class="${CARD_BADGE}">
+                        <i class="fas fa-check-circle"></i> Default
+                    </div>
+                    <div class="relative z-[1] flex items-start justify-between">
+                        <div class="relative h-[30px] w-10 rounded-md bg-gradient-to-br from-yellow-300 to-yellow-600 before:absolute before:left-2 before:right-2 before:top-2.5 before:h-0.5 before:rounded-sm before:bg-black/20 before:content-[''] after:absolute after:left-[18px] after:top-1.5 after:bottom-1.5 after:w-0.5 after:rounded-sm after:bg-black/20 after:content-['']"></div>
+                        ${meta.mark}
+                    </div>
+                    <div class="relative z-[1] my-4 font-mono text-xl font-medium tracking-[0.12em] [text-shadow:0_1px_2px_rgba(0,0,0,0.3)]">•••• •••• •••• ${data.last4}</div>
+                    <div class="relative z-[1] flex items-end justify-between gap-4">
+                        <div class="max-w-[60%]">
+                            <div class="mb-0.5 text-[0.6rem] uppercase tracking-widest opacity-70">Card Holder</div>
+                            <div class="truncate text-[0.85rem] font-medium uppercase tracking-wide">${data.holder}</div>
+                        </div>
+                        <div>
+                            <div class="mb-0.5 text-[0.6rem] uppercase tracking-widest opacity-70">Expires</div>
+                            <div class="font-mono text-[0.85rem] font-medium uppercase tracking-wide">${data.expiry}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <button type="button" class="set-default-btn ${BTN_SET_DEFAULT}"><i class="fas fa-star"></i> Set Default</button>
+                    <button type="button" class="edit-btn ${BTN_EDIT}"><i class="fas fa-pen"></i> Edit</button>
+                    <button type="button" class="remove-btn ${BTN_REMOVE}"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+            `;
+            return wrapper;
+        }
+
+        function openCardModal(id = null) {
+            editingCardId = id;
+            const modal = document.getElementById('cardModal');
+            const title = document.getElementById('cardModalTitle');
+            const form = document.getElementById('cardForm');
+            form.reset();
+            document.getElementById('cardBrandHint').textContent = 'Enter your 16-digit card number.';
+            document.getElementById('cardBrandHint').style.color = '';
+
+            if (id) {
+                title.textContent = 'Edit Card';
+                const item = document.querySelector(`[data-payment-id="${id}"]`);
+                if (item) {
+                    document.getElementById('cardHolderInput').value = item.dataset.holder;
+                    document.getElementById('cardExpiryInput').value = item.dataset.expiry;
+                    document.getElementById('cardNicknameInput').value = item.dataset.nickname || '';
+                    document.getElementById('cardNumberInput').value = '•••• •••• •••• ' + item.dataset.last4;
+                }
+            } else {
+                title.textContent = 'Add Card';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('cardNumberInput').focus(), 100);
+        }
+
+        function closeCardModal() {
+            document.getElementById('cardModal').classList.add('hidden');
+            document.getElementById('cardModal').classList.remove('flex');
+            editingCardId = null;
+        }
+
+        document.getElementById('cardModalClose').addEventListener('click', closeCardModal);
+        document.getElementById('cardModalCancel').addEventListener('click', closeCardModal);
+        document.getElementById('cardModal').addEventListener('click', e => {
+            if (e.target === document.getElementById('cardModal')) closeCardModal();
+        });
+
+        document.getElementById('cardNumberInput').addEventListener('input', function () {
+            let v = this.value.replace(/\D/g, '').slice(0, 16);
+            this.value = v.replace(/(.{4})/g, '$1 ').trim();
+            const brand = detectBrand(this.value);
+            const hint = document.getElementById('cardBrandHint');
+            if (brand) {
+                hint.textContent = `${brandMeta(brand).label} detected`;
+                hint.style.color = '#16a34a';
+            } else {
+                hint.textContent = 'Enter your 16-digit card number.';
+                hint.style.color = '';
+            }
+        });
+
+        document.getElementById('cardExpiryInput').addEventListener('input', function () {
+            let v = this.value.replace(/\D/g, '').slice(0, 4);
+            if (v.length >= 2) v = v.slice(0, 2) + '/' + v.slice(2);
+            this.value = v;
+        });
+
+        document.getElementById('cardCvvInput').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+        document.getElementById('cardForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            const rawNum = document.getElementById('cardNumberInput').value.replace(/\s/g, '');
+            const holder = document.getElementById('cardHolderInput').value.trim();
+            const expiry = document.getElementById('cardExpiryInput').value.trim();
+            const cvv    = document.getElementById('cardCvvInput').value.trim();
+            const nickname = document.getElementById('cardNicknameInput').value.trim();
+            const setDef = document.getElementById('cardSetDefault').checked;
+
+            let brand, last4;
+            if (editingCardId) {
+                const existing = document.querySelector(`[data-payment-id="${editingCardId}"]`);
+                brand = existing.dataset.brand;
+                last4 = existing.dataset.last4;
+            } else {
+                if (rawNum.length < 13) { showToast('Enter a valid card number.', 'error'); return; }
+                brand = detectBrand(rawNum) || 'visa';
+                last4 = rawNum.slice(-4);
+            }
+
+            if (!holder) { showToast('Enter the cardholder name.', 'error'); return; }
+            if (!/^\d{2}\/\d{2}$/.test(expiry)) { showToast('Enter a valid expiry date (MM/YY).', 'error'); return; }
+            if (cvv.length < 3) { showToast('Enter a valid CVV.', 'error'); return; }
+
+            if (editingCardId) {
+                const old = document.querySelector(`[data-payment-id="${editingCardId}"]`);
+                const data = { id: editingCardId, brand, last4, holder, expiry, nickname };
+                old.replaceWith(createCardTile(data));
+                if (setDef) setDefaultInternal(editingCardId);
+                showToast('Card updated.', 'success');
+            } else {
+                const id = 'card-' + Date.now();
+                const data = { id, brand, last4, holder, expiry, nickname };
+                const grid = document.getElementById('cardsGrid');
+                const addTile = grid.querySelector('.add-card-tile');
+                grid.insertBefore(createCardTile(data), addTile || grid.firstChild);
+                if (setDef) setDefaultInternal(id);
+                showToast(`${brandMeta(brand).label} ending in ${last4} added.`, 'success');
+            }
+
+            closeCardModal();
+            refreshCounts();
+            refreshAllDefaults();
+            updateSummary();
+        });
+
+        /* ============================================================
+           EVENT DELEGATION
+        ============================================================ */
+        function handleGridClick(e, gridId, addTileClass, openAdd, openEdit) {
+            if (e.target.closest('.' + addTileClass)) { openAdd(); return; }
+
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const item = btn.closest('[data-payment-id]');
+            if (!item) return;
+
+            if (btn.classList.contains('set-default-btn')) {
+                if (btn.disabled) return;
+                const label = item.dataset.paymentLabel || item.dataset.paymentId;
+                openConfirm(
+                    'Set as default?',
+                    `${label} will be pre-selected at checkout.`,
+                    () => {
+                        setDefaultInternal(item.dataset.paymentId);
+                        showToast(`${label} is now your default.`, 'success');
+                    },
+                    { danger: false, okText: 'Set Default' }
+                );
+            } else if (btn.classList.contains('edit-btn')) {
+                openEdit(item.dataset.paymentId);
+            } else if (btn.classList.contains('remove-btn')) {
+                const isDefault = item.dataset.paymentId === currentDefaultId;
+                const label = item.dataset.paymentLabel || item.dataset.paymentId;
+                openConfirm(
+                    'Remove?',
+                    `You're about to remove ${label}. This cannot be undone.`,
+                    () => {
+                        item.style.transition = 'opacity 0.25s, transform 0.25s';
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            item.remove();
+                            if (isDefault) autoPromoteDefault();
+                            refreshCounts();
+                            refreshAllDefaults();
+                            updateSummary();
+                            showToast(`${label} removed.`, 'success');
+                        }, 250);
+                    },
+                    { okText: 'Remove' }
+                );
+            }
+        }
+
+        document.getElementById('momoGrid').addEventListener('click', e =>
+            handleGridClick(e, 'momoGrid', 'add-momo-tile', () => openMomoModal(), id => openMomoModal(id))
+        );
+        document.getElementById('cardsGrid').addEventListener('click', e =>
+            handleGridClick(e, 'cardsGrid', 'add-card-tile', () => openCardModal(), id => openCardModal(id))
+        );
+
+        /* ============================================================
+           CASH ON DELIVERY
+        ============================================================ */
+        const codToggle = document.getElementById('codToggle');
+        const codRow = document.getElementById('codRow');
+        const codBadge = document.getElementById('codBadge');
+        const codDefaultBtn = document.getElementById('codDefaultBtn');
+
+        const BADGE_ENABLED = 'inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600';
+        const BADGE_DISABLED = 'inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-gray-500';
+
+        codToggle.addEventListener('change', function () {
+            if (this.checked) {
+                codRow.classList.remove('opacity-50');
+                codBadge.className = BADGE_ENABLED;
+                codBadge.innerHTML = '<i class="fas fa-circle text-[0.55rem]"></i> Enabled';
+                codDefaultBtn.disabled = false;
+            } else {
+                codRow.classList.add('opacity-50');
+                codBadge.className = BADGE_DISABLED;
+                codBadge.innerHTML = '<i class="fas fa-circle text-[0.55rem]"></i> Disabled';
+                codDefaultBtn.disabled = true;
+                if (currentDefaultId === 'cod') {
+                    currentDefaultId = null;
+                    autoPromoteDefault();
+                }
+            }
+        });
+
+        codDefaultBtn.addEventListener('click', () => {
+            if (!codToggle.checked) return;
+            openConfirm(
+                'Set as default?',
+                'Cash on Delivery will be pre-selected at checkout.',
+                () => {
+                    setDefaultInternal('cod');
+                    showToast('Cash on Delivery is now your default.', 'success');
+                },
+                { danger: false, okText: 'Set Default' }
+            );
+        });
+
+        /* ============================================================
+           BILLING ADDRESS
+        ============================================================ */
+        document.querySelectorAll('.billing-row, [data-address]').forEach(row => {
+            row.addEventListener('click', e => {
+                if (e.target.closest('.edit-billing')) return;
+                document.querySelectorAll('[data-address]').forEach(r => r.classList.remove('selected'));
+                row.classList.add('selected');
+                showToast('Billing address updated.', 'success');
+            });
+        });
+
+        document.getElementById('addBillingBtn')?.addEventListener('click', () => {
+            showToast('Add billing address form (demo).', 'info');
+        });
+
+        document.querySelectorAll('.edit-billing').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                showToast('Edit billing address (demo).', 'info');
+            });
+        });
+
+        /* ============================================================
+           WALLET
+        ============================================================ */
+        document.getElementById('topUpBtn')?.addEventListener('click', () => {
+            showToast('Top-up form (demo).', 'info');
+        });
+
+        document.getElementById('useWalletBtn')?.addEventListener('click', () => {
+            showToast('Wallet will be applied at checkout.', 'success');
+        });
+
+        /* ============================================================
+           SEED PAYMENTS
+        ============================================================ */
+        function seedPayments() {
+            const momoGrid = document.getElementById('momoGrid');
+            const cardsGrid = document.getElementById('cardsGrid');
+            momoGrid.innerHTML = '';
+            cardsGrid.innerHTML = '';
+
+            // Mobile money
+            [
+                { id: 'momo-1', provider: 'mtn', number: '0771771234', name: 'John Okello', last4: '7712', nickname: 'Personal' },
+                { id: 'momo-2', provider: 'airtel', number: '0701232345', name: 'John Okello', last4: '2345', nickname: 'Work' },
+            ].forEach(d => momoGrid.appendChild(createMomoTile(d)));
+
+            // Add mobile money tile
+            const momoAdd = document.createElement('button');
+            momoAdd.type = 'button';
+            momoAdd.className = `add-momo-tile ${ADD_TILE_BASE} min-h-[160px]`;
+            momoAdd.innerHTML = `
+                <span class="${ADD_TILE_ICON}"><i class="fas fa-plus"></i></span>
+                <span class="text-sm font-medium">Add Mobile Money</span>
+            `;
+            momoGrid.appendChild(momoAdd);
+
+            // Cards
+            [
+                { id: 'card-1', brand: 'visa', last4: '4242', holder: 'JOHN OKELLO', expiry: '08/28', nickname: 'Personal' },
+                { id: 'card-2', brand: 'mastercard', last4: '5555', holder: 'JOHN OKELLO', expiry: '12/26', nickname: 'Business' },
+            ].forEach(d => cardsGrid.appendChild(createCardTile(d)));
+
+            // Add card tile
+            const cardAdd = document.createElement('button');
+            cardAdd.type = 'button';
+            cardAdd.className = `add-card-tile ${ADD_TILE_BASE} min-h-[190px]`;
+            cardAdd.innerHTML = `
+                <span class="${ADD_TILE_ICON}"><i class="fas fa-plus"></i></span>
+                <span class="text-sm font-medium">Add Card</span>
+            `;
+            cardsGrid.appendChild(cardAdd);
+
+            refreshCounts();
+            refreshAllDefaults();
+            updateSummary();
+        }
+
+        seedPayments();
+    </script>
+</body>
+</html>

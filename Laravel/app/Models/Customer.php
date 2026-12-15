@@ -25,7 +25,7 @@ class Customer extends Model{
     ];
 
     protected $casts = [
-        'date_of_birth' => 'date',
+        'date_of_birth' => 'date:Y-m-d',
         'shopping_preferences' => 'array',
     ];
 
