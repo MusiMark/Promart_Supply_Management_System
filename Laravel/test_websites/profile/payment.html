@@ -306,6 +306,271 @@
 </head>
 
 <body>
+@php
+    /* ============================================================
+       SAMPLE DATA — replace with Eloquent when models are ready:
+         $paymentMethods      = \App\Models\CustomerPaymentMethod::where('user_id', $customerId)->get()->toArray();
+         $paymentPreferences  = \App\Models\CustomerPaymentPreference::find($customerId)?->toArray() ?? [];
+         $paymentTransactions = \App\Models\PaymentTransaction::where('user_id', $customerId)->latest()->get()->toArray();
+    ============================================================ */
+
+    $customerId = 'CUS-X2Z2325T';
+
+    // Orders referenced by the sample transactions
+    $orderIds = ['ORD-F99H24P7', 'ORD-KKYF3I0W', 'ORD-0G90N2SV', 'ORD-CP3I4QR5'];
+
+    /* ---------- customer_payment_methods ---------- */
+    $paymentMethods = [
+        [
+            'id'                  => 'CPM-9F2K7X1Q4M8Z3A6B',
+            'user_id'             => $customerId,
+            'type'                => 'mobile_money',
+            'provider'            => 'mtn',
+            'provider_method_ref' => 'MOMO-REF-7712',
+            'brand'               => null,
+            'last_four'           => '7712',
+            'phone_encrypted'     => null,              // demo only — encrypt in production
+            'account_holder_name' => 'John Okello',
+            'expiry_month'        => null,
+            'expiry_year'         => null,
+            'nickname'            => 'Personal',
+            'status'              => 'active',
+            'verified_at'         => '2026-01-14 09:12:00',
+            'created_at'          => '2026-01-14 09:10:00',
+            'updated_at'          => '2026-01-14 09:12:00',
+        ],
+        [
+            'id'                  => 'CPM-7H3N5V8W2R9T4Y6J',
+            'user_id'             => $customerId,
+            'type'                => 'mobile_money',
+            'provider'            => 'airtel',
+            'provider_method_ref' => 'MOMO-REF-2345',
+            'brand'               => null,
+            'last_four'           => '2345',
+            'phone_encrypted'     => null,
+            'account_holder_name' => 'John Okello',
+            'expiry_month'        => null,
+            'expiry_year'         => null,
+            'nickname'            => 'Work',
+            'status'              => 'active',
+            'verified_at'         => '2026-02-02 11:40:00',
+            'created_at'          => '2026-02-02 11:38:00',
+            'updated_at'          => '2026-02-02 11:40:00',
+        ],
+        [
+            'id'                  => 'CPM-2B6D9G4L7P1S3E5K',
+            'user_id'             => $customerId,
+            'type'                => 'card',
+            'provider'            => 'visa',
+            'provider_method_ref' => 'CARD-REF-4242',
+            'brand'               => 'visa',
+            'last_four'           => '4242',
+            'phone_encrypted'     => null,
+            'account_holder_name' => 'JOHN OKELLO',
+            'expiry_month'        => 8,
+            'expiry_year'         => 2028,
+            'nickname'            => 'Personal',
+            'status'              => 'active',
+            'verified_at'         => '2026-03-10 16:05:00',
+            'created_at'          => '2026-03-10 16:02:00',
+            'updated_at'          => '2026-03-10 16:05:00',
+        ],
+        [
+            'id'                  => 'CPM-8C4F1J6M3N9Q2U7V',
+            'user_id'             => $customerId,
+            'type'                => 'card',
+            'provider'            => 'mastercard',
+            'provider_method_ref' => 'CARD-REF-5555',
+            'brand'               => 'mastercard',
+            'last_four'           => '5555',
+            'phone_encrypted'     => null,
+            'account_holder_name' => 'JOHN OKELLO',
+            'expiry_month'        => 12,
+            'expiry_year'         => 2026,
+            'nickname'            => 'Business',
+            'status'              => 'active',
+            'verified_at'         => '2026-04-01 08:22:00',
+            'created_at'          => '2026-04-01 08:20:00',
+            'updated_at'          => '2026-04-01 08:22:00',
+        ],
+    ];
+
+    /* ---------- customer_payment_preferences ---------- */
+    $paymentPreferences = [
+        'user_id'                   => $customerId,
+        'default_method_type'       => 'saved_method',
+        'default_payment_method_id' => 'CPM-9F2K7X1Q4M8Z3A6B',
+        'cash_on_delivery_enabled'  => true,
+        'created_at'                => '2026-01-14 09:15:00',
+        'updated_at'                => '2026-01-14 09:15:00',
+    ];
+
+    /* ---------- payment_transactions ---------- */
+    $paymentTransactions = [
+        [
+            'id'                 => 'TRX-A1B2C3D4E5F6G7H8',
+            'order_id'           => 'ORD-F99H24P7',
+            'user_id'            => $customerId,
+            'payment_method_id'  => 'CPM-9F2K7X1Q4M8Z3A6B',
+            'provider'           => 'mtn',
+            'provider_reference' => 'MOMO-20260712-0001',
+            'method_type'        => 'mobile_money',
+            'amount'             => 247500.00,
+            'currency'           => 'UGX',
+            'status'             => 'succeeded',
+            'paid_at'            => '2026-07-12 14:32:00',
+            'metadata'           => ['last_four' => '7712'],
+            'created_at'         => '2026-07-12 14:30:00',
+            'updated_at'         => '2026-07-12 14:32:00',
+        ],
+        [
+            'id'                 => 'TRX-J9K8L7M6N5P4Q3R2',
+            'order_id'           => 'ORD-KKYF3I0W',
+            'user_id'            => $customerId,
+            'payment_method_id'  => 'CPM-2B6D9G4L7P1S3E5K',
+            'provider'           => 'visa',
+            'provider_reference' => 'CARD-20260705-0002',
+            'method_type'        => 'card',
+            'amount'             => 89900.00,
+            'currency'           => 'UGX',
+            'status'             => 'succeeded',
+            'paid_at'            => '2026-07-05 10:18:00',
+            'metadata'           => ['last_four' => '4242'],
+            'created_at'         => '2026-07-05 10:17:00',
+            'updated_at'         => '2026-07-05 10:18:00',
+        ],
+        [
+            'id'                 => 'TRX-S1T2U3V4W5X6Y7Z8',
+            'order_id'           => 'ORD-0G90N2SV',
+            'user_id'            => $customerId,
+            'payment_method_id'  => null,
+            'provider'           => 'cash_on_delivery',
+            'provider_reference' => 'COD-20260628-0003',
+            'method_type'        => 'cash_on_delivery',
+            'amount'             => 420750.00,
+            'currency'           => 'UGX',
+            'status'             => 'refunded',
+            'paid_at'            => '2026-06-28 17:45:00',
+            'metadata'           => ['note' => 'Order cancelled, cash returned'],
+            'created_at'         => '2026-06-28 17:40:00',
+            'updated_at'         => '2026-06-30 09:00:00',
+        ],
+        [
+            'id'                 => 'TRX-M3N4P5Q6R7S8T9U2',
+            'order_id'           => 'ORD-CP3I4QR5',
+            'user_id'            => $customerId,
+            'payment_method_id'  => 'CPM-7H3N5V8W2R9T4Y6J',
+            'provider'           => 'airtel',
+            'provider_reference' => 'MOMO-20260620-0004',
+            'method_type'        => 'mobile_money',
+            'amount'             => 59900.00,
+            'currency'           => 'UGX',
+            'status'             => 'succeeded',
+            'paid_at'            => '2026-06-20 08:55:00',
+            'metadata'           => ['last_four' => '2345'],
+            'created_at'         => '2026-06-20 08:53:00',
+            'updated_at'         => '2026-06-20 08:55:00',
+        ],
+    ];
+
+    /* ---------- Derived view data ---------- */
+    $activeMethods = collect($paymentMethods)->where('status', 'active')->values();
+    $methodsById   = $activeMethods->keyBy('id');
+
+    $momoMethods = $activeMethods->where('type', 'mobile_money')->values();
+    $cardMethods = $activeMethods->where('type', 'card')->values();
+
+    $momoCount = $momoMethods->count();
+    $cardCount = $cardMethods->count();
+
+    $defaultMethodId = $paymentPreferences['default_payment_method_id'] ?? null;
+    $defaultIsCod    = ($paymentPreferences['default_method_type'] ?? 'cash_on_delivery') === 'cash_on_delivery';
+    $codEnabled      = (bool) ($paymentPreferences['cash_on_delivery_enabled'] ?? false);
+
+    // Key the JS uses for "current default"
+    $defaultPaymentKey = $defaultIsCod
+        ? ($codEnabled ? 'cod' : null)
+        : $defaultMethodId;
+
+    // Human-readable label builder
+    $methodLabel = function (array $m): string {
+        if ($m['type'] === 'mobile_money') {
+            $label = match ($m['provider']) {
+                'mtn'    => 'MTN MoMo',
+                'airtel' => 'Airtel Money',
+                default  => ucfirst($m['provider']),
+            };
+            return $label . ' •••• ' . $m['last_four'];
+        }
+        return ucfirst($m['brand'] ?? $m['provider'] ?? 'Card') . ' •••• ' . $m['last_four'];
+    };
+
+    $defaultLabel = 'None';
+    if ($defaultPaymentKey === 'cod') {
+        $defaultLabel = 'Cash on Delivery';
+    } elseif ($defaultPaymentKey && $methodsById->has($defaultPaymentKey)) {
+        $defaultLabel = $methodLabel($methodsById[$defaultPaymentKey]);
+    }
+
+    // Plain-text numbers for the demo edit form (use decrypted phone in production)
+    $demoPhoneNumbers = [
+        'CPM-9F2K7X1Q4M8Z3A6B' => '0771771234',
+        'CPM-7H3N5V8W2R9T4Y6J' => '0701232345',
+    ];
+
+    /* ---------- Payloads handed to the JS ---------- */
+    $momoPayload = $momoMethods->map(fn ($m) => [
+        'id'       => $m['id'],
+        'provider' => $m['provider'],
+        'number'   => $demoPhoneNumbers[$m['id']] ?? '',
+        'name'     => $m['account_holder_name'] ?? '',
+        'last4'    => $m['last_four'] ?? '',
+        'nickname' => $m['nickname'] ?? '',
+    ])->values();
+
+    $cardPayload = $cardMethods->map(fn ($m) => [
+        'id'       => $m['id'],
+        'brand'    => $m['brand'] ?? $m['provider'] ?? 'visa',
+        'last4'    => $m['last_four'] ?? '',
+        'holder'   => $m['account_holder_name'] ?? '',
+        'expiry'   => ($m['expiry_month'] && $m['expiry_year'])
+            ? sprintf('%02d/%02d', $m['expiry_month'], $m['expiry_year'] % 100)
+            : '',
+        'nickname' => $m['nickname'] ?? '',
+    ])->values();
+
+    /* ---------- Transaction rows for the table ---------- */
+    $statusMeta = [
+        'succeeded' => ['label' => 'Paid',     'class' => 'bg-green-50 text-green-600'],
+        'pending'   => ['label' => 'Pending',  'class' => 'bg-amber-50 text-amber-700'],
+        'failed'    => ['label' => 'Failed',   'class' => 'bg-red-50 text-red-600'],
+        'refunded'  => ['label' => 'Refunded', 'class' => 'bg-amber-50 text-amber-700'],
+    ];
+
+    $transactionRows = collect($paymentTransactions)->map(function ($t) use ($methodsById, $methodLabel) {
+        if ($t['payment_method_id'] && $methodsById->has($t['payment_method_id'])) {
+            $label = $methodLabel($methodsById[$t['payment_method_id']]);
+        } elseif ($t['method_type'] === 'cash_on_delivery') {
+            $label = 'Cash on Delivery';
+        } else {
+            $label = ucfirst(str_replace('_', ' ', $t['provider']));
+        }
+
+        return [
+            'id'          => $t['id'],
+            'date'        => \Illuminate\Support\Carbon::parse($t['paid_at'] ?? $t['created_at'])->format('M j, Y'),
+            'description' => 'Order #' . $t['order_id'],
+            'method'      => $label,
+            'amount'      => ($t['currency'] === 'UGX' ? 'UGX ' : $t['currency'] . ' ') . number_format($t['amount'], 0),
+            'status'      => $t['status'],
+        ];
+    });
+
+    /* ---------- Wallet (static demo values) ---------- */
+    $walletBalance = 850000;
+    $rewardPoints  = 1250;
+@endphp
+
     <!-- ============ Header ============ -->
     <header>
         <div class="header-container">
@@ -335,9 +600,9 @@
                         <a href="#"><i class="fas fa-box"></i> Orders</a>
                         <a href="#"><i class="fas fa-history"></i> Order History</a>
                         <div class="dropdown-divider"></div>
-                        <a href="{{ route('account.settings') }}"><i class="fas fa-cog"></i> Account Settings</a>
-                        <a href="{{ route('security') }}"><i class="fas fa-shield-alt"></i> Security</a>
-                        <a href="{{ route('notifications') }}"><i class="fas fa-bell"></i> Notifications</a>
+                        <a href="#"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="#"><i class="fas fa-bell"></i> Notifications</a>
                         <div class="dropdown-divider"></div>
                         <form action="{{ route('logout') }}" method="POST" style="margin:0">
                             @csrf
@@ -370,7 +635,7 @@
                 <nav class="flex items-center text-sm text-gray-500 mb-3" aria-label="Breadcrumb">
                     <a href="{{ route('home') }}" class="hover:text-orange-600">Home</a>
                     <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
-                    <a href="{{ route('account.settings') }}" class="hover:text-orange-600">Account Settings</a>
+                    <a href="#" class="hover:text-orange-600">Account Settings</a>
                     <i class="fas fa-chevron-right mx-2 text-xs text-gray-400"></i>
                     <span class="text-gray-900 font-medium">Payment Methods</span>
                 </nav>
@@ -398,7 +663,7 @@
                             <a href="{{ route('profile') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md transition">
                                 <i class="fas fa-user-circle mr-3 w-5 text-center"></i> Profile Overview
                             </a>
-                            <a href="{{ route('payments') }}" class="flex items-center px-4 py-3 text-sm font-medium text-white rounded-md bg-orange-600 mt-1">
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-white rounded-md bg-orange-600 mt-1">
                                 <i class="fas fa-credit-card mr-3 w-5 text-center"></i> Payment Methods
                             </a>
                             <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
@@ -407,13 +672,13 @@
                             <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
                                 <i class="fas fa-heart mr-3 w-5 text-center"></i> Wishlist
                             </a>
-                            <a href="{{ route('account.settings') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
                                 <i class="fas fa-cog mr-3 w-5 text-center"></i> Account Settings
                             </a>
-                            <a href="{{ route('security') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
                                 <i class="fas fa-lock mr-3 w-5 text-center"></i> Security
                             </a>
-                            <a href="{{ route('notifications') }}" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
+                            <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 rounded-md mt-1 transition">
                                 <i class="fas fa-bell mr-3 w-5 text-center"></i> Notifications
                             </a>
                             <a href="#" class="flex items-center px-4 py-3 text-sm font-medium text-red-700 hover:text-red-800 hover:bg-red-50 rounded-md mt-1 transition">
@@ -430,19 +695,19 @@
                         <div class="p-5 space-y-3 text-sm">
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-600">Mobile money</span>
-                                <span class="font-semibold text-gray-900" id="summaryMomoCount">0</span>
+                                <span class="font-semibold text-gray-900" id="summaryMomoCount">{{ $momoCount }}</span>
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-600">Cards</span>
-                                <span class="font-semibold text-gray-900" id="summaryCardCount">0</span>
+                                <span class="font-semibold text-gray-900" id="summaryCardCount">{{ $cardCount }}</span>
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-600">Default method</span>
-                                <span class="font-semibold text-gray-900 text-right" id="summaryDefaultLabel">None</span>
+                                <span class="font-semibold text-gray-900 text-right" id="summaryDefaultLabel">{{ $defaultLabel }}</span>
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-gray-600">Wallet balance</span>
-                                <span class="font-semibold text-gray-900">UGX 850,000</span>
+                                <span class="font-semibold text-gray-900">UGX {{ number_format($walletBalance) }}</span>
                             </div>
                         </div>
                     </div>
@@ -476,9 +741,11 @@
                         <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-yellow-400/20 blur-2xl pointer-events-none"></div>
                         <div class="relative z-10">
                             <div class="text-xs font-medium uppercase tracking-wider text-white/70">Wallet Balance</div>
-                            <div class="mt-1 flex items-baseline gap-1 text-3xl font-bold">UGX 850,000 <small class="text-sm font-normal text-white/60">UGX</small></div>
+                            <div class="mt-1 flex items-baseline gap-1 text-3xl font-bold">
+                                UGX {{ number_format($walletBalance) }} <small class="text-sm font-normal text-white/60">UGX</small>
+                            </div>
                             <div class="mt-2 inline-flex items-center gap-1 rounded-full bg-yellow-400/15 px-3 py-1 text-xs font-semibold text-yellow-300">
-                                <i class="fas fa-star"></i> 1,250 reward points · Gold Member
+                                <i class="fas fa-star"></i> {{ number_format($rewardPoints) }} reward points · Gold Member
                             </div>
                         </div>
                         <div class="relative z-10 flex flex-wrap gap-2">
@@ -497,7 +764,7 @@
                             <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
                                 <i class="fas fa-mobile-alt text-orange-700"></i> Mobile Money
                             </h2>
-                            <span class="text-xs text-gray-500" id="momoCountLabel">0 accounts on file</span>
+                            <span class="text-xs text-gray-500" id="momoCountLabel">{{ $momoCount }} account{{ $momoCount === 1 ? '' : 's' }} on file</span>
                         </div>
                         <div class="p-6">
                             <div id="momoEmpty" class="hidden flex-col items-center justify-center py-10 text-center">
@@ -512,7 +779,7 @@
                             </div>
 
                             <div id="momoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                <!-- JS-populated -->
+                                <!-- JS-populated from window.PAYMENT_PAGE_DATA -->
                             </div>
 
                             <div class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
@@ -531,7 +798,7 @@
                             <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
                                 <i class="fas fa-credit-card text-orange-700"></i> Cards
                             </h2>
-                            <span class="text-xs text-gray-500" id="cardCountLabel">0 cards on file</span>
+                            <span class="text-xs text-gray-500" id="cardCountLabel">{{ $cardCount }} card{{ $cardCount === 1 ? '' : 's' }} on file</span>
                         </div>
                         <div class="p-6">
                             <div id="cardEmpty" class="hidden flex-col items-center justify-center py-10 text-center">
@@ -546,7 +813,7 @@
                             </div>
 
                             <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                                <!-- JS-populated -->
+                                <!-- JS-populated from window.PAYMENT_PAGE_DATA -->
                             </div>
 
                             <div class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
@@ -567,7 +834,7 @@
                             </h2>
                         </div>
                         <div class="p-6">
-                            <div id="codRow" class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-gray-200 p-4 transition" data-payment-id="cod" data-payment-label="Cash on Delivery" data-type="cod">
+                            <div id="codRow" class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-gray-200 p-4 transition {{ $codEnabled ? '' : 'opacity-50' }}" data-payment-id="cod" data-payment-label="Cash on Delivery" data-type="cod">
                                 <div class="flex items-center gap-3">
                                     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
                                         <i class="fas fa-truck text-lg"></i>
@@ -575,17 +842,17 @@
                                     <div>
                                         <h4 class="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-900">
                                             Cash on Delivery
-                                            <span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600" id="codBadge"><i class="fas fa-circle text-[0.55rem]"></i> Enabled</span>
+                                            <span class="inline-flex items-center gap-1 rounded-full {{ $codEnabled ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-500' }} px-2.5 py-0.5 text-[0.72rem] font-semibold" id="codBadge"><i class="fas fa-circle text-[0.55rem]"></i> {{ $codEnabled ? 'Enabled' : 'Disabled' }}</span>
                                         </h4>
                                         <p class="mt-0.5 text-xs text-gray-500">Pay in cash when your order arrives</p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-3">
-                                    <button type="button" id="codDefaultBtn" class="set-default-btn inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-500 transition disabled:cursor-not-allowed [&:not(.active):hover]:border-yellow-400 [&:not(.active):hover]:text-orange-700 [&.active]:border-green-600 [&.active]:bg-green-50 [&.active]:text-green-600">
+                                    <button type="button" id="codDefaultBtn" class="set-default-btn inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-500 transition disabled:cursor-not-allowed [&:not(.active):hover]:border-yellow-400 [&:not(.active):hover]:text-orange-700 [&.active]:border-green-600 [&.active]:bg-green-50 [&.active]:text-green-600" {{ $codEnabled ? '' : 'disabled' }}>
                                         <i class="fas fa-star"></i> Set Default
                                     </button>
                                     <label class="relative inline-flex h-[26px] w-[46px] cursor-pointer items-center">
-                                        <input type="checkbox" id="codToggle" class="peer sr-only" checked>
+                                        <input type="checkbox" id="codToggle" class="peer sr-only" {{ $codEnabled ? 'checked' : '' }}>
                                         <span class="absolute inset-0 rounded-full bg-gray-300 transition peer-checked:bg-orange-700 peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-400/40 after:absolute after:bottom-[3px] after:left-[3px] after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition after:content-[''] peer-checked:after:translate-x-5"></span>
                                     </label>
                                 </div>
@@ -694,41 +961,24 @@
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-gray-200">
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-4 py-3">Jul 12, 2026</td>
-                                            <td class="px-4 py-3">Order #PM-12458</td>
-                                            <td class="px-4 py-3">MTN MoMo •••• 7712</td>
-                                            <td class="px-4 py-3">UGX 247,500</td>
-                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Paid</span></td>
-                                        </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-4 py-3">Jul 5, 2026</td>
-                                            <td class="px-4 py-3">Order #PM-12432</td>
-                                            <td class="px-4 py-3">Visa •••• 4242</td>
-                                            <td class="px-4 py-3">UGX 89,900</td>
-                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Paid</span></td>
-                                        </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-4 py-3">Jul 3, 2026</td>
-                                            <td class="px-4 py-3">Wallet top-up</td>
-                                            <td class="px-4 py-3">MTN MoMo •••• 7712</td>
-                                            <td class="px-4 py-3">+UGX 100,000</td>
-                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Completed</span></td>
-                                        </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-4 py-3">Jun 28, 2026</td>
-                                            <td class="px-4 py-3">Order #PM-12389</td>
-                                            <td class="px-4 py-3">Cash on Delivery</td>
-                                            <td class="px-4 py-3">UGX 420,750</td>
-                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-amber-700"><i class="fas fa-circle text-[0.55rem]"></i> Refunded</span></td>
-                                        </tr>
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-4 py-3">Jun 20, 2026</td>
-                                            <td class="px-4 py-3">Order #PM-12301</td>
-                                            <td class="px-4 py-3">Airtel Money •••• 2345</td>
-                                            <td class="px-4 py-3">UGX 59,900</td>
-                                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-green-600"><i class="fas fa-circle text-[0.55rem]"></i> Paid</span></td>
-                                        </tr>
+                                        @forelse ($transactionRows as $tr)
+                                            @php $sm = $statusMeta[$tr['status']] ?? ['label' => ucfirst($tr['status']), 'class' => 'bg-gray-100 text-gray-600']; @endphp
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-4 py-3">{{ $tr['date'] }}</td>
+                                                <td class="px-4 py-3">{{ $tr['description'] }}</td>
+                                                <td class="px-4 py-3">{{ $tr['method'] }}</td>
+                                                <td class="px-4 py-3">{{ $tr['amount'] }}</td>
+                                                <td class="px-4 py-3">
+                                                    <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $sm['class'] }}">
+                                                        <i class="fas fa-circle text-[0.55rem]"></i> {{ $sm['label'] }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="5" class="px-4 py-8 text-center text-sm text-gray-500">No transactions yet.</td>
+                                            </tr>
+                                        @endforelse
                                     </tbody>
                                 </table>
                             </div>
@@ -914,6 +1164,17 @@
         </div>
     </footer>
 
+    <!-- ============ Server-provided page data ============ -->
+    <script>
+        window.PAYMENT_PAGE_DATA = {
+            customerId : @json($customerId),
+            defaultKey : @json($defaultPaymentKey),
+            codEnabled : @json($codEnabled),
+            momo       : @json($momoPayload),
+            cards      : @json($cardPayload),
+        };
+    </script>
+
     <!-- ============ Scripts ============ -->
     <script>
         /* ---------- Account dropdown ---------- */
@@ -1003,7 +1264,7 @@
         /* ============================================================
            STATE
         ============================================================ */
-        let currentDefaultId = 'momo-1';
+        let currentDefaultId = null;
 
         function getAllPaymentItems() {
             return Array.from(document.querySelectorAll('[data-payment-id]'));
@@ -1508,21 +1769,19 @@
         });
 
         /* ============================================================
-           SEED PAYMENTS
+           SEED PAYMENTS (driven by window.PAYMENT_PAGE_DATA)
         ============================================================ */
         function seedPayments() {
-            const momoGrid = document.getElementById('momoGrid');
+            const data = window.PAYMENT_PAGE_DATA || { momo: [], cards: [], defaultKey: null, codEnabled: false };
+
+            const momoGrid  = document.getElementById('momoGrid');
             const cardsGrid = document.getElementById('cardsGrid');
-            momoGrid.innerHTML = '';
+            momoGrid.innerHTML  = '';
             cardsGrid.innerHTML = '';
 
-            // Mobile money
-            [
-                { id: 'momo-1', provider: 'mtn', number: '0771771234', name: 'John Okello', last4: '7712', nickname: 'Personal' },
-                { id: 'momo-2', provider: 'airtel', number: '0701232345', name: 'John Okello', last4: '2345', nickname: 'Work' },
-            ].forEach(d => momoGrid.appendChild(createMomoTile(d)));
+            /* ---- Mobile money ---- */
+            (data.momo || []).forEach(d => momoGrid.appendChild(createMomoTile(d)));
 
-            // Add mobile money tile
             const momoAdd = document.createElement('button');
             momoAdd.type = 'button';
             momoAdd.className = `add-momo-tile ${ADD_TILE_BASE} min-h-[160px]`;
@@ -1532,13 +1791,9 @@
             `;
             momoGrid.appendChild(momoAdd);
 
-            // Cards
-            [
-                { id: 'card-1', brand: 'visa', last4: '4242', holder: 'JOHN OKELLO', expiry: '08/28', nickname: 'Personal' },
-                { id: 'card-2', brand: 'mastercard', last4: '5555', holder: 'JOHN OKELLO', expiry: '12/26', nickname: 'Business' },
-            ].forEach(d => cardsGrid.appendChild(createCardTile(d)));
+            /* ---- Cards ---- */
+            (data.cards || []).forEach(d => cardsGrid.appendChild(createCardTile(d)));
 
-            // Add card tile
             const cardAdd = document.createElement('button');
             cardAdd.type = 'button';
             cardAdd.className = `add-card-tile ${ADD_TILE_BASE} min-h-[190px]`;
@@ -1547,6 +1802,12 @@
                 <span class="text-sm font-medium">Add Card</span>
             `;
             cardsGrid.appendChild(cardAdd);
+
+            /* ---- Restore default + COD state ---- */
+            currentDefaultId = data.defaultKey || null;
+
+            codToggle.checked = !!data.codEnabled;
+            codToggle.dispatchEvent(new Event('change'));   // syncs badge + opacity + disabled
 
             refreshCounts();
             refreshAllDefaults();

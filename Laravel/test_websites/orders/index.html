@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | ProMart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ============================================================
+         |  BASE VARIABLES (needed by header/footer)
+         ============================================================ */
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+         |  HEADER
+         ============================================================ */
+        header {
+            background-color: var(--light);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .search-bar {
+            flex: 0 0 45%;
+            display: flex;
+            background: var(--light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #e6ac00;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.8rem;
+            position: relative;
+        }
+
+        .icon-link {
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover {
+            color: var(--accent1);
+        }
+
+        .icon-link i {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Account dropdown */
+        .account-dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 1000;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -100px;
+            background-color: var(--light);
+            min-width: 280px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            z-index: 100;
+            padding: 20px 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .account-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-content-clicked {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-header {
+            padding: 0 25px 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info { flex: 1; }
+
+        .user-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: var(--text);
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .dropdown-content a:hover::before { left: 100%; }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 192, 0, 0.08);
+            color: var(--accent1);
+            padding-left: 30px;
+        }
+
+        .dropdown-content a i {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(193, 54, 8, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            color: var(--accent1);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover i {
+            background: var(--accent1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+            margin: 10px 0;
+        }
+
+        /* ============================================================
+         |  FOOTER
+         ============================================================ */
+        footer {
+            background: var(--light);
+            color: var(--text);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent1);
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links { list-style: none; }
+
+        .footer-links li { margin-bottom: 0.8rem; }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a i {
+            width: 20px;
+            color: var(--accent2);
+        }
+
+        .footer-links a:hover { color: var(--accent1); }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .contact-info i {
+            color: var(--accent1);
+            width: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================================
+         |  HEADER / FOOTER RESPONSIVE
+         ============================================================ */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-content {
+                min-width: 250px;
+                right: -20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+@php
+    /* ---------------------------------------------------------------
+     |  ORDER DATA
+     |  Expected keys:
+     |  id, user_id, status, amount, delivery_date,
+     |  payment_method, shipping_address, created_at, updated_at
+     --------------------------------------------------------------- */
+    $orders = $orders ?? [
+        [
+            'id'               => 'ORD-AYFB9SNZ',
+            'user_id'          => 1,
+            'status'           => 'Pending',
+            'amount'           => 7934100.00,
+            'delivery_date'    => '2026-12-20',
+            'payment_method'   => 'Cash on Delivery',
+            'shipping_address' => '123 Main Street, Kampala',
+            'created_at'       => '2026-12-16 08:01:10',
+            'updated_at'       => '2026-12-16 08:01:10',
+        ],
+        [
+            'id'               => 'ORD-O4LRMY1V',
+            'user_id'          => 1,
+            'status'           => 'Pending',
+            'amount'           => 8480.00,
+            'delivery_date'    => '2026-12-18',
+            'payment_method'   => 'Mobile Money',
+            'shipping_address' => '456 Business Ave, Entebbe',
+            'created_at'       => '2026-12-16 07:53:59',
+            'updated_at'       => '2026-12-16 07:53:59',
+        ],
+        [
+            'id'               => 'ORD-7XQ2K9DL',
+            'user_id'          => 1,
+            'status'           => 'Processing',
+            'amount'           => 1250000.00,
+            'delivery_date'    => '2026-12-22',
+            'payment_method'   => 'Card',
+            'shipping_address' => '789 Oak Road, Mukono',
+            'created_at'       => '2026-12-14 16:22:41',
+            'updated_at'       => '2026-12-14 16:22:41',
+        ],
+        [
+            'id'               => 'ORD-2ZB8M4TR',
+            'user_id'          => 1,
+            'status'           => 'Shipped',
+            'amount'           => 458900.00,
+            'delivery_date'    => '2026-12-17',
+            'payment_method'   => 'Card',
+            'shipping_address' => '45 Pine Street, Jinja',
+            'created_at'       => '2026-12-11 09:47:05',
+            'updated_at'       => '2026-12-11 09:47:05',
+        ],
+        [
+            'id'               => 'ORD-9QW3E7YU',
+            'user_id'          => 1,
+            'status'           => 'Delivered',
+            'amount'           => 129900.00,
+            'delivery_date'    => '2026-12-05',
+            'payment_method'   => 'Cash on Delivery',
+            'shipping_address' => '12 Palm Lane, Kampala',
+            'created_at'       => '2026-12-02 13:15:30',
+            'updated_at'       => '2026-12-02 13:15:30',
+        ],
+        [
+            'id'               => 'ORD-5LK6N1OP',
+            'user_id'          => 1,
+            'status'           => 'Cancelled',
+            'amount'           => 75000.00,
+            'delivery_date'    => '2026-11-30',
+            'payment_method'   => 'Mobile Money',
+            'shipping_address' => '89 Elm Street, Kira',
+            'created_at'       => '2026-11-27 18:03:12',
+            'updated_at'       => '2026-11-27 18:03:12',
+        ],
+    ];
+
+    /* Status → badge + dot colour (Tailwind) */
+    $statusStyles = [
+        'Pending'    => ['badge' => 'bg-yellow-100 text-yellow-800', 'dot' => 'bg-yellow-500'],
+        'Processing' => ['badge' => 'bg-blue-100 text-blue-800',     'dot' => 'bg-blue-500'],
+        'Shipped'    => ['badge' => 'bg-indigo-100 text-indigo-800', 'dot' => 'bg-indigo-500'],
+        'Delivered'  => ['badge' => 'bg-green-100 text-green-800',   'dot' => 'bg-green-500'],
+        'Cancelled'  => ['badge' => 'bg-red-100 text-red-800',       'dot' => 'bg-red-500'],
+        'Refunded'   => ['badge' => 'bg-gray-100 text-gray-800',     'dot' => 'bg-gray-500'],
+    ];
+
+    $statusCounts = array_count_values(array_map(fn ($o) => strtolower($o['status']), $orders));
+    $totalOrders  = count($orders);
+    $activeOrders = ($statusCounts['pending'] ?? 0)
+                  + ($statusCounts['processing'] ?? 0)
+                  + ($statusCounts['shipped'] ?? 0);
+    $totalSpent   = array_sum(array_column($orders, 'amount'));
+
+    $tabs = [
+        'all'        => 'All Orders',
+        'pending'    => 'Pending',
+        'processing' => 'Processing',
+        'shipped'    => 'Shipped',
+        'delivered'  => 'Delivered',
+        'cancelled'  => 'Cancelled',
+    ];
+@endphp
+
+<!-- ============================= HEADER ============================= -->
+<header>
+    <div class="header-container">
+        <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands and more...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="nav-icons">
+            <div class="account-dropdown">
+                <a href="#" class="icon-link">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                </a>
+                <div class="dropdown-content">
+                    @if(false)
+                        <div class="dropdown-header">
+                            <div class="user-avatar">JD</div>
+                            <div class="user-info">
+                                <div class="user-name">John Doe</div>
+                                <div class="user-email">john.doe@example.com</div>
+                            </div>
+                        </div>
+                        <a href="#"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-box"></i> Orders</a>
+                        <a href="#"><i class="fas fa-history"></i> Order History</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" style="color: var(--accent1); font-weight: 600;">
+                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" style="background-color: var(--primary)"> Sign In</a>
+                    @endif
+                </div>
+            </div>
+
+            <a href="#" class="icon-link">
+                <i class="fas fa-heart"></i>
+                <span>Wishlist</span>
+            </a>
+
+            <a href="{{ route('cart') }}" class="icon-link cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Cart</span>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ============================= PAGE HEADER ============================= -->
+<div class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Breadcrumb -->
+        <nav class="text-xs sm:text-sm text-gray-500 mb-4" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}" class="hover:text-[#C13608] transition-colors">Home</a>
+            <span class="mx-2 text-gray-300">/</span>
+            <a href="#" class="hover:text-[#C13608] transition-colors">My Account</a>
+            <span class="mx-2 text-gray-300">/</span>
+            <span class="text-gray-900 font-medium">My Orders</span>
+        </nav>
+
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">My Orders</h1>
+                <p class="text-gray-600 mt-1">Track, manage and reorder your purchases.</p>
+            </div>
+
+            <!-- Quick stats -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                <div class="bg-orange-50 rounded-xl px-4 py-3 text-center">
+                    <p class="text-2xl font-bold text-gray-900">{{ $totalOrders }}</p>
+                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-500 mt-0.5">Orders</p>
+                </div>
+                <div class="bg-orange-50 rounded-xl px-4 py-3 text-center">
+                    <p class="text-2xl font-bold text-gray-900">{{ $activeOrders }}</p>
+                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-500 mt-0.5">Active</p>
+                </div>
+                <div class="bg-orange-50 rounded-xl px-4 py-3 text-center">
+                    <p class="text-lg font-bold text-gray-900 whitespace-nowrap">
+                        UGX {{ number_format($totalSpent) }}
+                    </p>
+                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-500 mt-0.5">Total Spent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= MAIN LAYOUT: SIDEBAR + ORDERS ============================= -->
+<div class="bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-6">
+
+            <!-- ================= FILTER SIDEBAR ================= -->
+            <aside class="w-full lg:w-64 lg:shrink-0">
+                <div class="lg:sticky lg:top-28 space-y-4">
+
+                    <!-- Search -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-4">
+                        <label for="orderSearch" class="block text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-2">
+                            Search
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                <i class="fas fa-search text-xs"></i>
+                            </span>
+                            <input
+                                type="text"
+                                id="orderSearch"
+                                placeholder="Order, status, address..."
+                                class="w-full pl-8 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-4">
+                        <label for="orderSort" class="block text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-2">
+                            Sort by
+                        </label>
+                        <select
+                            id="orderSort"
+                            class="w-full py-2 px-3 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition"
+                        >
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="high">Amount: High → Low</option>
+                            <option value="low">Amount: Low → High</option>
+                        </select>
+                    </div>
+
+                    <!-- Status filter (vertical list) -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-4">
+                        <h3 class="text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-3">
+                            Status
+                        </h3>
+                        <div id="filterTabs" class="space-y-1">
+                            @foreach($tabs as $key => $label)
+                                @php
+                                    $count   = $key === 'all' ? $totalOrders : ($statusCounts[$key] ?? 0);
+                                    $isFirst = $loop->first;
+                                @endphp
+                                <button
+                                    type="button"
+                                    data-filter="{{ $key }}"
+                                    class="filter-tab w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors
+                                        {{ $isFirst
+                                            ? 'bg-[#C13608] text-white'
+                                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}"
+                                >
+                                    <span>{{ $label }}</span>
+                                    <span class="tab-count inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[0.72rem] font-semibold
+                                        {{ $isFirst ? 'bg-white/25 text-white' : 'bg-black/5 text-gray-600' }}">
+                                        {{ $count }}
+                                    </span>
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- ================= ORDERS COLUMN ================= -->
+            <section class="flex-1 min-w-0">
+
+                <!-- Result meta -->
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <p class="text-sm text-gray-600">
+                        Showing <span id="resultCount" class="font-semibold text-gray-900">{{ $totalOrders }}</span>
+                        of {{ $totalOrders }} orders
+                    </p>
+                    <a href="#"
+                       class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                        <i class="fas fa-file-download text-xs"></i> Export
+                    </a>
+                </div>
+
+                <!-- ============== ORDERS LIST ============== -->
+                <div id="ordersList" class="space-y-4">
+
+                    @foreach($orders as $order)
+                        @php
+                            $statusKey     = strtolower($order['status']);
+                            $statusDisplay = ucfirst($statusKey);
+                            $style         = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' => 'bg-gray-500'];
+
+                            $createdAt  = date('d M Y, h:i A', strtotime($order['created_at']));
+                            $deliveryAt = $order['delivery_date']
+                                ? date('d M Y', strtotime($order['delivery_date']))
+                                : 'TBD';
+                        @endphp
+
+                        <article
+                            class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-0.5 hover:border-gray-300 transition-all overflow-hidden"
+                            data-status="{{ $statusKey }}"
+                            data-total="{{ $order['amount'] }}"
+                            data-date="{{ $order['created_at'] }}"
+                        >
+                            {{-- Card head --}}
+                            <div class="p-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-gray-100">
+                                <div>
+                                    <p class="font-semibold tracking-wide text-gray-900 text-sm sm:text-base">
+                                        {{ $order['id'] }}
+                                    </p>
+                                    <p class="text-xs text-gray-500 mt-0.5">
+                                        Placed {{ $createdAt }}
+                                    </p>
+                                </div>
+
+                                {{-- Status + (for cancelled only) date underneath --}}
+                                <div class="flex flex-col items-start sm:items-end gap-1 self-start sm:self-start">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold {{ $style['badge'] }}">
+                                        <span class="w-1.5 h-1.5 rounded-full {{ $style['dot'] }}"></span>
+                                        {{ $statusDisplay }}
+                                    </span>
+
+                                    @if($statusDisplay === 'Cancelled')
+                                        <span class="text-[11px] text-gray-400 pr-1">
+                                            Cancelled on {{ date('d M Y', strtotime($order['updated_at'])) }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            {{-- Card body --}}
+                            <div class="p-5">
+
+                                <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6">
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Amount</p>
+                                        <p class="text-sm font-semibold text-gray-900 mt-1 whitespace-nowrap">
+                                            UGX {{ number_format($order['amount'], 2) }}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Delivery Date</p>
+                                        <p class="text-sm font-semibold text-gray-900 mt-1">{{ $deliveryAt }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Payment</p>
+                                        <p class="text-sm font-semibold text-gray-900 mt-1">
+                                            {{ $order['payment_method'] ?? '—' }}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Shipping Address</p>
+                                        <p class="text-sm text-gray-700 mt-1 flex items-start gap-2">
+                                            <i class="fas fa-map-marker-alt text-orange-500 mt-1 shrink-0"></i>
+                                            <span>{{ $order['shipping_address'] ?? '—' }}</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {{-- Actions --}}
+                                <div class="mt-5 flex flex-wrap items-center justify-end gap-2">
+                                    <a href="#"
+                                       class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 transition">
+                                        <i class="far fa-eye text-xs"></i> View Details
+                                    </a>
+
+                                    @if(in_array($statusDisplay, ['Pending', 'Processing', 'Shipped']))
+                                        <a href="#"
+                                           class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                                            <i class="fas fa-truck text-xs"></i> Track Order
+                                        </a>
+                                    @elseif($statusDisplay === 'Delivered')
+                                        <a href="#"
+                                           class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                                            <i class="fas fa-redo text-xs"></i> Reorder
+                                        </a>
+                                    @else
+                                        <a href="#"
+                                           class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                                            <i class="fas fa-cart-plus text-xs"></i> Buy Again
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                <!-- ============== EMPTY STATE ============== -->
+                <div id="emptyState" class="hidden">
+                    <div class="bg-white rounded-xl border border-dashed border-gray-300 p-12 text-center">
+                        <div class="mx-auto w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 text-xl mb-4">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-gray-900">No orders found</h3>
+                        <p class="text-sm text-gray-500 mt-1 max-w-sm mx-auto">
+                            We couldn't find any orders matching your filters. Try a different status or clear your search.
+                        </p>
+                        <button
+                            type="button"
+                            id="clearFilters"
+                            class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                            <i class="fas fa-undo text-xs"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ============== PAGINATION ============== -->
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-sm text-gray-600">
+                        Page <span class="font-semibold text-gray-900">1</span> of
+                        <span class="font-semibold text-gray-900">1</span>
+                    </p>
+                    <nav class="flex items-center gap-1" aria-label="Pagination">
+                        <button class="px-3 py-2 text-sm rounded-lg border border-gray-300 text-gray-400 bg-white cursor-not-allowed" disabled>
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+                        <button class="px-3.5 py-2 text-sm font-medium rounded-lg bg-orange-600 text-white">1</button>
+                        <button class="px-3 py-2 text-sm rounded-lg border border-gray-300 text-gray-400 bg-white cursor-not-allowed" disabled>
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </nav>
+                </div>
+
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+    <div class="footer-content">
+
+        <div class="footer-column">
+            <h3>Information</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Terms &amp; Conditions</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Returns &amp; Exchanges</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> 1234 Shopping Street, Retail City</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@mart.com</p>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 ProMart. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    /* ============================================================
+     |  ACCOUNT DROPDOWN
+     ============================================================ */
+    const account     = document.querySelector('.account-dropdown');
+    const accountDrop = document.querySelector('.dropdown-content');
+
+    account.addEventListener('click', function () {
+        accountDrop.classList.toggle('dropdown-content-clicked');
+    });
+
+    document.addEventListener('click', function (event) {
+        if (!account.contains(event.target) && !accountDrop.contains(event.target)) {
+            accountDrop.classList.remove('dropdown-content-clicked');
+        }
+    });
+
+    /* ============================================================
+     |  ORDERS: filtering, searching and sorting
+     ============================================================ */
+    (function () {
+        const list        = document.getElementById('ordersList');
+        const cards       = Array.from(list.querySelectorAll('article'));
+        const tabs        = Array.from(document.querySelectorAll('.filter-tab'));
+        const searchBox   = document.getElementById('orderSearch');
+        const sortSelect  = document.getElementById('orderSort');
+        const emptyState  = document.getElementById('emptyState');
+        const resultCount = document.getElementById('resultCount');
+        const clearBtn    = document.getElementById('clearFilters');
+
+        /* Sidebar list active/inactive classes */
+        const TAB_ACTIVE = [
+            'bg-[#C13608]', 'text-white'
+        ];
+        const TAB_INACTIVE = [
+            'text-gray-600', 'hover:bg-gray-50', 'hover:text-gray-900'
+        ];
+        const COUNT_ACTIVE   = ['bg-white/25', 'text-white'];
+        const COUNT_INACTIVE = ['bg-black/5', 'text-gray-600'];
+
+        let activeFilter = 'all';
+        let searchTerm   = '';
+
+        function setTabState(tab, isActive) {
+            tab.classList.remove(...TAB_ACTIVE, ...TAB_INACTIVE);
+            tab.classList.add(...(isActive ? TAB_ACTIVE : TAB_INACTIVE));
+
+            const count = tab.querySelector('.tab-count');
+            if (count) {
+                count.classList.remove(...COUNT_ACTIVE, ...COUNT_INACTIVE);
+                count.classList.add(...(isActive ? COUNT_ACTIVE : COUNT_INACTIVE));
+            }
+        }
+
+        function applyFilters() {
+            let visible = 0;
+
+            cards.forEach(card => {
+                const status   = card.dataset.status;
+                const haystack = card.innerText.toLowerCase();
+
+                const matchesStatus = activeFilter === 'all' || status === activeFilter;
+                const matchesSearch = !searchTerm || haystack.includes(searchTerm);
+
+                if (matchesStatus && matchesSearch) {
+                    card.classList.remove('hidden');
+                    visible++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            resultCount.textContent = visible;
+            emptyState.classList.toggle('hidden', visible > 0);
+        }
+
+        /* Status tabs */
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                activeFilter = tab.dataset.filter;
+                tabs.forEach(t => setTabState(t, t === tab));
+                applyFilters();
+            });
+        });
+
+        /* Search (debounced) */
+        let searchTimer;
+        searchBox.addEventListener('input', e => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                searchTerm = e.target.value.trim().toLowerCase();
+                applyFilters();
+            }, 200);
+        });
+
+        /* Sort */
+        sortSelect.addEventListener('change', () => {
+            const mode = sortSelect.value;
+
+            const sorted = [...cards].sort((a, b) => {
+                if (mode === 'high' || mode === 'low') {
+                    const diff = parseFloat(a.dataset.total) - parseFloat(b.dataset.total);
+                    return mode === 'high' ? -diff : diff;
+                }
+                const da = new Date(a.dataset.date.replace(' ', 'T')).getTime();
+                const db = new Date(b.dataset.date.replace(' ', 'T')).getTime();
+                return mode === 'newest' ? db - da : da - db;
+            });
+
+            sorted.forEach(card => list.appendChild(card));
+        });
+
+        /* Clear filters */
+        clearBtn.addEventListener('click', () => {
+            activeFilter = 'all';
+            searchTerm   = '';
+            searchBox.value = '';
+            tabs.forEach((t, i) => setTabState(t, i === 0));
+            applyFilters();
+        });
+
+        applyFilters();
+    })();
+</script>
+</body>
+</html>

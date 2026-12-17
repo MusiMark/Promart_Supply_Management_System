@@ -135,7 +135,7 @@
                 <div class="bg-white rounded-lg shadow mb-8">
                     <div class="p-4 border-b border-gray-200 flex items-center justify-between">
                         <h2 class="text-lg font-medium text-gray-900">Recent Orders</h2>
-                        <a href="#" class="text-sm font-medium text-orange-600 hover:text-orange-500">View all orders</a>
+                        <a href="{{ route('orders.index') }}" class="text-sm font-medium text-orange-600 hover:text-orange-500">View all orders</a>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
@@ -178,7 +178,7 @@
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-orange-600">
-                                        <a href="#" class="hover:underline">View Details</a>
+                                        <a href=" {{ route('orders.show', $order->id) }} " class="hover:underline">View Details</a>
                                     </td>
                                 </tr>
                                 @empty

@@ -297,8 +297,6 @@ class CartController extends Controller
 
         session()->forget('cart');
 
-        return redirect()
-            ->route('confirmation')
-            ->with('order_id', $order->id);
+        return redirect()->route('orders.confirm',$order->id);
     }
 }

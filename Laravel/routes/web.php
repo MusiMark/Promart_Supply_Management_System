@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\OrderController;
 
 
 //Login
@@ -52,7 +53,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/cart/checkout/process', [CartController::class, 'checkoutProcess'])
         ->name('checkout.process');
 });
-Route::get('/cart/confirmation', function () { return view('customer.confirmation');})->name('confirmation');
+
+// Order
+Route::middleware('auth')->prefix('orders')->name('orders')->controller(OrderController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('.index');
+        Route::get('/{orderId}', 'show')->name('.show');
+        Route::get('/{orderId}/confirmation', 'confirmation')->name('.confirm');
+        Route::patch('/{orderId}/cancel', 'cancelOrder')->name('.cancel');
+        Route::post('/{orderId}/reorder', 'reOrder')->name('.reorder');
+    }
+);
 
 //Profile
 Route::prefix('profile')->name('profile')->middleware('auth')->controller(ProfileController::class)->group(function () {
@@ -77,6 +88,16 @@ Route::prefix('profile')->name('profile')->middleware('auth')->controller(Profil
         '/payment-preferences/default-cod',
         'setDefaultCashOnDelivery'
     )->name('.payments.default-cod');
+
+    // Demo Payment Page
+    Route::prefix('/payment-methods/demo')->name('.payments.demo')->group(function () {
+        Route::get('', 'paymentsDemoView')->name('');
+        Route::post('/add', 'paymentsDemoAdd')->name('.add');
+        Route::post('/{id}/edit', 'paymentsDemoEdit')->name('.edit');
+        Route::post ('/default', 'paymentsDemoDefault')->name('.default');
+        Route::post ('/cod/toggle', 'paymentsDemoCodToggle')->name('.cod.toggle');
+        Route::post ('/{id}/remove', 'paymentsDemoRemove')->name('.remove');
+    });
 
     Route::get('/account-settings', 'settingsView')->name('.settings');
     Route::get('/security', 'securityView')->name('.security');

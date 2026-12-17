@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | ProMart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ============================================================
+         |  BASE VARIABLES (needed by header/footer)
+         ============================================================ */
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+         |  HEADER
+         ============================================================ */
+        header {
+            background-color: var(--light);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-family: 'Informal Roman', 'Montserrat', sans-serif;
+        }
+
+        .search-bar {
+            flex: 0 0 45%;
+            display: flex;
+            background: var(--light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar:focus-within {
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            border: none;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #e6ac00;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.8rem;
+            position: relative;
+        }
+
+        .icon-link {
+            color: var(--text);
+            text-decoration: none;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .icon-link:hover {
+            color: var(--accent1);
+        }
+
+        .icon-link i {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent1);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Account dropdown */
+        .account-dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 1000;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -100px;
+            background-color: var(--light);
+            min-width: 280px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            z-index: 100;
+            padding: 20px 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .account-dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-content-clicked {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-header {
+            padding: 0 25px 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .user-info { flex: 1; }
+
+        .user-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: var(--text);
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .dropdown-content a:hover::before { left: 100%; }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 192, 0, 0.08);
+            color: var(--accent1);
+            padding-left: 30px;
+        }
+
+        .dropdown-content a i {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(193, 54, 8, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            color: var(--accent1);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover i {
+            background: var(--accent1);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.05);
+            margin: 10px 0;
+        }
+
+        /* ============================================================
+         |  FOOTER
+         ============================================================ */
+        footer {
+            background: var(--light);
+            color: var(--text);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent1);
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links { list-style: none; }
+
+        .footer-links li { margin-bottom: 0.8rem; }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a i {
+            width: 20px;
+            color: var(--accent2);
+        }
+
+        .footer-links a:hover { color: var(--accent1); }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .contact-info i {
+            color: var(--accent1);
+            width: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================================
+         |  HEADER / FOOTER RESPONSIVE
+         ============================================================ */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dropdown-content {
+                min-width: 250px;
+                right: -20px;
+            }
+        }
+
+        /* ============================================================
+         |  SUCCESS CHECK ANIMATION
+         ============================================================ */
+        @keyframes pop {
+            0%   { transform: scale(0); opacity: 0; }
+            60%  { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-check {
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+
+<body>
+
+@php
+    /* ---------------------------------------------------------------
+     |  ORDER DATA
+     |  Expected keys:
+     |  id, user_id, status, amount, delivery_date,
+     |  payment_method, shipping_address, created_at, updated_at
+     |  + items: [ ['name', 'quantity', 'price', 'image'], ... ]
+     |  + user_email (optional) — falls back to placeholder
+     --------------------------------------------------------------- */
+    $order = $order ?? [
+        'id'               => 'ORD-AYFB9SNZ',
+        'user_id'          => 1,
+        'status'           => 'Pending',
+        'amount'           => 7934100.00,
+        'delivery_date'    => '2026-12-20',
+        'payment_method'   => 'Cash on Delivery',
+        'shipping_address' => 'Plot 14, Kira-Najjera Road, Kampala, Central Region, 00256, Uganda',
+        'created_at'       => '2026-12-16 08:01:10',
+        'updated_at'       => '2026-12-16 08:01:10',
+        'user_email'       => 'john.doe@example.com',
+        'items'            => [
+            [
+                'name'     => 'Philips Microwave Oven',
+                'quantity' => 2,
+                'price'    => 250000.00,
+                'image'    => 'https://picsum.photos/seed/microwave/160/160',
+            ],
+            [
+                'name'     => 'Deep Cleansing Face Wash',
+                'quantity' => 9,
+                'price'    => 25000.00,
+                'image'    => 'https://picsum.photos/seed/facewash/160/160',
+            ],
+            [
+                'name'     => 'Resistance Bands Set',
+                'quantity' => 1,
+                'price'    => 60000.00,
+                'image'    => 'https://picsum.photos/seed/bands/160/160',
+            ],
+            [
+                'name'     => 'Dell Inspiron 15',
+                'quantity' => 1,
+                'price'    => 3500000.00,
+                'image'    => 'https://picsum.photos/seed/dell/160/160',
+            ],
+            [
+                'name'     => 'MSI Modern 14',
+                'quantity' => 1,
+                'price'    => 3200000.00,
+                'image'    => 'https://picsum.photos/seed/msi/160/160',
+            ],
+        ],
+    ];
+
+    $items      = $order['items'] ?? [];
+    $itemCount  = array_sum(array_column($items, 'quantity'));
+    $subtotal   = array_sum(array_map(fn ($i) => $i['quantity'] * $i['price'], $items));
+    $shipping   = max(0, $order['amount'] - $subtotal);
+    $email      = $order['user_email'] ?? 'your email address';
+    $createdAt  = date('d M Y, h:i A', strtotime($order['created_at']));
+    $deliveryAt = $order['delivery_date'] ? date('d M Y', strtotime($order['delivery_date'])) : 'TBD';
+@endphp
+
+<!-- ============================= HEADER ============================= -->
+<header>
+    <div class="header-container">
+        <a href="{{ route('home') }}" class="logo">Pro<span>Mart</span></a>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands and more...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="nav-icons">
+            <div class="account-dropdown">
+                <a href="#" class="icon-link">
+                    <i class="fas fa-user"></i>
+                    <span>Account</span>
+                </a>
+                <div class="dropdown-content">
+                    @if(false)
+                        <div class="dropdown-header">
+                            <div class="user-avatar">JD</div>
+                            <div class="user-info">
+                                <div class="user-name">John Doe</div>
+                                <div class="user-email">john.doe@example.com</div>
+                            </div>
+                        </div>
+                        <a href="#"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-box"></i> Orders</a>
+                        <a href="#"><i class="fas fa-history"></i> Order History</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#"><i class="fas fa-cog"></i> Account Settings</a>
+                        <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
+                        <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" style="color: var(--accent1); font-weight: 600;">
+                            <i class="fas fa-sign-out-alt"></i> Sign Out
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" style="background-color: var(--primary)"> Sign In</a>
+                    @endif
+                </div>
+            </div>
+
+            <a href="#" class="icon-link">
+                <i class="fas fa-heart"></i>
+                <span>Wishlist</span>
+            </a>
+
+            <a href="{{ route('cart') }}" class="icon-link cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Cart</span>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ============================= MAIN ============================= -->
+<main class="bg-gray-50 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <!-- ============ SUCCESS BANNER ============ -->
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-8 sm:p-10 text-center mb-6">
+
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 success-check">
+                <i class="fas fa-check text-3xl text-green-600"></i>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                Order Confirmed!
+            </h1>
+
+            {{-- Warm thank-you line --}}
+            <p class="text-base sm:text-lg font-medium text-[#C13608] mt-2">
+                Thank you for shopping with us!
+            </p>
+
+            <p class="text-gray-600 mt-4">
+                Your order
+                <span class="font-semibold text-gray-900">{{ $order['id'] }}</span>
+                has been placed successfully.
+            </p>
+
+            <p class="text-sm text-gray-500 mt-1">
+                We've sent a confirmation email to
+                <span class="text-gray-700">{{ $email }}</span>
+            </p>
+
+            <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                    Pending
+                </span>
+                <span class="text-gray-400">Placed {{ $createdAt }}</span>
+            </div>
+        </div>
+
+        <!-- ============ ORDER SUMMARY ============ -->
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden mb-6">
+
+            <!-- Header -->
+            <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+                <h2 class="text-sm font-semibold text-gray-900">Order Summary</h2>
+                <span class="text-xs text-gray-500">
+                    {{ $itemCount }} {{ $itemCount === 1 ? 'item' : 'items' }}
+                </span>
+            </div>
+
+            <!-- Items -->
+            @if(count($items))
+                <ul class="divide-y divide-gray-100">
+                    @foreach($items as $item)
+                        @php $lineTotal = $item['quantity'] * $item['price']; @endphp
+
+                        <li class="p-5 flex items-center gap-4">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center">
+                                @if(!empty($item['image']))
+                                    <img
+                                        src="{{ $item['image'] }}"
+                                        alt="{{ $item['name'] }}"
+                                        class="w-full h-full object-cover"
+                                        loading="lazy"
+                                    >
+                                @else
+                                    <i class="fas fa-box text-gray-400 text-lg"></i>
+                                @endif
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-medium text-gray-900 truncate">
+                                    {{ $item['name'] }}
+                                </p>
+                                <p class="text-xs text-gray-500 mt-0.5">
+                                    Qty {{ $item['quantity'] }} × UGX {{ number_format($item['price'], 2) }}
+                                </p>
+                            </div>
+
+                            <p class="text-sm font-semibold text-gray-900 whitespace-nowrap">
+                                UGX {{ number_format($lineTotal, 2) }}
+                            </p>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <div class="p-10 text-center text-sm text-gray-500">
+                    No items recorded for this order.
+                </div>
+            @endif
+
+            <!-- Totals -->
+            <div class="p-5 bg-gray-50 border-t border-gray-100">
+                <dl class="space-y-2 text-sm">
+                    <div class="flex items-center justify-between">
+                        <dt class="text-gray-500">Subtotal</dt>
+                        <dd class="text-gray-900 whitespace-nowrap">
+                            UGX {{ number_format($subtotal, 2) }}
+                        </dd>
+                    </div>
+
+                    @if($shipping > 0)
+                        <div class="flex items-center justify-between">
+                            <dt class="text-gray-500">Shipping &amp; handling</dt>
+                            <dd class="text-gray-900 whitespace-nowrap">
+                                UGX {{ number_format($shipping, 2) }}
+                            </dd>
+                        </div>
+                    @endif
+
+                    <div class="flex items-center justify-between pt-3 mt-3 border-t border-gray-200">
+                        <dt class="text-base font-semibold text-gray-900">Total</dt>
+                        <dd class="text-base font-bold text-gray-900 whitespace-nowrap">
+                            UGX {{ number_format($order['amount'], 2) }}
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <!-- ============ DELIVERY & PAYMENT DETAILS ============ -->
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5 mb-6">
+            <h2 class="text-sm font-semibold text-gray-900 mb-4">Delivery &amp; Payment</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Estimated Delivery</p>
+                    <p class="text-gray-900 font-medium mt-1">{{ $deliveryAt }}</p>
+                </div>
+
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Payment Method</p>
+                    <p class="text-gray-900 font-medium mt-1">{{ $order['payment_method'] ?? '—' }}</p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Shipping Address</p>
+                    <p class="text-gray-700 mt-1 flex items-start gap-2">
+                        <i class="fas fa-map-marker-alt text-orange-500 mt-1 shrink-0"></i>
+                        <span>{{ $order['shipping_address'] ?? '—' }}</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ ACTIONS ============ -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="{{ route('home') }}"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg text-white bg-[#C13608] hover:bg-[#D24C0E] transition-colors">
+                <i class="fas fa-shopping-bag text-xs"></i>
+                Continue Shopping
+            </a>
+
+            <a href="{{ route('orders.show', $order['id'] ?? '#') }}"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 transition">
+                <i class="far fa-eye text-xs"></i>
+                View Order Details
+            </a>
+        </div>
+
+        <!-- ============ HELPFUL LINKS ============ -->
+        <div class="mt-8 text-center text-xs text-gray-500">
+            <p>
+                Need help with your order?
+                <a href="#" class="text-orange-600 hover:text-orange-700 font-medium">Contact Support</a>
+                <span class="mx-2 text-gray-300">·</span>
+                <a href="#" class="text-orange-600 hover:text-orange-700 font-medium">Track Order</a>
+            </p>
+        </div>
+
+    </div>
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer>
+    <div class="footer-content">
+
+        <div class="footer-column">
+            <h3>Information</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Terms &amp; Conditions</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Returns &amp; Exchanges</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
+                <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> 1234 Shopping Street, Retail City</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@mart.com</p>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 ProMart. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    /* ============================================================
+     |  ACCOUNT DROPDOWN
+     ============================================================ */
+    const account     = document.querySelector('.account-dropdown');
+    const accountDrop = document.querySelector('.dropdown-content');
+
+    account.addEventListener('click', function () {
+        accountDrop.classList.toggle('dropdown-content-clicked');
+    });
+
+    document.addEventListener('click', function (event) {
+        if (!account.contains(event.target) && !accountDrop.contains(event.target)) {
+            accountDrop.classList.remove('dropdown-content-clicked');
+        }
+    });
+</script>
+</body>
+</html>

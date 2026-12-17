@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('order', function (Blueprint $table) {
             $table->char('id',20)->primary();
             $table->char('user_id', 20);
-            $table->enum('status', ['pending','cancelled','delivered']);
+            $table->enum('status', ['pending','processing','shipped','delivered','cancelled'])->default('pending');;
             $table->double('amount');
             $table->dateTime('delivery_date')->useCurrent();
             $table->enum('payment_method', ['credit_card','mobile_money','cash_on_delivery']);

@@ -12,6 +12,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="//unpkg.com/alpinejs" defer></script>
 
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="{{ asset('favicon-96x96.png') }}" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}" />
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}" />
+    <meta name="apple-mobile-web-app-title" content="ProMart" />
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}" />
+
     <style>
         :root {
             --primary: #FFC000;
@@ -1181,86 +1189,7 @@
     @endif
     <!-- Header with Navigation -->
     <header>
-        <div class="header-container">
-            <a href="{{ route('home') }}" class="logo">
-                <img src="{{ asset('storage/logo/logo.svg') }}" alt="ProMart logo">
-            </a>
-
-            <!--Search Bar-->
-            <form id="search-form" action="{{ route('products.search') }}" method="GET" style="flex: 0 0 45%;">
-                <div class="search-bar">
-                    <input id="search-input" name="q" type="text" autocomplete="off"
-                        placeholder="Search for products, categories and more..." aria-autocomplete="list"
-                        aria-controls="search-suggestions" aria-expanded="false" />
-                    <button><i class="fas fa-search"></i></button>
-                </div>
-
-                <!-- Suggestions dropdown -->
-                <div id="search-suggestions" role="listbox"
-                    class="absolute left-0 right-0 mt-1 bg-white border rounded shadow z-50 hidden max-h-72 overflow-auto">
-                    <!-- items injected here -->
-                </div>
-            </form>
-
-
-            <div class="nav-icons">
-                <div class="account-dropdown">
-                    <a class="icon-link">
-                        <i class="fas fa-user"></i>
-                        <span>Account</span>
-                    </a>
-                    <div class="dropdown-content">
-                        @if(Auth::check())
-                        <div class="dropdown-header">
-                            @if (Auth::user()->profile)
-                                <img class="user-avatar" src=" {{ asset(Auth::user()->profile)}}" alt="Profile Image">
-                            @else
-                            <div class="user-avatar">{{ Auth::user()->initials }}</div>
-                            @endif
-                            
-                            <div class="user-info">
-                                <div class="user-name">{{ Auth::user()->name }}</div>
-                                <div class="user-email">{{ Auth::user()->email }}</div>
-                            </div>
-                        </div>
-
-                        <a href="{{ route('profile') }}"><i class="fas fa-user-circle"></i> My Profile</a>
-                        <a href="#"><i class="fas fa-box"></i> Orders</a>
-                        <a href="#"><i class="fas fa-history"></i> Order History</a>
-
-                        <div class="dropdown-divider"></div>
-
-                        <a href="#"><i class="fas fa-cog"></i> Account Settings</a>
-                        <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
-                        <a href="{{ route('notifications') }}"><i class="fas fa-bell"></i> Notifications</a>
-
-                        <div class="dropdown-divider"></div>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" style="color: var(--accent1); font-weight: 600;">
-                                <i class="fas fa-sign-out-alt"></i> Sign Out
-                            </button>
-                        </form>
-
-                        @else
-                        <a href="{{ route('login') }}" style="background-color: var(--primary)"> Sign In</a>
-                        @endif
-                    </div>
-                </div>
-
-                <a href="{{ route('wishlist.index') }}" class="icon-link">
-                    <i class="fas fa-heart"></i>
-                    <span>Wishlist</span>
-                </a>
-
-                <a href="{{ route('cart') }}" class="icon-link cart-icon">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span>Cart</span>
-                    <span class="cart-count">{{count(session('cart', []))}}</span>
-                </a>
-            </div>
-        </div>
-
+        @include('components.header')
         <nav>
             <ul class="nav-links">
                 <li><a href="{{ route('home') }}" id="nav_active">Home</a></li>
@@ -1340,51 +1269,7 @@
 
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-
-            <div class="footer-column">
-                <h3>Information</h3>
-                <ul class="footer-links">
-                    <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Terms & Conditions</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column">
-                <h3>Customer Service</h3>
-                <ul class="footer-links">
-                    <li><a href="#"><i class="fas fa-angle-right"></i> My Account</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Returns & Exchanges</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
-                    <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column">
-                <h3>Contact</h3>
-                <div class="contact-info">
-                    <p><i class="fas fa-map-marker-alt"></i> 1234 Shopping Street, Retail City</p>
-                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
-                    <p><i class="fas fa-envelope"></i> info@mart.com</p>
-                </div>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-pinterest"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 ProMart. All Rights Reserved.</p>
-        </div>
-    </footer>
+    @include('components.footer')
 
     @yield('script')
     <script>

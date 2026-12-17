@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    public function index($category, $sub_category){
+    public function index(string $category, string $sub_category){
         $perPage = 8;
         $currentPage = request()->input('page', 1);
         $offset = ($currentPage - 1) * $perPage;
@@ -64,7 +64,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function index2($category){
+    public function index2(string $category){
         $perPage = 8;
         $currentPage = request()->input('page', 1);
         $offset = ($currentPage - 1) * $perPage;
@@ -129,7 +129,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function productDetails($category, $sub_category, $product_id){
+    public function productDetails(string $category, string $sub_category, string $product_id){
 
         //First confirm category and sub category
         $table1= DB::table('sub_categories as s')->join('products as p', 'p.subcategory_id', '=', 's.id')

@@ -58,7 +58,9 @@
     <!-- Logo Section Above the Card -->
     <div class=" z-10 text-center animate-fade-in-down">
         <div class="inline-flex items-center justify-center mb-4 p-3">
-            <img class="w-[200px]" src="{{ asset('storage/logo/logo.svg') }}" alt="ProMart logo">
+            <a href="{{ route('home') }}">
+                <img class="w-[200px] pointer-events-none" src="{{ asset('storage/logo/logo.svg') }}" alt="ProMart logo">
+            </a>
         </div>
     </div>
     

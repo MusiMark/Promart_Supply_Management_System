@@ -6,20 +6,8 @@
 <div class="min-h-screen bg-gray-50">
     <div class="bg-white px-4 py-8 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-7xl">
-            <nav class="mb-3 flex items-center text-sm text-gray-500" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}" class="hover:text-orange-600">Home</a>
-                <span class="mx-2" aria-hidden="true">/</span>
-                <span class="font-medium text-gray-900">Notifications</span>
-            </nav>
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                    <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">Notifications</h1>
-                    <p class="mt-1 text-sm text-gray-500 sm:text-base">Your inbox for order updates, offers, and account activity.</p>
-                </div>
-                <a href="{{ route('profile.notifications') }}" class="self-start rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 sm:self-auto">
-                    <i class="fas fa-sliders mr-2" aria-hidden="true"></i>Notification Settings
-                </a>
-            </div>
+            <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">Notifications</h1>
+            <p class="mt-1 text-sm text-gray-500 sm:text-base">Your inbox for order updates, offers, and account activity.</p>
         </div>
     </div>
 
