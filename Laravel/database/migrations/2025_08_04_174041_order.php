@@ -22,6 +22,7 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->timestamps();
         });
+        
         Schema::create('order_details', function (Blueprint $table) {
             $table->string('order_id');
             $table->string('product_id')->constrained()->onDelete('restrict');

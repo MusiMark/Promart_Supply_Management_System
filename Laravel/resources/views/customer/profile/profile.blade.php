@@ -23,7 +23,7 @@
                         <p class="text-gray-600 mt-1">{{ Auth::user()->email }}</p>
                         <div class="flex items-center mt-2 space-x-2">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                Member since: Jan 2026
+                                Member since: {{ Auth::user()->created_at->format('M Y') }}
                             </span>
                         </div>
                     </div>
@@ -46,7 +46,7 @@
             <!-- Sidebar Navigation -->
             <div class="w-full lg:w-1/4">
                 @include('components.account-setting-menu')                
-                <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
+                {{-- <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
                     <div class="p-4 border-b border-gray-200">
                         <h2 class="text-lg font-medium text-gray-900">Account Balance</h2>
                     </div>
@@ -60,7 +60,7 @@
                                 Add Funds
                             </button>
                         </div>
-                        {{-- <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="mt-4 pt-4 border-t border-gray-200">
                             <p class="text-sm font-medium text-gray-500">Reward Points</p>
                             <div class="flex items-center mt-1">
                                 <p class="text-2xl font-bold text-gray-900">1,250</p>
@@ -68,9 +68,9 @@
                                     Gold Member
                                 </span>
                             </div>
-                        </div> --}}
+                        </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
 
             <!-- Main Content Area -->
@@ -122,8 +122,8 @@
                                         </div>
                                     </div>
                                     <div class="ml-4">
-                                        <p class="text-sm font-medium text-gray-600">Total Spent</p>
-                                        <p class="text-2xl font-bold text-gray-900">$2,845</p>
+                                        <p class="text-sm font-medium text-gray-600">Total Spent (UGX)</p>
+                                        <p class="text-2xl font-bold text-gray-900">{{ number_format($totalSpent, 2) }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -452,6 +452,7 @@
 
     // ===== Wire up buttons =====
     document.getElementById('addAddressBtn').addEventListener('click', () => openModal());
+    document.getElementById('emptyAddBtn')?.addEventListener('click', () => openModal());
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
 

@@ -49,7 +49,7 @@
                         @method('PUT')
                         <div>
                             <label for="current_password" class="block text-sm font-medium text-gray-700">Current Password</label>
-                            <input id="current_password" name="current_password" type="password" autocomplete="current-password" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 @error('current_password') border-red-500 @enderror">
+                            <input id="current_password" name="current_password" type="password" autocomplete="current-password" required class="mt-1 block w-full rounded-[10px] border border-[#e0e0e0] bg-white px-4 py-[0.7rem] text-[0.95rem] text-[#333] transition focus:border-[#FFC000] focus:outline-none focus:ring-[3px] focus:ring-[#FFC000]/20 @error('current_password') border-red-500 @enderror">
                             @error('current_password')
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror
@@ -57,14 +57,14 @@
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                             <div>
                                 <label for="password" class="block text-sm font-medium text-gray-700">New Password</label>
-                                <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 @error('password') border-red-500 @enderror">
+                                <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" class="mt-1 block w-full rounded-[10px] border border-[#e0e0e0] bg-white px-4 py-[0.7rem] text-[0.95rem] text-[#333] transition focus:border-[#FFC000] focus:outline-none focus:ring-[3px] focus:ring-[#FFC000]/20 @error('password') border-red-500 @enderror">
                                 @error('password')
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                             </div>
                             <div>
                                 <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
-                                <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required minlength="8" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500">
+                                <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required minlength="8" class="mt-1 block w-full rounded-[10px] border border-[#e0e0e0] bg-white px-4 py-[0.7rem] text-[0.95rem] text-[#333] transition focus:border-[#FFC000] focus:outline-none focus:ring-[3px] focus:ring-[#FFC000]/20">
                             </div>
                         </div>
                         <div class="flex justify-end">

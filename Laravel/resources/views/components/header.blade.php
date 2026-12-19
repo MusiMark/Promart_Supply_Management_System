@@ -59,7 +59,7 @@
                 </form>
 
                 @else
-                <a href="{{ route('login') }}" style="background-color: var(--primary)"> Sign In</a>
+                <a href="{{ route('login') }}" style="background-color: var(--primary); min-width: 280px;"> Sign In</a>
                 @endif
             </div>
         </div>

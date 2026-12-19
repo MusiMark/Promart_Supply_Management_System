@@ -65,7 +65,7 @@ class OrderController extends Controller
     public function cancelOrder(string $id)
     {   
 
-        $order = Order::findOrFail($id);
+        $order = Auth::user()->orders()->findOrFail($id);
         
         if(in_array($order->status, ['pending', 'processing'], true)){
             $order->update([
@@ -85,7 +85,7 @@ class OrderController extends Controller
 
     public function reOrder(string $id)
     {
-        $order = Order::findOrFail($id);
+        $order = Auth::user()->orders()->findOrFail($id);
 
         if(!in_array($order->status, ['pending', 'processing'], true)){
 

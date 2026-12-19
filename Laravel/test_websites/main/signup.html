@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf0">
+    <title>Create Account | ProMart</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #202a35;
+            --muted: #68717d;
+            --line: #e5e7eb;
+            --gold: #ffc000;
+            --orange: #c13608;
+            --paper: #fffaf0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 20px;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 192, 0, 0.13), transparent 25rem),
+                radial-gradient(circle at 90% 82%, rgba(193, 54, 8, 0.09), transparent 24rem),
+                var(--paper);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .page {
+            width: min(100%, 1040px);
+        }
+
+        .brand {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.07em;
+        }
+
+        .brand span {
+            color: var(--orange);
+        }
+
+        .card {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            overflow: hidden;
+            border: 1px solid rgba(32, 42, 53, 0.08);
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 0 24px 70px rgba(32, 42, 53, 0.12);
+        }
+
+        .intro {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 590px;
+            overflow: hidden;
+            padding: 48px 40px;
+            background: linear-gradient(145deg, #202a35 0%, #303b48 100%);
+            color: #fff;
+        }
+
+        .intro::after {
+            position: absolute;
+            right: -100px;
+            bottom: -125px;
+            width: 310px;
+            height: 310px;
+            border: 1px solid rgba(255, 192, 0, 0.34);
+            border-radius: 50%;
+            box-shadow: 0 0 0 32px rgba(255, 192, 0, 0.05), 0 0 0 66px rgba(255, 192, 0, 0.04);
+            content: "";
+        }
+
+        .eyebrow {
+            margin: 0;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .intro h1 {
+            max-width: 390px;
+            margin: 18px 0 14px;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+        }
+
+        .intro-copy {
+            max-width: 360px;
+            margin: 0;
+            color: #d3d8df;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .benefits {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 16px;
+            margin: 34px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .benefits li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #eef0f3;
+            font-size: 0.9rem;
+        }
+
+        .check {
+            display: grid;
+            width: 25px;
+            height: 25px;
+            flex: 0 0 25px;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255, 192, 0, 0.15);
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .form-panel {
+            padding: 48px clamp(26px, 5vw, 58px);
+        }
+
+        .form-panel h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: -0.04em;
+        }
+
+        .form-intro {
+            margin: 8px 0 28px;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.87rem;
+            font-weight: 650;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            min-height: 49px;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            outline: none;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            font-size: 0.94rem;
+            transition: border-color 150ms ease, box-shadow 150ms ease;
+        }
+
+        input[type="password"] {
+            padding-right: 74px;
+        }
+
+        input:focus {
+            border-color: #e0a900;
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.2);
+        }
+
+        input::placeholder {
+            color: #a0a6af;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            padding: 5px;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: var(--orange);
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 650;
+        }
+
+        .hint {
+            margin: -2px 0 0;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .terms input {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 16px;
+            margin: 2px 0 0;
+            accent-color: var(--orange);
+        }
+
+        .terms label {
+            font-weight: 400;
+        }
+
+        .terms a,
+        .login a {
+            color: var(--orange);
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .terms a:hover,
+        .login a:hover {
+            text-decoration: underline;
+        }
+
+        .submit {
+            min-height: 52px;
+            margin-top: 2px;
+            border: 0;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #c13608, #de681b);
+            box-shadow: 0 8px 18px rgba(193, 54, 8, 0.2);
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            transition: transform 150ms ease, box-shadow 150ms ease;
+        }
+
+        .submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 11px 22px rgba(193, 54, 8, 0.25);
+        }
+
+        .submit:focus-visible,
+        .toggle-password:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(255, 192, 0, 0.8);
+            outline-offset: 3px;
+        }
+
+        .login {
+            margin: 24px 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer {
+            margin: 18px 0 0;
+            color: var(--muted);
+            font-size: 0.76rem;
+            text-align: center;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 24px 14px;
+            }
+
+            .brand {
+                margin-bottom: 16px;
+                font-size: 2.15rem;
+            }
+
+            .card {
+                grid-template-columns: 1fr;
+                border-radius: 20px;
+            }
+
+            .intro {
+                min-height: 0;
+                padding: 30px 28px;
+            }
+
+            .intro h1 {
+                max-width: 480px;
+                font-size: 2.2rem;
+            }
+
+            .intro-copy {
+                max-width: 480px;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+                margin-top: 24px;
+            }
+
+            .form-panel {
+                padding: 32px 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <p class="brand" aria-label="ProMart">Pro<span>Mart</span></p>
+
+        <section class="card" aria-labelledby="signup-title">
+            <div class="intro">
+                <div>
+                    <p class="eyebrow">Your supply partner</p>
+                    <h1>Everything you need, all in one place.</h1>
+                    <p class="intro-copy">Create your ProMart account to make ordering simpler and keep your essentials within reach.</p>
+                </div>
+                <ul class="benefits" aria-label="Account benefits">
+                    <li><span class="check" aria-hidden="true">✓</span> A faster, easier checkout</li>
+                    <li><span class="check" aria-hidden="true">✓</span> Keep track of your orders</li>
+                    <li><span class="check" aria-hidden="true">✓</span> Save your delivery details</li>
+                </ul>
+            </div>
+
+            <div class="form-panel">
+                <h2 id="signup-title">Create your account</h2>
+                <p class="form-intro">It only takes a moment to get started.</p>
+
+                <form action="/register" method="post">
+                    <div class="field">
+                        <label for="name">Full name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            maxlength="255"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="255"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="At least 8 characters"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+                            <button class="toggle-password" type="button" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
+                        </div>
+                        <p class="hint">Use at least 8 characters.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="password_confirmation">Confirm password</label>
+                        <div class="input-wrap">
+                            <input
+                                type="password"
+                                id="password_confirmation"
+                                name="password_confirmation"
+                                placeholder="Enter your password again"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+                            <button class="toggle-password" type="button" aria-controls="password_confirmation" aria-label="Show password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        <input type="checkbox" id="terms" name="terms" value="accepted" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+                    </div>
+
+                    <button class="submit" type="submit">Create account</button>
+                </form>
+
+                <p class="login">Already have an account? <a href="login.html">Sign in</a></p>
+            </div>
+        </section>
+
+        <p class="footer">© 2026 ProMart. All rights reserved.</p>
+    </main>
+
+    <script>
+        document.querySelectorAll(".toggle-password").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.getAttribute("aria-controls"));
+                const isVisible = input.type === "text";
+
+                input.type = isVisible ? "password" : "text";
+                button.textContent = isVisible ? "Show" : "Hide";
+                button.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+                button.setAttribute("aria-pressed", String(!isVisible));
+            });
+        });
+
+        const form = document.querySelector("form");
+        const password = document.getElementById("password");
+        const confirmation = document.getElementById("password_confirmation");
+
+        function validatePasswordMatch() {
+            confirmation.setCustomValidity(
+                confirmation.value && confirmation.value !== password.value
+                    ? "Passwords do not match."
+                    : ""
+            );
+        }
+
+        password.addEventListener("input", validatePasswordMatch);
+        confirmation.addEventListener("input", validatePasswordMatch);
+        form.addEventListener("submit", validatePasswordMatch);
+    </script>
+</body>
+</html>

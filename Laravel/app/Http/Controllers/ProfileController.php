@@ -22,6 +22,8 @@ class ProfileController extends Controller
         $userOrders = DB::table('order as o')->where('user_id',Auth::id());
         $totalOrders = (clone $userOrders)->count();
 
+        $totalSpent = Auth::user()->orders()->where('status', 'delivered')->sum('amount');
+
         $recentOrders = $userOrders
             ->leftJoin('order_details as od', 'o.id', '=', 'od.order_id')
             ->select(
@@ -42,6 +44,7 @@ class ProfileController extends Controller
         $totalWishlistProducts = (clone $userWishlist)->count();
 
         return view('customer.profile.profile',[
+            'totalSpent' => $totalSpent,
             'totalOrders' => $totalOrders,
             'totalWishlistProducts' => $totalWishlistProducts,
             'recentOrders' => $recentOrders,
@@ -389,7 +392,6 @@ class ProfileController extends Controller
             'provider' => $m->provider,
             'number'   => $m->phone_encrypted ?? '', // Note: Ensure you decrypt this if needed before sending
             'name'     => $m->account_holder_name ?? '',
-            'last4'    => $m->last_four ?? '',
             'nickname' => $m->nickname ?? '',
         ])->values();
 
@@ -550,13 +552,11 @@ class ProfileController extends Controller
             $updates['nickname'] = $validated['nickname'];
         }
 
-        // Mobile money: re-encrypt when a number is supplied
         if ($method->type === 'mobile_money' && $request->filled('number')) {
             $number = preg_replace('/(?!^\+)\D/', '', $validated['number']);
-            if (strlen($number) < 10) {
+            if (strlen($number) != 13) {
                 return response()->json(['message' => 'Enter a valid Ugandan mobile money number.'], 422);
             }
-            $updates['last_four']       = substr($number, -4);
             $updates['phone_encrypted'] = $number;
         }
 
@@ -708,7 +708,7 @@ class ProfileController extends Controller
                 'airtel' => 'Airtel Money',
                 default  => ucfirst($m->provider),
             };
-            return $label . ' •••• ' . $m->last_four;
+            return $label . ' •••• ' . substr($m->phone_encrypted, -4);
         }
 
         return ucfirst($m->brand ?? $m->provider ?? 'Card') . ' •••• ' . $m->last_four;

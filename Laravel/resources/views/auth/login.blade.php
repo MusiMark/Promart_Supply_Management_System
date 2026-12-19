@@ -148,7 +148,7 @@
                     
                     <p class="text-center text-gray-600 text-sm mt-6">
                         Don't have an account? 
-                        <a href="#" class="text-accent1 hover:text-accent2 font-medium transition">Sign up now</a>
+                        <a href="{{ route('register') }}" class="text-accent1 hover:text-accent2 font-medium transition">Sign up now</a>
                     </p>
                 </form>
             </div>

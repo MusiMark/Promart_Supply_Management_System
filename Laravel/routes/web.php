@@ -28,6 +28,10 @@ Route::get('/', function () {
     return view('customer.home');
 })->name('home');
 
+//Customer register
+Route::get('/register', [LoginController::class , 'registerView' ])->name('register');
+Route::post('/register', [LoginController::class , 'registerUser' ]);
+
 //Products Page
 Route::get('/products/{category}/{sub_category}', [ProductController::class, 'index']);
 Route::get('/products/{category}', [ProductController::class, 'index2']);

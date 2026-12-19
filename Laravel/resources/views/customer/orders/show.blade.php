@@ -70,7 +70,7 @@
                         </button>                        
                     </form>
                 @else
-                    <form action=" {{ route('orders.cancel', $order->id) }} " method="post">
+                    <form action=" {{ route('orders.reorder', $order->id) }} " method="post">
                         @csrf
                         @method('PATCH')
                         <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">

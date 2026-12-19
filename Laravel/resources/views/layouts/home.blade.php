@@ -222,7 +222,7 @@
             top: calc(100% + 10px);
             right: -100px;
             background-color: var(--light);
-            min-width: 280px;
+            width: max-content;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
             border-radius: 16px;
             z-index: 100;

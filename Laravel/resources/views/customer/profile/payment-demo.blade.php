@@ -362,7 +362,10 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNumberInput">Phone Number <span class="text-orange-700">*</span></label>
-                    <input type="tel" id="momoNumberInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="0771234567" maxlength="13" required>
+                    <div class="flex rounded-lg border border-gray-200 bg-white transition focus-within:border-yellow-400 focus-within:ring-2 focus-within:ring-yellow-400/20">
+                        <span class="flex items-center border-r border-gray-200 px-4 text-sm text-gray-500">+256</span>
+                        <input type="tel" id="momoNumberInput" class="min-w-0 flex-1 rounded-r-lg bg-transparent px-4 py-2.5 text-sm text-gray-700 focus:outline-none" placeholder="712345678" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" autocomplete="tel-national" required>
+                    </div>                    
                     <p class="text-xs text-gray-500 mt-1.5">Ugandan number starting with 077/078/076/039 (MTN) or 070/075/074 (Airtel).</p>
                 </div>
                 <div>
@@ -476,8 +479,8 @@
     const CSRF_TOKEN = '{{ csrf_token() }}';
     const ROUTES = {
         add:      @json(route('profile.payments.demo.add')),
-        default:  @json(route('profile.payments.demo.add')),
-        codToggle:@json(route('profile.payments.demo.add')),
+        default:  @json(route('profile.payments.demo.default')),
+        codToggle:@json(route('profile.payments.demo.cod.toggle')),
         edit:  (id) => @json(url('/profile/payment-methods/demo')) + '/' + encodeURIComponent(id) + '/edit',
         remove:(id) => @json(url('/profile/payment-methods/demo')) + '/' + encodeURIComponent(id) + '/remove',
     };
@@ -677,12 +680,11 @@
         const tile = document.createElement('div');
         tile.className = `${MOMO_TILE_BASE} ${meta.border}`;
         tile.dataset.paymentId    = data.id;
-        tile.dataset.paymentLabel = `${meta.label} •••• ${data.last4}`;
+        tile.dataset.paymentLabel = `${meta.label} •••• ${data.number.slice(-4)}`;
         tile.dataset.type         = 'momo';
         tile.dataset.provider     = data.provider;
         tile.dataset.number       = data.number;
         tile.dataset.name         = data.name;
-        tile.dataset.last4        = data.last4;
         tile.dataset.nickname     = data.nickname || '';
 
         tile.innerHTML = `
@@ -696,7 +698,7 @@
                     <p class="mt-0.5 text-xs text-gray-500">${data.nickname || 'Mobile Money'}</p>
                 </div>
             </div>
-            <div class="my-3 font-mono text-base font-medium text-gray-900">${meta.prefix} •••• ${data.last4}</div>
+            <div class="my-3 font-mono text-base font-medium text-gray-900">${data.number.slice(0,4)} •••• ${data.number.slice(-4)}</div>
             <div class="flex flex-wrap gap-2">
                 <button type="button" class="set-default-btn ${BTN_SET_DEFAULT}"><i class="fas fa-star"></i> Set Default</button>
                 <button type="button" class="edit-btn ${BTN_EDIT}"><i class="fas fa-pen"></i> Edit</button>
@@ -704,6 +706,18 @@
             </div>
         `;
         return tile;
+    }
+
+    function toLocalUgPhoneNumber(value) {
+        let digits = value.replace(/\D/g, '');
+    
+        if (digits.startsWith('256')) {
+            digits = digits.slice(3);
+        } else if (digits.startsWith('0')) {
+            digits = digits.slice(1);
+        }
+    
+        return digits.slice(0, 9);
     }
 
     function openMomoModal(id = null) {
@@ -718,7 +732,7 @@
             const tile = document.querySelector(`[data-payment-id="${id}"]`);
             if (tile) {
                 document.getElementById('momoProvider').value    = tile.dataset.provider;
-                document.getElementById('momoNumberInput').value = tile.dataset.number;
+                document.getElementById('momoNumberInput').value = toLocalUgPhoneNumber(tile.dataset.number);
                 document.getElementById('momoNameInput').value   = tile.dataset.name;
                 document.getElementById('momoNicknameInput').value = tile.dataset.nickname || '';
             }
@@ -744,20 +758,24 @@
     });
 
     document.getElementById('momoNumberInput').addEventListener('input', function () {
-        this.value = this.value.replace(/\D/g, '').slice(0, 13);
+        this.value = this.value.replace(/\D/g, '').slice(0, 9);
     });
 
     document.getElementById('momoForm').addEventListener('submit', async e => {
         e.preventDefault();
 
         const provider = document.getElementById('momoProvider').value;
-        const number   = document.getElementById('momoNumberInput').value.replace(/\D/g, '');
         const name     = document.getElementById('momoNameInput').value.trim();
         const nickname = document.getElementById('momoNicknameInput').value.trim();
         const setDef   = document.getElementById('momoSetDefault').checked;
 
-        if (number.length < 10) { showToast('Enter a valid Ugandan mobile money number.', 'error'); return; }
-        if (!name)              { showToast('Enter the account name.', 'error'); return; }
+        const localNumber = document.getElementById('momoNumberInput').value.replace(/\D/g, '');
+        
+        if (localNumber.length !== 9) {showToast('Enter a valid Ugandan mobile money number.', 'error'); return; }
+        
+        const number = `+256${localNumber}`;
+
+        if (!name) { showToast('Enter the account name.', 'error'); return; }
 
         const url = editingMomoId ? ROUTES.edit(editingMomoId) : ROUTES.add;
 

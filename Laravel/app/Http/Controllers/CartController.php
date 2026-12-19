@@ -155,12 +155,15 @@ class CartController extends Controller
 
         $customer = $request->user()->customer;
 
-        return view('customer.checkout', array_merge(
+        $paymentRef = $request->user()->paymentPreference?->defaultPaymentMethod;
+
+        return view('customer.checkout',array_merge(
             $this->buildCartSummary($cart),
             [
                 'primaryAddress' => $customer?->primaryAddress,
                 'contact' => $customer?->phone,
-            ]
+                'paymentRef' => $paymentRef,
+            ],
         ));
     }
 
