@@ -335,6 +335,24 @@
             position: relative;
         }
 
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-nav-header {
+            display: none;
+        }
+
         /* FIXED: Categories Dropdown */
         .categories-dropdown {
             position: absolute;
@@ -352,8 +370,14 @@
             border-top: none;
         }
 
-        header .item-dropdown:hover .categories-dropdown {
+        .categories-dropdown.mobile-open {
             display: block;
+        }
+
+        .account-dropdown.open .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
         }
 
         @keyframes fadeIn {
@@ -980,109 +1004,301 @@
         /* Responsive */
         @media (max-width: 1024px) {
             .hero-content h1 {
-                font-size: 3.5rem;
+                font-size: 3.2rem;
             }
-            
+
             .hero-content p {
-                font-size: 1.3rem;
-            }
-            
-            .categories-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .search-bar {
-                width: 100%;
-                max-width: 500px;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .nav-links {
-                gap: 1.2rem;
-                flex-wrap: wrap;
-            }
-
-            .hero-content h1 {
-                font-size: 2.8rem;
-            }
-            
-            .hero-content p {
-                font-size: 1.1rem;
-            }
-            
-            .hero-btn {
-                padding: 1rem 2rem;
-                font-size: 1.1rem;
-            }
-
-            .countdown {
-                flex-wrap: wrap;
+                font-size: 1.25rem;
             }
 
             .categories-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .categories-dropdown-container {
-                padding: 20px 5%;
-            }
-            
-            .carousel-arrow {
-                width: 50px;
-                height: 50px;
-                font-size: 1.5rem;
+            .hero-carousel {
+                height: 75vh;
+                min-height: 520px;
             }
         }
 
-        @media (max-width: 480px) {
-            .hero-content h1 {
-                font-size: 2.2rem;
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 4%;
             }
 
-            .hero-content p {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 0.9rem;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .search-bar {
+                order: 3;
+                width: 100%;
+                flex: 1 1 100%;
+                max-width: none;
+            }
+
+            .nav-icons {
+                order: 2;
+                gap: 1rem;
+                margin-left: 0;
+            }
+
+            .icon-link span {
+                display: none;
+            }
+
+            .icon-link i {
+                margin-bottom: 0;
+                font-size: 1.25rem;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                padding: 0.5rem 0 0;
+                box-shadow: none;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                justify-content: flex-start;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.9rem 0;
+                border-bottom: 1px solid var(--border);
                 font-size: 1rem;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .categories-dropdown {
+                position: static;
+                display: none;
+                padding: 16px 0;
+                box-shadow: none;
+                border: none;
+                border-top: 1px solid var(--border);
+                border-radius: 0;
+                animation: none;
+            }
+
+            .categories-dropdown.mobile-open {
+                display: block;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
             }
 
             .section {
                 padding: 3rem 5%;
             }
 
-            .nav-links {
-                gap: 0.7rem;
-                font-size: 0.85rem;
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2.2rem;
+            }
+
+            .hero-carousel {
+                height: 62vh;
+                min-height: 420px;
+            }
+
+            .hero-content {
+                width: 100%;
+                padding: 0 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.4rem;
+                line-height: 1.2;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+                max-width: 100%;
+            }
+
+            .hero-btn {
+                padding: 0.95rem 1.6rem;
+                font-size: 1rem;
+            }
+
+            .carousel-arrow {
+                width: 44px;
+                height: 44px;
+                font-size: 1.1rem;
+            }
+
+            .carousel-arrow.prev {
+                left: 12px;
+            }
+
+            .carousel-arrow.next {
+                right: 12px;
+            }
+
+            .carousel-controls {
+                bottom: 18px;
+            }
+
+            .countdown {
+                flex-wrap: wrap;
+                gap: 0.8rem;
+            }
+
+            .countdown-item {
+                min-width: 84px;
+                padding: 1rem;
+            }
+
+            .deals-section {
+                margin: 2.5rem 4%;
+                padding: 3rem 1.25rem;
+            }
+
+            .deals-section h2 {
+                font-size: 2rem;
+            }
+
+            .dropdown-content {
+                position: fixed;
+                top: 76px;
+                right: 12px;
+                left: auto;
+                min-width: 260px;
+                max-width: calc(100vw - 24px);
+                transform: translateY(10px) scale(0.98);
+            }
+
+            .account-dropdown:hover .dropdown-content {
+                transform: translateY(0) scale(1);
+            }
+
+            .dropdown-pointer {
+                right: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .header-container {
+                gap: 0.75rem;
+            }
+
+            .search-bar input {
+                padding: 0.75rem 1rem;
+                font-size: 0.95rem;
+            }
+
+            .search-bar button {
+                padding: 0 1rem;
+            }
+
+            .nav-icons {
+                gap: 0.75rem;
+            }
+
+            .hero-carousel {
+                height: 56vh;
+                min-height: 360px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.9rem;
+            }
+
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+
+            .hero-btn {
+                width: auto;
+                max-width: 100%;
+            }
+
+            .carousel-arrow {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 2.5rem 4%;
+            }
+
+            .categories,
+            .products {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
             }
 
             .categories-grid {
                 grid-template-columns: 1fr;
             }
 
-            .categories-dropdown-container {
-                padding: 15px 5%;
+            .category-img {
+                height: 180px;
             }
-            
-            .carousel-arrow {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
+
+            .product-img {
+                height: 200px;
             }
-            
-            .carousel-controls {
-                bottom: 20px;
+
+            .countdown-item {
+                min-width: 72px;
+                padding: 0.85rem 0.6rem;
             }
-            
+
+            .countdown-number {
+                font-size: 1.7rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
             .dropdown-content {
-                min-width: 250px;
-                right: -20px;
+                right: 8px;
+                left: 8px;
+                min-width: 0;
+                max-width: none;
+                top: 72px;
+            }
+
+            .dropdown-pointer {
+                display: none;
             }
         }
     </style>
@@ -1094,14 +1310,18 @@
         <div class="header-container">
             <a href="#" class="logo">Pro<span>Mart</span></a>
 
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                <i class="fas fa-bars"></i>
+            </button>
+
             <div class="search-bar">
                 <input type="text" placeholder="Search for products, brands and more...">
-                <button><i class="fas fa-search"></i></button>
+                <button aria-label="Search"><i class="fas fa-search"></i></button>
             </div>
 
             <div class="nav-icons">
-                <div class="account-dropdown">
-                    <a href="#" class="icon-link">
+                <div class="account-dropdown" id="account-dropdown">
+                    <a href="#" class="icon-link account-trigger" id="account-trigger" aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-user"></i>
                         <span>Account</span>
                     </a>
@@ -1145,19 +1365,17 @@
             </div>
         </div>
 
-        <nav>
+        <nav id="main-nav">
             <ul class="nav-links">
                 <li><a href="#" class="active">Home</a></li>
-                <li id="item-dropdown"><a href="#">All Categories <i class="fas fa-chevron-down"
-                            style="font-size: 0.8rem;"></i></a></li>
+                <li id="item-dropdown" class="item-dropdown"><a href="#" id="categories-toggle" aria-expanded="false">All Categories <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a></li>
                 <li><a href="#">Electronics</a></li>
                 <li><a href="#">Fashion</a></li>
                 <li><a href="#">Home & Kitchen</a></li>
                 <li><a href="#">Beauty</a></li>
                 <li><a href="#">Sports</a></li>
                 <li><a href="#">Deals</a></li>
-                <li><a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-tag"></i> Sell
-                        Items</a></li>
+                <li><a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-tag"></i> Sell Items</a></li>
             </ul>
 
         </nav>
@@ -1491,46 +1709,94 @@
         // Auto advance carousel
         setInterval(() => goToSlide(currentSlide + 1), 5000);
         
-        // Hover Menu
+        // Mobile navigation + categories
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.getElementById('main-nav');
         const itemDropdown = document.getElementById('item-dropdown');
+        const categoriesToggle = document.getElementById('categories-toggle');
         const categoriesDropdown = document.querySelector('.categories-dropdown');
-        
+        const isDesktopHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
         let hideTimeout;
-        let isMouseOver = false;
         
-        // Function to show categories
         function showCategories() {
+            if (!isDesktopHover()) return;
             clearTimeout(hideTimeout);
             categoriesDropdown.style.display = 'block';
         }
         
-        // Function to hide categories after delay
         function hideCategories() {
+            if (!isDesktopHover()) return;
             hideTimeout = setTimeout(() => {
-                categoriesDropdown.style.display = 'none';
-            }, 100);
+                if (!categoriesDropdown.classList.contains('mobile-open')) {
+                    categoriesDropdown.style.display = '';
+                }
+            }, 120);
         }
         
-        // When mouse enters either element
-        itemDropdown.addEventListener('mouseenter', () => {
-            isMouseOver = true;
-            showCategories();
+        // Desktop hover behavior
+        itemDropdown.addEventListener('mouseenter', showCategories);
+        categoriesDropdown.addEventListener('mouseenter', showCategories);
+        itemDropdown.addEventListener('mouseleave', hideCategories);
+        categoriesDropdown.addEventListener('mouseleave', hideCategories);
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mainNav.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            if (!isOpen) {
+                categoriesDropdown.classList.remove('mobile-open');
+                categoriesDropdown.style.display = '';
+                categoriesToggle.setAttribute('aria-expanded', 'false');
+            }
         });
-        
-        categoriesDropdown.addEventListener('mouseenter', () => {
-            isMouseOver = true;
-            showCategories();
+
+        // Mobile categories toggle
+        categoriesToggle.addEventListener('click', (e) => {
+            if (isDesktopHover()) return;
+            e.preventDefault();
+            const isOpen = categoriesDropdown.classList.toggle('mobile-open');
+            categoriesDropdown.style.display = isOpen ? 'block' : 'none';
+            categoriesToggle.setAttribute('aria-expanded', String(isOpen));
         });
-        
-        // When mouse leaves either element
-        itemDropdown.addEventListener('mouseleave', () => {
-            isMouseOver = false;
-            hideCategories();
+
+        // Account dropdown tap support on touch devices
+        const accountDropdown = document.getElementById('account-dropdown');
+        const accountTrigger = document.getElementById('account-trigger');
+        accountTrigger.addEventListener('click', (e) => {
+            if (isDesktopHover()) return;
+            e.preventDefault();
+            accountDropdown.classList.toggle('open');
+            accountTrigger.setAttribute('aria-expanded', String(accountDropdown.classList.contains('open')));
         });
-        
-        categoriesDropdown.addEventListener('mouseleave', () => {
-            isMouseOver = false;
-            hideCategories();
+
+        document.addEventListener('click', (e) => {
+            if (!accountDropdown.contains(e.target)) {
+                accountDropdown.classList.remove('open');
+                accountTrigger.setAttribute('aria-expanded', 'false');
+            }
+            if (!isDesktopHover() && mainNav.classList.contains('open')) {
+                const clickedInsideNav = mainNav.contains(e.target) || menuToggle.contains(e.target) || categoriesDropdown.contains(e.target);
+                if (!clickedInsideNav) {
+                    // keep nav open unless user explicitly closes; no-op for now
+                }
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (isDesktopHover()) {
+                mainNav.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                categoriesDropdown.classList.remove('mobile-open');
+                categoriesDropdown.style.display = '';
+                categoriesToggle.setAttribute('aria-expanded', 'false');
+                accountDropdown.classList.remove('open');
+                accountTrigger.setAttribute('aria-expanded', 'false');
+            } else {
+                categoriesDropdown.style.display = categoriesDropdown.classList.contains('mobile-open') ? 'block' : 'none';
+            }
         });
         
         // Cart functionality

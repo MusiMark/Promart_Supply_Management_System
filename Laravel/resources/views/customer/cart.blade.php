@@ -35,7 +35,7 @@
             @if(count($cartitems) > 0)
             <div class="bg-white rounded-xl shadow-md overflow-hidden">
                 <!-- Cart Header -->
-                <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                <div class="hidden md:block bg-gray-50 px-6 py-4 border-b border-gray-200">
                     <div class="grid grid-cols-12 gap-4">
                         <div class="col-span-5 font-medium text-gray-600">Product</div>
                         <div class="col-span-2 font-medium text-gray-600 text-center">Price</div>
@@ -47,18 +47,55 @@
                 <!-- Cart Items List -->
                 <div class="divide-y divide-gray-100">
                     @foreach($cartitems as $item)
-                    <div class="p-6 cart-item">
-                        <div class="grid grid-cols-12 gap-4 items-center">
-                            <div class="col-span-5 flex items-center">
-                                <button class="text-gray-400 hover:text-red-500 mr-4 remove-item">
+                    <div class="cart-item p-4 sm:p-6" data-price="{{ number_format($item->price, 2) }}">
+                        <!-- Mobile layout -->
+                        <div class="md:hidden">
+                            <div class="flex gap-3">
+                                <img src="{{ $item->image_url ?? asset('storage/logo/placeholder.avif') }}" alt="{{ $item->product_name }}" class="w-20 h-20 rounded-xl object-cover shrink-0 ring-1 ring-gray-100">
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <h3 class="font-semibold text-gray-800 text-[15px] leading-snug line-clamp-2">{{ $item->product_name }}</h3>
+                                        <button class="remove-item shrink-0 w-9 h-9 -mt-1.5 -mr-1.5 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+                                            <i class="fas fa-trash text-sm"></i>
+                                        </button>
+                                    </div>
+                                    <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                                        <span class="font-bold text-gray-900 text-[15px]">UGX {{ number_format($item->price, 2) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
+                                <div class="cart-quantity inline-flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                                    <button class="decrease-btn w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                        <i class="fas fa-minus text-xs"></i>
+                                    </button>
+                                    <div class="flex items-center justify-center gap-1">
+                                        <div class="quantity-loader flex justify-center hidden items-center">
+                                            <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
+                                        </div>
+                                        <input type="text" value="{{ $item->quantity }}" data-id="{{ $item->id }}" class="quantity-input w-4 h-10 text-center border-0 bg-transparent text-sm font-semibold p-0 focus:outline-none focus:ring-0">
+                                    </div>
+                                    <button class="increase-btn w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                        <i class="fas fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block text-[11px] uppercase tracking-wide text-gray-400 font-medium">Subtotal</span>
+                                    <span class="font-bold text-gray-900 item-subtotal">UGX {{ number_format($item->price * $item->quantity, 2) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Desktop layout -->
+                        <div class="hidden md:grid md:grid-cols-12 md:gap-4 md:items-center">
+                            <div class="col-span-5 flex items-center min-w-0">
+                                <button class="remove-item shrink-0 text-gray-400 hover:text-red-500 mr-4">
                                     <i class="fas fa-trash"></i>
                                 </button>
                                 <a href="/products/{{$item->category_id}}/{{$item->subcategory_id}}/{{$item->id}}"
                                     class="flex items-center">
-                                    <img src="{{ $item->image_url ?? asset('storage/logo/placeholder.avif') }}"
-                                        alt="{{ $item->product_name }}" class="w-16 h-16 object-cover rounded-lg" />
-                                    <div class="ml-4">
-                                        <h3 class="font-medium text-gray-800">{{ $item->product_name }}</h3>
+                                    <img src="{{ $item->image_url ?? asset('storage/logo/placeholder.avif') }}" alt="{{ $item->product_name }}" class="w-16 h-16 shrink-0 object-cover rounded-lg">
+                                    <div class="ml-4 min-w-0">
+                                        <h3 class="font-medium text-gray-800 leading-snug break-words">{{ $item->product_name }}</h3>
                                     </div>
                                 </a>
                             </div>
@@ -66,29 +103,24 @@
                                 <span class="font-medium text-gray-800">UGX {{ number_format($item->price, 2) }}</span>
                             </div>
                             <div class="col-span-3 flex justify-center">
-                                <div class="flex items-center border border-gray-200 rounded-lg cart-quantity">
-                                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 decrease-btn"
-                                        data-id="{{ $item->id }}" {{ $item->quantity <= 1 ? 'disabled' : '' }}>
-                                            <i class="fas fa-minus"></i>
+                                <div class="cart-quantity flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 decrease-btn" data-id="{{ $item->id }}" {{ $item->quantity <= 1 ? 'disabled' : '' }}>
+                                        <i class="fas fa-minus"></i>
                                     </button>
                                     <div class="relative w-12">
-                                        <input type="text"
-                                            class="w-full text-center border-0 focus:ring-0 quantity-input bg-transparent"
-                                            value="{{ $item->quantity }}" data-id="{{ $item->id }}">
+                                        <input type="text" value="{{ $item->quantity }}" data-id="{{ $item->id }}" class="quantity-input w-12 text-center border-0 bg-transparent focus:outline-none focus:ring-0">
                                         <div
                                             class="quantity-loader absolute inset-0 bg-white bg-opacity-80 hidden justify-center items-center">
                                             <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
                                         </div>
                                     </div>
-                                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 increase-btn"
-                                        data-id="{{ $item->id }}">
+                                    <button class="px-3 py-2 text-gray-600 hover:bg-gray-100 increase-btn" data-id="{{ $item->id }}">
                                         <i class="fas fa-plus"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="col-span-2 text-right">
-                                <span class="font-bold text-gray-800">UGX {{ number_format($item->price *
-                                    $item->quantity, 2) }}</span>
+                                <span class="font-bold text-gray-800">UGX {{ number_format($item->price * $item->quantity, 2) }}</span>
                             </div>
                         </div>
                     </div>
@@ -102,11 +134,6 @@
                             <i class="fas fa-arrow-left mr-2"></i>
                             Continue Shopping
                         </a>
-                    </div>
-                    <div>
-                        <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg font-medium update-cart">
-                            Update Cart
-                        </button>
                     </div>
                 </div>
             </div>

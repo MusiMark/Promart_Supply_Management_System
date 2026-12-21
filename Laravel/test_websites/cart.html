@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <style>
         :root {
             --primary: #FFC000;
@@ -154,7 +154,7 @@
             display: inline-block;
             z-index: 1000;
         }
-        
+
         .dropdown-content {
             position: absolute;
             top: calc(100% + 10px);
@@ -173,13 +173,13 @@
             border: 1px solid rgba(0,0,0,0.05);
             overflow: hidden;
         }
-        
+
         .account-dropdown:hover .dropdown-content {
             opacity: 1;
             visibility: visible;
             transform: translateY(0) scale(1);
         }
-        
+
         .dropdown-header {
             padding: 0 25px 15px;
             border-bottom: 1px solid rgba(0,0,0,0.05);
@@ -187,7 +187,7 @@
             align-items: center;
             gap: 15px;
         }
-        
+
         .user-avatar {
             width: 50px;
             height: 50px;
@@ -200,22 +200,22 @@
             font-size: 1.5rem;
             font-weight: 600;
         }
-        
+
         .user-info {
             flex: 1;
         }
-        
+
         .user-name {
             font-weight: 600;
             margin-bottom: 3px;
             color: var(--text);
         }
-        
+
         .user-email {
             font-size: 0.85rem;
             color: var(--text-light);
         }
-        
+
         .dropdown-content a {
             color: var(--text);
             padding: 14px 25px;
@@ -227,7 +227,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .dropdown-content a::before {
             content: '';
             position: absolute;
@@ -238,17 +238,17 @@
             background: linear-gradient(90deg, transparent, rgba(255, 192, 0, 0.1), transparent);
             transition: 0.5s;
         }
-        
+
         .dropdown-content a:hover::before {
             left: 100%;
         }
-        
+
         .dropdown-content a:hover {
             background-color: rgba(255, 192, 0, 0.08);
             color: var(--accent1);
             padding-left: 30px;
         }
-        
+
         .dropdown-content a i {
             margin-right: 15px;
             width: 24px;
@@ -262,20 +262,19 @@
             color: var(--accent1);
             transition: all 0.3s ease;
         }
-        
+
         .dropdown-content a:hover i {
             background: var(--accent1);
             color: white;
             transform: scale(1.1);
         }
-        
+
         .dropdown-divider {
             height: 1px;
             background: rgba(0,0,0,0.05);
             margin: 10px 0;
         }
-        
-        
+
         .dropdown-pointer {
             position: absolute;
             top: -10px;
@@ -336,7 +335,7 @@
             position: relative;
         }
 
-        /* FIXED: Categories Dropdown */
+        /* Categories Dropdown */
         .categories-dropdown {
             position: absolute;
             top: 100%;
@@ -362,7 +361,6 @@
                 opacity: 0;
                 transform: translateY(10px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -414,29 +412,15 @@
             text-align: center;
         }
 
-        
         /* Cart Animation */
         .cart-animation {
             animation: cartBounce 0.8s ease;
         }
 
         @keyframes cartBounce {
-
-            0%,
-            20%,
-            50%,
-            80%,
-            100% {
-                transform: translateY(0);
-            }
-
-            40% {
-                transform: translateY(-15px);
-            }
-
-            60% {
-                transform: translateY(-7px);
-            }
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
         }
 
         /* Footer */
@@ -546,11 +530,15 @@
             font-size: 0.9rem;
         }
 
-        /* Responsive */
-        @media (max-width: 1024px) {
-         
+        /* line-clamp fallback (in case Tailwind CDN doesn't include it) */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
+        /* Responsive */
         @media (max-width: 768px) {
             .header-container {
                 flex-direction: column;
@@ -567,24 +555,17 @@
                 flex-wrap: wrap;
             }
 
-
-            .categories-dropdown-container {
-                padding: 20px 5%;
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-            
-            
         }
 
         @media (max-width: 480px) {
-            
             .nav-links {
                 gap: 0.7rem;
                 font-size: 0.85rem;
             }
 
-            .categories-dropdown-container {
-                padding: 15px 5%;
-            }
             .dropdown-content {
                 min-width: 250px;
                 right: -20px;
@@ -619,21 +600,20 @@
                                 <div class="user-email">john.doe@example.com</div>
                             </div>
                         </div>
-                        
+
                         <a href="#"><i class="fas fa-user-circle"></i> My Profile</a>
                         <a href="#"><i class="fas fa-box"></i> Orders</a>
                         <a href="#"><i class="fas fa-history"></i> Order History</a>
-                        
+
                         <div class="dropdown-divider"></div>
-                        
+
                         <a href="#"><i class="fas fa-cog"></i> Account Settings</a>
                         <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
                         <a href="#"><i class="fas fa-bell"></i> Notifications</a>
-                                                
+
                         <div class="dropdown-divider"></div>
-                        
+
                         <a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
-                       
                     </div>
                 </div>
 
@@ -653,20 +633,17 @@
         <nav>
             <ul class="nav-links">
                 <li><a href="#">Home</a></li>
-                <li id="item-dropdown"><a href="#">All Categories <i class="fas fa-chevron-down"
-                            style="font-size: 0.8rem;"></i></a></li>
+                <li id="item-dropdown"><a href="#">All Categories <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a></li>
                 <li><a href="#">Electronics</a></li>
                 <li><a href="#">Fashion</a></li>
                 <li><a href="#">Home & Kitchen</a></li>
                 <li><a href="#">Beauty</a></li>
                 <li><a href="#">Sports</a></li>
                 <li><a href="#">Deals</a></li>
-                <li><a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-tag"></i> Sell
-                        Items</a></li>
+                <li><a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-tag"></i> Sell Items</a></li>
             </ul>
-
         </nav>
-        <!-- FIXED: Moved dropdown-->
+
         <div class="categories-dropdown">
             <div class="categories-grid">
                 <div class="category-column">
@@ -717,11 +694,11 @@
     </header>
 
     <!-- Cart Page Content -->
-    <div class="container mx-auto px-4 py-8 max-w-6xl">
+    <div class="container mx-auto px-4 py-6 sm:py-8 max-w-6xl">
         <!-- Page Title and Breadcrumbs -->
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-800 mb-2">Your Shopping Cart</h1>
-            <div class="flex items-center text-gray-600">
+        <div class="mb-6 sm:mb-8">
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">Your Shopping Cart</h1>
+            <div class="flex items-center text-sm sm:text-base text-gray-600">
                 <a href="#" class="hover:text-[#C13608]">Home</a>
                 <span class="mx-2">/</span>
                 <a href="#" class="hover:text-[#C13608]">Products</a>
@@ -729,14 +706,14 @@
                 <span class="text-[#C13608]">Cart</span>
             </div>
         </div>
-        
+
         <!-- Cart Content -->
-        <div class="flex flex-col lg:flex-row gap-8">
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
             <!-- Cart Items -->
             <div class="lg:w-2/3">
                 <div class="bg-white rounded-xl shadow-md overflow-hidden">
-                    <!-- Cart Header -->
-                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                    <!-- Cart Header (desktop only) -->
+                    <div class="hidden md:block bg-gray-50 px-6 py-4 border-b border-gray-200">
                         <div class="grid grid-cols-12 gap-4">
                             <div class="col-span-5 font-medium text-gray-600">Product</div>
                             <div class="col-span-2 font-medium text-gray-600 text-center">Price</div>
@@ -744,19 +721,53 @@
                             <div class="col-span-2 font-medium text-gray-600 text-right">Subtotal</div>
                         </div>
                     </div>
-                    
+
                     <!-- Cart Items List -->
-                    <div class="divide-y divide-gray-100">
+                    <div class="divide-y divide-gray-100" id="cart-items">
                         <!-- Item 1 -->
-                        <div class="p-6">
-                            <div class="grid grid-cols-12 gap-4 items-center">
-                                <div class="col-span-5 flex items-center">
-                                    <button class="text-gray-400 hover:text-red-500 mr-4">
+                        <div class="cart-item p-4 sm:p-6" data-price="899.99">
+                            <!-- Mobile layout -->
+                            <div class="md:hidden">
+                                <div class="flex gap-3">
+                                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-20 h-20 rounded-xl object-cover shrink-0 ring-1 ring-gray-100">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <h3 class="font-semibold text-gray-800 text-[15px] leading-snug line-clamp-2">Premium Smartphone X Pro</h3>
+                                            <button class="remove-item shrink-0 w-9 h-9 -mt-1.5 -mr-1.5 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+                                                <i class="fas fa-trash text-sm"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-0.5">Color: Midnight Black</p>
+                                        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                                            <span class="font-bold text-gray-900 text-[15px]">$899.99</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
+                                    <div class="cart-quantity inline-flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                                        <button class="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                            <i class="fas fa-minus text-xs"></i>
+                                        </button>
+                                        <input type="text" value="1" class="w-12 h-10 text-center border-0 bg-transparent text-sm font-semibold p-0 focus:outline-none focus:ring-0">
+                                        <button class="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                            <i class="fas fa-plus text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-[11px] uppercase tracking-wide text-gray-400 font-medium">Subtotal</span>
+                                        <span class="font-bold text-gray-900 item-subtotal">$899.99</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Desktop layout -->
+                            <div class="hidden md:grid md:grid-cols-12 md:gap-4 md:items-center">
+                                <div class="col-span-5 flex items-center min-w-0">
+                                    <button class="remove-item shrink-0 text-gray-400 hover:text-red-500 mr-4">
                                         <i class="fas fa-trash"></i>
                                     </button>
-                                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-16 h-16 object-cover rounded-lg">
-                                    <div class="ml-4">
-                                        <h3 class="font-medium text-gray-800">Premium Smartphone X Pro</h3>
+                                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-16 h-16 shrink-0 object-cover rounded-lg">
+                                    <div class="ml-4 min-w-0">
+                                        <h3 class="font-medium text-gray-800 leading-snug break-words">Premium Smartphone X Pro</h3>
                                         <p class="text-sm text-gray-500">Color: Midnight Black</p>
                                     </div>
                                 </div>
@@ -764,32 +775,68 @@
                                     <span class="font-medium text-gray-800">$899.99</span>
                                 </div>
                                 <div class="col-span-3 flex justify-center">
-                                    <div class="flex items-center border border-gray-200 rounded-lg">
+                                    <div class="cart-quantity flex items-center border border-gray-200 rounded-lg overflow-hidden">
                                         <button class="px-3 py-2 text-gray-600 hover:bg-gray-100">
                                             <i class="fas fa-minus"></i>
                                         </button>
-                                        <input type="text" class="w-12 text-center border-0 focus:ring-0" value="1">
+                                        <input type="text" value="1" class="w-12 text-center border-0 bg-transparent focus:outline-none focus:ring-0">
                                         <button class="px-3 py-2 text-gray-600 hover:bg-gray-100">
                                             <i class="fas fa-plus"></i>
                                         </button>
                                     </div>
                                 </div>
                                 <div class="col-span-2 text-right">
-                                    <span class="font-bold text-gray-800">$899.99</span>
+                                    <span class="font-bold text-gray-800 item-subtotal">$899.99</span>
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Item 2 -->
-                        <div class="p-6">
-                            <div class="grid grid-cols-12 gap-4 items-center">
-                                <div class="col-span-5 flex items-center">
-                                    <button class="text-gray-400 hover:text-red-500 mr-4">
+
+                        <!-- Item 2 (discounted) -->
+                        <div class="cart-item p-4 sm:p-6" data-price="249.99">
+                            <!-- Mobile layout -->
+                            <div class="md:hidden">
+                                <div class="flex gap-3">
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-20 h-20 rounded-xl object-cover shrink-0 ring-1 ring-gray-100">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <h3 class="font-semibold text-gray-800 text-[15px] leading-snug line-clamp-2">Smart Watch Series 5</h3>
+                                            <button class="remove-item shrink-0 w-9 h-9 -mt-1.5 -mr-1.5 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+                                                <i class="fas fa-trash text-sm"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-0.5">Size: 42mm</p>
+                                        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                                            <span class="font-bold text-gray-900 text-[15px]">$249.99</span>
+                                            <span class="text-xs text-gray-400 line-through">$299.99</span>
+                                            <span class="text-[10px] font-semibold text-green-700 bg-green-50 px-1.5 py-0.5 rounded">$50 OFF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
+                                    <div class="cart-quantity inline-flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                                        <button class="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                            <i class="fas fa-minus text-xs"></i>
+                                        </button>
+                                        <input type="text" value="2" class="w-12 h-10 text-center border-0 bg-transparent text-sm font-semibold p-0 focus:outline-none focus:ring-0">
+                                        <button class="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                            <i class="fas fa-plus text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-[11px] uppercase tracking-wide text-gray-400 font-medium">Subtotal</span>
+                                        <span class="font-bold text-gray-900 item-subtotal">$499.98</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Desktop layout -->
+                            <div class="hidden md:grid md:grid-cols-12 md:gap-4 md:items-center">
+                                <div class="col-span-5 flex items-center min-w-0">
+                                    <button class="remove-item shrink-0 text-gray-400 hover:text-red-500 mr-4">
                                         <i class="fas fa-trash"></i>
                                     </button>
-                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-16 h-16 object-cover rounded-lg">
-                                    <div class="ml-4">
-                                        <h3 class="font-medium text-gray-800">Smart Watch Series 5</h3>
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-16 h-16 shrink-0 object-cover rounded-lg">
+                                    <div class="ml-4 min-w-0">
+                                        <h3 class="font-medium text-gray-800 leading-snug break-words">Smart Watch Series 5</h3>
                                         <p class="text-sm text-gray-500">Size: 42mm</p>
                                     </div>
                                 </div>
@@ -798,32 +845,68 @@
                                     <span class="block text-sm text-green-600">$50 OFF</span>
                                 </div>
                                 <div class="col-span-3 flex justify-center">
-                                    <div class="flex items-center border border-gray-200 rounded-lg">
+                                    <div class="cart-quantity flex items-center border border-gray-200 rounded-lg overflow-hidden">
                                         <button class="px-3 py-2 text-gray-600 hover:bg-gray-100">
                                             <i class="fas fa-minus"></i>
                                         </button>
-                                        <input type="text" class="w-12 text-center border-0 focus:ring-0" value="2">
+                                        <input type="text" value="2" class="w-12 text-center border-0 bg-transparent focus:outline-none focus:ring-0">
                                         <button class="px-3 py-2 text-gray-600 hover:bg-gray-100">
                                             <i class="fas fa-plus"></i>
                                         </button>
                                     </div>
                                 </div>
                                 <div class="col-span-2 text-right">
-                                    <span class="font-bold text-gray-800">$499.98</span>
+                                    <span class="font-bold text-gray-800 item-subtotal">$499.98</span>
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Item 3 -->
-                        <div class="p-6">
-                            <div class="grid grid-cols-12 gap-4 items-center">
-                                <div class="col-span-5 flex items-center">
-                                    <button class="text-gray-400 hover:text-red-500 mr-4">
+
+                        <!-- Item 3 (discounted) -->
+                        <div class="cart-item p-4 sm:p-6" data-price="179.99">
+                            <!-- Mobile layout -->
+                            <div class="md:hidden">
+                                <div class="flex gap-3">
+                                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-20 h-20 rounded-xl object-cover shrink-0 ring-1 ring-gray-100">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <h3 class="font-semibold text-gray-800 text-[15px] leading-snug line-clamp-2">Wireless Noise Cancelling Headphones</h3>
+                                            <button class="remove-item shrink-0 w-9 h-9 -mt-1.5 -mr-1.5 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+                                                <i class="fas fa-trash text-sm"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-0.5">Color: Silver</p>
+                                        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                                            <span class="font-bold text-gray-900 text-[15px]">$179.99</span>
+                                            <span class="text-xs text-gray-400 line-through">$199.99</span>
+                                            <span class="text-[10px] font-semibold text-green-700 bg-green-50 px-1.5 py-0.5 rounded">$20 OFF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
+                                    <div class="cart-quantity inline-flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                                        <button class="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                            <i class="fas fa-minus text-xs"></i>
+                                        </button>
+                                        <input type="text" value="1" class="w-12 h-10 text-center border-0 bg-transparent text-sm font-semibold p-0 focus:outline-none focus:ring-0">
+                                        <button class="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-50 active:bg-gray-100">
+                                            <i class="fas fa-plus text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="block text-[11px] uppercase tracking-wide text-gray-400 font-medium">Subtotal</span>
+                                        <span class="font-bold text-gray-900 item-subtotal">$179.99</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Desktop layout -->
+                            <div class="hidden md:grid md:grid-cols-12 md:gap-4 md:items-center">
+                                <div class="col-span-5 flex items-center min-w-0">
+                                    <button class="remove-item shrink-0 text-gray-400 hover:text-red-500 mr-4">
                                         <i class="fas fa-trash"></i>
                                     </button>
-                                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-16 h-16 object-cover rounded-lg">
-                                    <div class="ml-4">
-                                        <h3 class="font-medium text-gray-800">Wireless Noise Cancelling Headphones</h3>
+                                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Product" class="w-16 h-16 shrink-0 object-cover rounded-lg">
+                                    <div class="ml-4 min-w-0">
+                                        <h3 class="font-medium text-gray-800 leading-snug break-words">Wireless Noise Cancelling Headphones</h3>
                                         <p class="text-sm text-gray-500">Color: Silver</p>
                                     </div>
                                 </div>
@@ -832,60 +915,60 @@
                                     <span class="block text-sm text-green-600">$20 OFF</span>
                                 </div>
                                 <div class="col-span-3 flex justify-center">
-                                    <div class="flex items-center border border-gray-200 rounded-lg">
+                                    <div class="cart-quantity flex items-center border border-gray-200 rounded-lg overflow-hidden">
                                         <button class="px-3 py-2 text-gray-600 hover:bg-gray-100">
                                             <i class="fas fa-minus"></i>
                                         </button>
-                                        <input type="text" class="w-12 text-center border-0 focus:ring-0" value="1">
+                                        <input type="text" value="1" class="w-12 text-center border-0 bg-transparent focus:outline-none focus:ring-0">
                                         <button class="px-3 py-2 text-gray-600 hover:bg-gray-100">
                                             <i class="fas fa-plus"></i>
                                         </button>
                                     </div>
                                 </div>
                                 <div class="col-span-2 text-right">
-                                    <span class="font-bold text-gray-800">$179.99</span>
+                                    <span class="font-bold text-gray-800 item-subtotal">$179.99</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Cart Footer -->
-                    <div class="p-6 bg-gray-50 flex justify-between items-center">
+                    <div class="p-4 sm:p-6 bg-gray-50 flex flex-col sm:flex-row gap-3 sm:justify-between sm:items-center">
                         <div>
-                            <button class="flex items-center text-[#C13608] hover:text-[#D24C0E]">
+                            <button class="flex items-center text-[#C13608] hover:text-[#D24C0E] text-sm sm:text-base">
                                 <i class="fas fa-arrow-left mr-2"></i>
                                 Continue Shopping
                             </button>
                         </div>
                         <div>
-                            <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg font-medium">
+                            <button class="w-full sm:w-auto px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg font-medium">
                                 Update Cart
                             </button>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Coupon Section -->
-                <div class="mt-6 bg-white rounded-xl shadow-md p-6">
+                <div class="mt-6 bg-white rounded-xl shadow-md p-4 sm:p-6">
                     <h3 class="text-lg font-semibold text-gray-800 mb-4">Apply Coupon Code</h3>
-                    <div class="flex">
-                        <input type="text" placeholder="Enter coupon code" class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#FFC000]">
-                        <button class="px-6 bg-[#C13608] text-white font-medium rounded-r-lg hover:bg-[#D24C0E] transition-colors">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" placeholder="Enter coupon code" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg sm:rounded-l-lg sm:rounded-r-none focus:outline-none focus:ring-2 focus:ring-[#FFC000]">
+                        <button class="px-6 py-3 bg-[#C13608] text-white font-medium rounded-lg sm:rounded-r-lg sm:rounded-l-none hover:bg-[#D24C0E] transition-colors">
                             Apply
                         </button>
                     </div>
                 </div>
             </div>
-            
+
             <!-- Order Summary -->
             <div class="lg:w-1/3">
-                <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+                <div class="bg-white rounded-xl shadow-md p-4 sm:p-6 lg:sticky lg:top-24">
                     <h2 class="text-xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">Order Summary</h2>
-                    
+
                     <div class="space-y-4 mb-6">
                         <div class="flex justify-between">
                             <span class="text-gray-600">Subtotal</span>
-                            <span class="font-medium">$1,579.96</span>
+                            <span class="font-medium" id="summary-subtotal">$1,579.96</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-600">Shipping</span>
@@ -893,27 +976,27 @@
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-600">Tax</span>
-                            <span class="font-medium">$94.80</span>
+                            <span class="font-medium" id="summary-tax">$94.80</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-600">Discount</span>
-                            <span class="font-medium text-green-600">-$70.00</span>
+                            <span class="font-medium text-green-600" id="summary-discount">-$70.00</span>
                         </div>
                     </div>
-                    
+
                     <div class="flex justify-between text-lg font-bold pt-4 border-t border-gray-200 mb-6">
                         <span>Total</span>
-                        <span>$1,604.76</span>
+                        <span id="summary-total">$1,604.76</span>
                     </div>
-                    
+
                     <button class="w-full py-4 bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
                         <i class="fas fa-lock mr-2"></i> Proceed to Checkout
                     </button>
-                    
+
                     <!-- Payment Methods -->
                     <div class="mt-6 pt-6 border-t border-gray-200">
                         <h3 class="text-md font-semibold text-gray-700 mb-3">We Accept</h3>
-                        <div class="flex space-x-3">
+                        <div class="flex flex-wrap gap-3">
                             <div class="w-12 h-8 bg-gray-100 rounded-md flex items-center justify-center">
                                 <i class="fab fa-cc-visa text-blue-800 text-xl"></i>
                             </div>
@@ -929,9 +1012,9 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Security Info -->
-                <div class="mt-6 bg-white rounded-xl shadow-md p-6">
+                <div class="mt-6 bg-white rounded-xl shadow-md p-4 sm:p-6">
                     <div class="flex items-start">
                         <div class="text-green-500 mr-3 mt-1">
                             <i class="fas fa-shield-alt text-xl"></i>
@@ -942,9 +1025,9 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Support Info -->
-                <div class="mt-6 bg-white rounded-xl shadow-md p-6">
+                <div class="mt-6 bg-white rounded-xl shadow-md p-4 sm:p-6">
                     <div class="flex items-start">
                         <div class="text-[#C13608] mr-3 mt-1">
                             <i class="fas fa-headset text-xl"></i>
@@ -958,11 +1041,11 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- Recently Viewed -->
-        <div class="mt-16">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6">Recently Viewed</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="mt-12 sm:mt-16">
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-6">Recently Viewed</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
                 <!-- Product 1 -->
                 <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
                     <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Sneakers" class="w-full h-40 object-contain mb-4">
@@ -974,7 +1057,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <!-- Product 2 -->
                 <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
                     <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Backpack" class="w-full h-40 object-contain mb-4">
@@ -986,7 +1069,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <!-- Product 3 -->
                 <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
                     <img src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Speaker" class="w-full h-40 object-contain mb-4">
@@ -998,7 +1081,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <!-- Product 4 -->
                 <div class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
                     <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Watch" class="w-full h-40 object-contain mb-4">
@@ -1017,7 +1100,6 @@
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            
             <div class="footer-column">
                 <h3>Information</h3>
                 <ul class="footer-links">
@@ -1062,79 +1144,120 @@
     </footer>
 
     <script>
-        // Hover Menu
+        // Categories hover menu
         const itemDropdown = document.getElementById('item-dropdown');
         const categoriesDropdown = document.querySelector('.categories-dropdown');
-        
         let hideTimeout;
-        let isMouseOver = false;
-        
-        // Function to show categories
+
         function showCategories() {
             clearTimeout(hideTimeout);
             categoriesDropdown.style.display = 'block';
         }
-        
-        // Function to hide categories after delay
+
         function hideCategories() {
             hideTimeout = setTimeout(() => {
                 categoriesDropdown.style.display = 'none';
             }, 100);
         }
-        
-        // When mouse enters either element
-        itemDropdown.addEventListener('mouseenter', () => {
-            isMouseOver = true;
-            showCategories();
-        });
-        
-        categoriesDropdown.addEventListener('mouseenter', () => {
-            isMouseOver = true;
-            showCategories();
-        });
-        
-        // When mouse leaves either element
-        itemDropdown.addEventListener('mouseleave', () => {
-            isMouseOver = false;
-            hideCategories();
-        });
-        
-        categoriesDropdown.addEventListener('mouseleave', () => {
-            isMouseOver = false;
-            hideCategories();
-        });
-        
+
+        itemDropdown.addEventListener('mouseenter', showCategories);
+        categoriesDropdown.addEventListener('mouseenter', showCategories);
+        itemDropdown.addEventListener('mouseleave', hideCategories);
+        categoriesDropdown.addEventListener('mouseleave', hideCategories);
+
         // Cart quantity adjustment
         document.querySelectorAll('.cart-quantity button').forEach(button => {
             button.addEventListener('click', function() {
+                const item = this.closest('.cart-item');
                 const input = this.parentNode.querySelector('input');
-                let value = parseInt(input.value);
-                
+                let value = parseInt(input.value) || 1;
+
                 if (this.querySelector('.fa-minus')) {
-                    if (value > 1) {
-                        input.value = value - 1;
-                    }
+                    if (value > 1) value--;
                 } else {
-                    input.value = value + 1;
+                    value++;
                 }
-                
+
+                // Sync both mobile and desktop inputs
+                item.querySelectorAll('.cart-quantity input').forEach(inp => inp.value = value);
+
+                // Update subtotal(s)
+                const price = parseFloat(item.dataset.price) || 0;
+                item.querySelectorAll('.item-subtotal').forEach(el => {
+                    el.textContent = '$' + (price * value).toFixed(2);
+                });
+
                 updateCartTotal();
             });
         });
-        
-        // Remove item from cart
+
+        // Manual input change
+        document.querySelectorAll('.cart-quantity input').forEach(inp => {
+            inp.addEventListener('change', function() {
+                const item = this.closest('.cart-item');
+                let value = parseInt(this.value) || 1;
+                if (value < 1) value = 1;
+
+                item.querySelectorAll('.cart-quantity input').forEach(i => i.value = value);
+
+                const price = parseFloat(item.dataset.price) || 0;
+                item.querySelectorAll('.item-subtotal').forEach(el => {
+                    el.textContent = '$' + (price * value).toFixed(2);
+                });
+
+                updateCartTotal();
+            });
+        });
+
+        // Remove item
         document.querySelectorAll('.remove-item').forEach(button => {
             button.addEventListener('click', function() {
                 this.closest('.cart-item').remove();
                 updateCartTotal();
             });
         });
-        
-        // Update cart totals
+
+        // Recalculate cart totals
         function updateCartTotal() {
-            // In a real app, this would calculate based on items
+            let totalQty = 0;
+            let subtotal = 0;
+
+            document.querySelectorAll('.cart-item').forEach(item => {
+                const input = item.querySelector('.cart-quantity input');
+                const qty = parseInt(input?.value) || 0;
+                const price = parseFloat(item.dataset.price) || 0;
+                totalQty += qty;
+                subtotal += qty * price;
+            });
+
             const cartCount = document.querySelector('.cart-count');
-            cartCount.textContent = '3';
+            if (cartCount) cartCount.textContent = totalQty;
+
+            const tax = subtotal * 0.06;
+            const discount = subtotal > 0 ? 70 : 0;
+            const total = subtotal + tax - discount;
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setText('summary-subtotal', '$' + subtotal.toFixed(2));
+            setText('summary-tax', '$' + tax.toFixed(2));
+            setText('summary-discount', '-$' + discount.toFixed(2));
+            setText('summary-total', '$' + total.toFixed(2));
+
+            // Empty cart state
+            const cartList = document.getElementById('cart-items');
+            if (cartList && totalQty === 0 && !document.getElementById('empty-cart-msg')) {
+                cartList.innerHTML = `
+                    <div id="empty-cart-msg" class="p-10 text-center">
+                        <i class="fas fa-shopping-cart text-4xl text-gray-300 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-700 mb-1">Your cart is empty</h3>
+                        <p class="text-sm text-gray-500">Looks like you haven't added anything yet.</p>
+                    </div>
+                `;
+            }
         }
     </script>
 </body>

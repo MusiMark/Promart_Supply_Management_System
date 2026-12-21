@@ -5,7 +5,16 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                // CSS
+                'resources/css/app.css', 
+                'resources/css/main.css',
+                'resources/css/nav.css',
+
+                // JS
+                'resources/js/app.js',
+                'resources/js/main.js'
+            ],
             refresh: true,
         }),
         tailwindcss(),

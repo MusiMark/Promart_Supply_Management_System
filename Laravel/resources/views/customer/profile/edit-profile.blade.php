@@ -7,7 +7,7 @@
     <!-- Profile Header -->
     <div class="bg-white py-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row items-center justify-between">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div class="flex items-center space-x-6">
                     <div>
                         <h1 class="text-3xl font-bold text-gray-900">Edit Profile</h1>
@@ -26,10 +26,12 @@
 
     <!-- Main Content -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="flex flex-col lg:flex-row gap-8">
+        <div class="flex flex-col-reverse lg:flex-row gap-8">
             <!-- Sidebar Navigation -->
             <div class="w-full lg:w-1/4">
-                @include('components.account-setting-menu')                
+                <div class="hidden sm:block">
+                @include('components.account-setting-menu') 
+                </div>               
                 <div class="mt-6 bg-white rounded-lg shadow overflow-hidden">
                     <div class="p-4 border-b border-gray-200">
                         <h2 class="text-lg font-medium text-gray-900">Profile Completeness</h2>
@@ -130,10 +132,21 @@
                                     </div>
 
                                     <div>
+                                        @php
+                                            $savedPhone = old('phone', $userProfile->phone ?? '');
+                                            $phoneDigits = preg_replace('/\D+/', '', $savedPhone);
+                                        
+                                            $localPhone = str_starts_with($phoneDigits, '256') ? substr($phoneDigits, 3) : (str_starts_with($phoneDigits, '0') ? substr($phoneDigits, 1) : $phoneDigits);
+                                        @endphp
                                         <label class="mb-1.5 block text-[0.85rem] font-medium text-[#333]" for="phone">Phone Number</label>
-                                        <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(123) 456-7890"
-                                            value="{{ old('phone', $userProfile->phone ?? '') }}"
-                                            class="w-full rounded-[10px] border border-[#e0e0e0] bg-white px-4 py-[0.7rem] text-[0.95rem] text-[#333] transition focus:border-[#FFC000] focus:outline-none focus:ring-[3px] focus:ring-[#FFC000]/20 @error('phone') border-[#dc2626] ring-[3px] ring-[#dc2626]/10 @enderror">
+                                        <div class="flex rounded-[10px] border border-[#e0e0e0] bg-white focus-within:border-[#FFC000] focus-within:ring-[3px] focus-within:ring-[#FFC000]/20">
+                                            <span class="flex items-center border-r border-[#e0e0e0] px-4 text-sm text-gray-500">+256</span>
+                                            <input type="tel" id="phone" name="phone"
+                                                value="{{ $localPhone }}"
+                                                inputmode="numeric" maxlength="9" autocomplete="tel-national"
+                                                placeholder="712345678"
+                                                class="min-w-0 flex-1 rounded-r-[10px] bg-transparent px-4 py-[0.7rem] text-[0.95rem] text-[#333] focus:outline-none">
+                                        </div>
                                         @error('phone')
                                             <p class="mt-1.5 flex items-center gap-1.5 text-xs text-[#dc2626]">
                                                 <i class="fas fa-exclamation-circle"></i>{{ $message }}
@@ -378,6 +391,28 @@
         el.addEventListener('input', updateProfilePercent);
     });
     updateProfilePercent();
+
+    /* ---------- Phone Number Edit ---------- */
+    const profileForm = document.getElementById('editProfileForm');
+    const phoneInput = document.getElementById('phone');
+    
+    phoneInput.addEventListener('input', () => {
+        phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 9);
+    });
+    
+    profileForm.addEventListener('submit', (event) => {
+        const localNumber = phoneInput.value.replace(/\D/g, '');
+    
+        if (localNumber && localNumber.length !== 9) {
+            event.preventDefault();
+            phoneInput.setCustomValidity('Enter 9 digits after +256.');
+            phoneInput.reportValidity();
+            return;
+        }
+    
+        phoneInput.setCustomValidity('');
+        phoneInput.value = localNumber ? `+256${localNumber}` : '';
+    });
 </script>
 @endsection
 

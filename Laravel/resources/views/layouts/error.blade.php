@@ -179,6 +179,14 @@
             padding-left: 25px;
         }
 
+        #menu-icon {
+            display: none;
+        }
+
+        #menu-icon i {
+            font-size: 1.4rem;
+        }
+
         .nav-icons {
             display: flex;
             gap: 1.8rem;
@@ -245,12 +253,6 @@
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: 1px solid rgba(0,0,0,0.05);
             overflow: hidden;
-        }
-        
-        .account-dropdown:hover .dropdown-content {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
         }
 
         .dropdown-content-clicked {
@@ -406,22 +408,56 @@
             }
         }
 
+        /* Responsive */
+        @media (max-width: 1024px) {
+            /* Header */
+            .header-container {
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                grid-template-areas: 'menu logo icons' 'search search search';
+                gap: 15px;
+            }
+
+            #menu-icon {
+                margin: 0 10px;
+                display: block;
+                grid-area: menu;
+            }
+
+            .logo {
+                display: flex;
+                justify-content: center;
+                grid-area: logo;
+            }
+
+            .nav-icons {
+                grid-area: icons;
+            }
+
+            #search-form {
+                grid-area: search;
+            }
+        }
+
         @media (max-width: 768px) {
             .header-container {
                 flex-direction: column;
                 gap: 1rem;
             }
 
+            .nav-icons span:not(.cart-count) {
+                display: none;
+            }
+
             .search-bar {
                 width: 100%;
-                max-width: 500px;
             }
         }
 
         @media (max-width: 480px) {
             .dropdown-content {
                 min-width: 250px;
-                right: -20px;
+                right: -90px;
             }
         }
 

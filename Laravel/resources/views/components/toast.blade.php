@@ -47,3 +47,13 @@
         ></span>
     </div>
 </div>
+
+@if(session('toast'))
+<script>
+    window.addEventListener('load', () => {
+        window.dispatchEvent(new CustomEvent('toast', {
+            detail: {{ \Illuminate\Support\Js::from(session('toast')) }}
+        }));
+    }, { once: true });
+</script>
+@endif

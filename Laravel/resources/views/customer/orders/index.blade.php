@@ -238,15 +238,15 @@
                                     </a>
 
                                     @if(in_array($statusDisplay, ['Pending', 'Processing']))
-                                        <form action=" {{ route('orders.cancel', $order->id) }} " method="post">
+                                        <form action=" {{ route('orders.cancel', $order->id) }} " method="post" class="w-full">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" class="w-full inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition sm:w-fit">
+                                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition sm:w-fit">
                                                 <i class="fas fa-times-circle text-xs"></i> Cancel Order
                                         </button>                        
                                         </form>
                                     @else
-                                        <form action=" {{ route('orders.reorder', $order->id) }} " method="POST">
+                                        <form action=" {{ route('orders.reorder', $order->id) }} " method="POST" class="w-full">
                                             @csrf
                                             <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition sm:w-fit">
                                                 @if(in_array($statusDisplay, ['Delivered', 'Shipped']))

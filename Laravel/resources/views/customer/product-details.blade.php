@@ -3,51 +3,10 @@
 @section('title', $product->product_name)
 
 @section('content')
-
-<?php
-// $productDetails = [
-//     [
-//         "id" => 1,
-//         "product_name" => "Dell Inspiron 15",
-//         "description" => "15.6-inch FHD Laptop, i5, 8GB RAM",
-//         "long_description" => "The Dell Inspiron 15 redefines mobile computing with its powerful performance and sleek design. Engineered for productivity and entertainment, this device combines power, efficiency, and reliability in one sleek package.",
-//         "price" => 3500000.0,
-//         "original_price" => 3990000.0,
-//         "discount" => 490000.0,
-//         "image_url" => [
-//             "storage/images/dell_inspiron_15.jpg",
-//             "storage/images/dell_inspiron_15_2.jpg",
-//              ],
-//         "ratings" => 3.0,
-//         "previews" => 477,
-//         "stock" => 12,
-//         "features" => [
-//             "15.6-inch Full HD display",
-//             "Intel Core i5 processor",
-//             "8GB DDR4 RAM",
-//             "256GB SSD storage",
-//             "Windows 11 Home",
-//             "Backlit keyboard",
-//             "10-hour battery life"
-//         ],
-//         "specifications" => [
-//             "Processor" => "Intel Core i5-1135G7",
-//             "RAM" => "8GB DDR4",
-//             "Storage" => "256GB SSD",
-//             "Display" => "15.6\" FHD (1920x1080) Anti-Glare",
-//             "Graphics" => "Intel Iris Xe Graphics",
-//             "Battery" => "3-Cell, 41WHr, Integrated",
-//             "Weight" => "1.83 kg"
-//         ]
-//     ]
-// ];
-// $product = $productDetails[0];
-?>
-
 <!-- Single Product Page Content -->
 <div class="container mx-auto px-4 py-8 max-w-6xl">
     <!-- Breadcrumbs -->
-    <div class="mb-6">
+    <div class="mb-6 hidden sm:block">
         <div class="flex" aria-label="Breadcrumb">
             <ol class="inline-flex items-center space-x-1 md:space-x-3">
                 <li class="inline-flex items-center">
@@ -95,7 +54,7 @@
                 <div class="gallery-main rounded-xl overflow-hidden mb-4">
                     <img id="mainImage" src="{{ asset($productImages->first() ?? 'storage/logo/placeholder.avif') }}" alt="{{ $product->product_name }}" class="w-full h-auto rounded-xl" />
                 </div>
-                <div class="grid grid-cols-4 gap-3">
+                <div class="grid grid-cols-4 gap-3 justify-items-center">
                     @foreach($productImages->skip(1) as $image)
                     <div class="gallery-thumb rounded-lg overflow-hidden {{ $loop->first ? 'active' : '' }}" onclick="changeImage('{{ asset($image) }}')">
                         <img src="{{ asset($image) }}" alt="Thumbnail {{ $loop->iteration }}" class="w-full h-24 object-cover" />
@@ -182,7 +141,7 @@
                     </div>
                 </div>
 
-                <div class="product-cart-controls flex flex-wrap gap-3" data-product-id="{{ $product->id }}">
+                <div class="product-cart-controls flex flex-wrap sm:flex-row flex-col-reverse gap-3" data-product-id="{{ $product->id }}">
                      @if (session()->has('cart') && isset(session('cart')[$product->id]))
                      <!-- Add to Cart Button (initially hidden) -->
                     <button class="add-to-cart flex-1 min-w-[200px] py-4 hidden bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
@@ -190,23 +149,21 @@
                     </button>
                     
                     <!-- Quantity Controls (initially visible) -->
-                    <div class="added-quantity flex-1 min-w-[200px]">
-                        <div class="flex items-center justify-center h-full">
-                            <div class="flex items-center border border-gray-300 rounded-lg bg-white">
-                                <button class="quantity-minus px-4 py-3 text-gray-600 hover:bg-gray-100 relative">
-                                    <i class="fas fa-minus"></i>
-                                    <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
-                                        <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
-                                    </span>
-                                </button>
-                                <input type="text" class="quantity-value w-12 text-center border-0 focus:ring-0 text-lg outline-none" value="{{ session('cart')[$product->id]['quantity'] }}" readonly>
-                                <button class="quantity-plus px-4 py-3 text-gray-600 hover:bg-gray-100 relative">
-                                    <i class="fas fa-plus"></i>
-                                    <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
-                                        <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
-                                    </span>
-                                </button>
-                            </div>
+                    <div class="added-quantity flex-1 w-full">
+                        <div class="h-full flex items-center border border-gray-300 rounded-lg bg-white">
+                            <button class="h-full quantity-minus px-4 py-3 text-gray-600 rounded-lg hover:bg-gray-100 relative">
+                                <i class="fas fa-minus"></i>
+                                <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
+                                    <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
+                                </span>
+                            </button>
+                            <input type="text" class="quantity-value w-full text-center border-0 focus:ring-0 text-lg outline-none" value="{{ session('cart')[$product->id]['quantity'] }}" readonly>
+                            <button class="h-full quantity-plus px-4 py-3 text-gray-600 rounded-lg hover:bg-gray-100 relative">
+                                <i class="fas fa-plus"></i>
+                                <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
+                                    <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
+                                </span>
+                            </button>
                         </div>
                     </div>
                     
@@ -230,7 +187,7 @@
                                         <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
                                     </span>
                                 </button>
-                                <input type="text" class="quantity-value w-12 text-center border-0 focus:ring-0 text-lg outline-none" value="1" readonly>
+                                <input type="text" class="quantity-value w-full text-center border-0 focus:ring-0 text-lg outline-none" value="1" readonly>
                                 <button class="quantity-plus px-4 py-3 text-gray-600 hover:bg-gray-100 relative">
                                     <i class="fas fa-plus"></i>
                                     <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
