@@ -10,7 +10,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap"
         rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="//unpkg.com/alpinejs" defer></script>
 
     <!-- Favicons -->
@@ -22,7 +21,7 @@
     <link rel="manifest" href="{{ asset('site.webmanifest') }}" />
 
     <!--Style-->
-    @vite(['resources/css/main.css', 'resources/css/nav.css'])
+    @vite(['resources/css/app.css', 'resources/css/main.css', 'resources/css/nav.css'])
 </head>
 
 <body>

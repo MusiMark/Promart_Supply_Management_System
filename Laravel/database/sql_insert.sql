@@ -81,7 +81,7 @@ INSERT INTO "sub_categories" ("id", "category_id", "sub_category") VALUES
 (67, '11', 'Garden Tools & Equipment'),
 (68, '11', 'Automotive Tools & Parts');
 
-INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "price", "stock_quatity", "image_url", "ratings", "previews") VALUES
+INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "price", "stock_quantity", "image_url", "ratings", "previews") VALUES
 (1, '1', 'Dell Inspiron 15', '15.6-inch FHD Laptop, i5, 8GB RAM', 3500000, 20, 'storage/product_images/Dell Inspiron 15_1.jpeg', 3, 477),
 (2, '1', 'HP Pavilion x360', 'Convertible Laptop, Intel i7, 16GB RAM', 4200000, 15, 'storage/product_images/HP Pavilion x360_1.avif', 4.5, 157),
 (3, '1', 'Lenovo ThinkPad X1 Carbon', 'Business Laptop, i7, 16GB RAM', 5000000, 10, 'storage/product_images/Lenovo ThinkPad X1 Carbon_1.jpg', 5, 207),
@@ -610,7 +610,7 @@ INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "
 (526, '19', 'Dry Shampoo', 'Refreshes hair between washes', 20000, 50, NULL, 3, 289),
 (527, '19', 'Hair Wax', 'For textured and styled looks', 35000, 22, NULL, 3.5, 330),
 (528, '19', 'Hair Brush Set', 'Detangling and styling brushes', 20000, 40, NULL, 4.5, 282);
-INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "price", "stock_quatity", "image_url", "ratings", "previews") VALUES
+INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "price", "stock_quantity", "image_url", "ratings", "previews") VALUES
 (529, '19', 'Hair Clips', 'For sectioning and styling', 5000, 60, NULL, 5, 372),
 (530, '19', 'Curling Iron', 'Creates beautiful curls', 70000, 12, NULL, 4.5, 63),
 (531, '19', 'Straightening Iron', 'Smooths and straightens hair', 85000, 10, NULL, 3, 50),
@@ -1143,7 +1143,7 @@ INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "
 (1058, '50', 'Chicken Coop Large', 'Provides shelter for poultry', 80000, 5, NULL, 4, 206),
 (1059, '50', 'Vet-Approved Wound Spray 200ml', 'For treating injuries', 8000, 60, NULL, 3, 365),
 (1060, '50', 'Dairy Milking Machine 2 Bucket', 'Efficient milking system', 300000, 4, NULL, 3.5, 259);
-INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "price", "stock_quatity", "image_url", "ratings", "previews") VALUES
+INSERT INTO "products" ("id", "subcategory_id", "product_name", "description", "price", "stock_quantity", "image_url", "ratings", "previews") VALUES
 (1061, '50', 'Livestock Scale Digital', 'Accurate weight measurement', 200000, 3, NULL, 3.5, 150),
 (1062, '50', 'Farm Animal Feed Trough 1.5m', 'Heavy-duty feeding station', 15000, 30, NULL, 5, 373),
 (1063, '50', 'Horse Grooming Kit', 'Complete grooming tools', 25000, 20, NULL, 3, 463),

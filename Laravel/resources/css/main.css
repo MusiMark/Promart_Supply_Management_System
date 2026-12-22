@@ -12,11 +12,9 @@
     --card-shadow: rgba(0, 0, 0, 0.08);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+::selection {
+    background-color: #FFC000;
+    color: #111111;
 }
 
 body {
@@ -24,6 +22,13 @@ body {
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+
+}
+
+h1, h2 {
+    font-family: 'Montserrat', sans-serif;
 }
 
 /* Header Styles */
@@ -146,18 +151,10 @@ header {
     padding-left: 25px;
 }
 
-#menu-icon {
-    display: none;
-}
-
-#menu-icon i {
-    font-size: 1.4rem;
-}
-
 .nav-icons {
     display: flex;
+    justify-content: flex-end;
     gap: 1.8rem;
-    position: relative;
 }
 
 .icon-link {
@@ -498,7 +495,6 @@ footer {
 
     .logo {
         display: flex;
-        justify-content: center;
         grid-area: logo;
     }
 

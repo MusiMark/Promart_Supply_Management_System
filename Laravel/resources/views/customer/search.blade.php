@@ -331,7 +331,7 @@
             .then(data => {
                 if (data.success) {
                     // Update UI
-                    updateCartCount();
+                    window.updateCartCount();
                     triggerCartAnimation();
                     
                     qtyDiv.classList.remove('hidden');
@@ -491,7 +491,7 @@
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                updateCartCount();
+                window.updateCartCount();
                 triggerCartAnimation();
                 
                 // Show Add button, hide controls

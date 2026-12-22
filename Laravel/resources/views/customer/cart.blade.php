@@ -383,11 +383,17 @@
                     itemElement.style.opacity = '0';
                     setTimeout(() => {
                         itemElement.remove();
+
+                        if (!document.querySelector('.cart-item')) {
+                            window.location.reload();
+                            return;
+                        }
+                        
                         updateOrderSummary();
                     }, 300);
                     
                     // Trigger cart animation and update count
-                    updateCartCount();
+                    window.updateCartCount();
                     triggerCartAnimation();
 
                     // Notification

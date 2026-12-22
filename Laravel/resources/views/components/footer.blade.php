@@ -4,8 +4,8 @@
         <div class="footer-column">
             <h3>Information</h3>
             <ul class="footer-links">
-                <li><a href="#"><i class="fas fa-angle-right"></i> About Us</a></li>
-                <li><a href="#"><i class="fas fa-angle-right"></i> Contact Us</a></li>
+                <li><a href="{{ route('aboutus') }}"><i class="fas fa-angle-right"></i> About Us</a></li>
+                <li><a href="{{ route('contactus') }}"><i class="fas fa-angle-right"></i> Contact Us</a></li>
                 <li><a href="#"><i class="fas fa-angle-right"></i> Privacy Policy</a></li>
                 <li><a href="#"><i class="fas fa-angle-right"></i> Terms & Conditions</a></li>
                 <li><a href="#"><i class="fas fa-angle-right"></i> Shipping Policy</a></li>
@@ -16,7 +16,7 @@
             <h3>Customer Service</h3>
             <ul class="footer-links">
                 <li><a href="{{ route('profile') }}"><i class="fas fa-angle-right"></i> My Account</a></li>
-                <li><a href="#"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
+                <li><a href="{{ route('orders.index') }}"><i class="fas fa-angle-right"></i> Track Your Order</a></li>
                 <li><a href="#"><i class="fas fa-angle-right"></i> Returns & Exchanges</a></li>
                 <li><a href="#"><i class="fas fa-angle-right"></i> FAQs</a></li>
                 <li><a href="#"><i class="fas fa-angle-right"></i> Help Center</a></li>
@@ -40,6 +40,6 @@
     </div>
 
     <div class="footer-bottom">
-        <p>&copy; 2026 ProMart. All Rights Reserved.</p>
+        <p>&copy; {{ date('Y') }} ProMart. All Rights Reserved.</p>
     </div>
 </footer>

@@ -2,7 +2,7 @@
     Update the cart count
 ========================================================================== */       
 
-function updateCartCount() {
+window.updateCartCount = function updateCartCount() {
     fetch('/cart/count')
         .then(response => response.json())
         .then(data => {

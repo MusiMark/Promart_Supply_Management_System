@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProMart · Bazaar background</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,650;1,9..144,650&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---- ProMart brand tokens (unchanged) ---- */
+:root{
+  --primary:#FFC000;
+  --accent1:#C13608;
+  --accent2:#D24C0E;
+  --accent3:#DE681B;
+  --text:#111827;
+  --muted:#6B7280;
+  --faint:#9CA3AF;
+  --line:#E5E7EB;
+  --bg:#FFFFFF;
+}
+/* ---- derived, palette-locked tints (fallbacks first) ---- */
+.promart-bg{
+  --p-06:#FFF9E6; --p-12:#FFF2CC; --p-20:#FFE699; --p-35:#FFD966;
+  --a3-10:#FCEFE6; --a3-20:#F9DCC9; --a2-14:#FBEAE0; --a1-10:#F9EAE6;
+  --hot:#FFC000; --deep:#DE681B; --hot-20:#FFE699; --hot-35:#FFD966;
+  --deep-15:#FAE3D5; --dot:#C9B36A; --ray:#FFDF80;
+  --i:.6; --s:1; --speed:1; --grain:.25; --glow:.4; --warmn:30; --par:0px;
+  position:absolute; inset:0; overflow:hidden;
+  background:var(--bg); color:var(--text);
+  container-type:size; pointer-events:none;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@supports (color: color-mix(in oklab, red, blue)){
+  .promart-bg{
+    --p-06:color-mix(in oklab, var(--primary) 6%, var(--bg));
+    --p-12:color-mix(in oklab, var(--primary) 12%, var(--bg));
+    --p-20:color-mix(in oklab, var(--primary) 20%, var(--bg));
+    --p-35:color-mix(in oklab, var(--primary) 35%, var(--bg));
+    --a3-10:color-mix(in oklab, var(--accent3) 10%, var(--bg));
+    --a3-20:color-mix(in oklab, var(--accent3) 20%, var(--bg));
+    --a2-14:color-mix(in oklab, var(--accent2) 14%, var(--bg));
+    --a1-10:color-mix(in oklab, var(--accent1) 10%, var(--bg));
+    --hot:color-mix(in oklab, var(--primary) calc((100 - var(--warmn)) * 1%), var(--accent2));
+    --deep:color-mix(in oklab, var(--accent3) calc((100 - var(--warmn)) * 1%), var(--accent1));
+    --hot-20:color-mix(in oklab, var(--hot) 20%, var(--bg));
+    --hot-35:color-mix(in oklab, var(--hot) 35%, var(--bg));
+    --deep-15:color-mix(in oklab, var(--deep) 15%, var(--bg));
+    --dot:color-mix(in oklab, var(--faint) 55%, var(--primary));
+    --ray:color-mix(in oklab, var(--primary) 55%, var(--bg));
+  }
+}
+.promart-bg *{position:absolute; box-sizing:border-box; margin:0}
+.promart-bg svg{display:block; overflow:visible}
+.promart-bg .l{inset:0}
+.promart-bg[data-animate="off"] *{animation-play-state:paused !important}
+
+/* grain — shared */
+.l-grain{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size:160px 160px; mix-blend-mode:multiply;
+  opacity:calc(var(--grain) * .3);
+}
+/* soft bloom — shared */
+.l-glow{opacity:calc(var(--glow) * var(--i)); filter:blur(calc(30px + 50px * var(--glow)))}
+
+/* ============ 01 · SIGNAL (Contact) ============ */
+.bg-contact .l-wash{
+  background:
+    radial-gradient(60% 55% at 10% -8%, var(--p-12) 0%, transparent 62%),
+    radial-gradient(55% 50% at 104% 108%, var(--a3-10) 0%, transparent 58%);
+  opacity:calc(var(--i) * 1.1);
+}
+.bg-contact .l-dots{
+  background-image:radial-gradient(var(--dot) 1.1px, transparent 1.4px);
+  background-size:calc(26px * var(--s)) calc(26px * var(--s));
+  -webkit-mask-image:radial-gradient(115% 90% at 50% 46%, transparent 32%, #000 74%);
+          mask-image:radial-gradient(115% 90% at 50% 46%, transparent 32%, #000 74%);
+  opacity:calc(var(--i) * .55);
+}
+.bg-contact .l-rings-tr{
+  inset:auto; top:calc(-190px * var(--s)); right:calc(-170px * var(--s));
+  width:calc(640px * var(--s)); height:calc(640px * var(--s));
+  opacity:var(--i); transform:translate3d(0, calc(var(--par) * .8), 0);
+}
+.bg-contact .l-rings-bl{
+  inset:auto; bottom:calc(-210px * var(--s)); left:calc(-190px * var(--s));
+  width:calc(560px * var(--s)); height:calc(560px * var(--s));
+  opacity:calc(var(--i) * .85); transform:translate3d(0, calc(var(--par) * -.6), 0);
+}
+.bg-contact .l-rings-tr .spin{animation:bg-spin calc(90s / var(--speed)) linear infinite; transform-origin:300px 300px}
+.bg-contact .l-rings-bl .spin{animation:bg-spin calc(120s / var(--speed)) linear infinite reverse; transform-origin:300px 300px}
+.bg-contact .l-routes{opacity:calc(var(--i) * .8); width:100%; height:100%}
+.bg-contact .l-routes .dash{animation:route-dash calc(26s / var(--speed)) linear infinite}
+.bg-contact .l-pulse i{width:10px; height:10px; border-radius:50%; background:var(--accent2)}
+.bg-contact .l-pulse i::before,.bg-contact .l-pulse i::after{
+  content:""; position:absolute; inset:-4px; border-radius:50%;
+  border:2px solid var(--hot);
+  animation:ping calc(3.4s / var(--speed)) cubic-bezier(.2,.6,.35,1) infinite;
+}
+.bg-contact .l-pulse i::after{animation-delay:calc(1.7s / var(--speed))}
+.bg-contact .l-pulse .e1{left:76%; top:19%}
+.bg-contact .l-pulse .e2{left:13%; top:79%; background:var(--accent1)}
+.bg-contact .l-pulse .e2::before,.bg-contact .l-pulse .e2::after{border-color:var(--deep)}
+.bg-contact .l-glyphs svg{opacity:calc(var(--i) * .5); animation:floaty calc(9s / var(--speed)) ease-in-out infinite alternate}
+.bg-contact .l-glyphs .g1{left:7%;  top:16%; width:34px; animation-duration:calc(8s / var(--speed))}
+.bg-contact .l-glyphs .g2{left:88%; top:60%; width:28px; animation-duration:calc(11s / var(--speed)); animation-delay:-3s}
+.bg-contact .l-glyphs .g3{left:68%; top:84%; width:38px; animation-duration:calc(13s / var(--speed)); animation-delay:-6s}
+.bg-contact .l-plane{width:30px; height:30px; left:0; top:0; opacity:calc(var(--i) * .95);
+  animation:fly calc(20s / var(--speed)) linear infinite;
+  filter:drop-shadow(0 6px 10px rgba(193,54,8,.3));
+}
+@supports not (width:1cqw){ .bg-contact .l-plane{left:72%; top:26%; animation:none; transform:rotate(10deg)} }
+.bg-contact .l-glow{background:radial-gradient(42% 40% at 84% 12%, var(--p-35), transparent 70%)}
+
+/* ============ 02 · STRATA (About) ============ */
+.bg-about .l-wash{
+  background:linear-gradient(180deg, var(--bg) 0%, var(--p-06) 46%, var(--a3-10) 100%);
+  opacity:calc(.4 + .6 * var(--i));
+}
+.bg-about .l-sun{
+  inset:auto; left:50%; top:calc(-350px * var(--s));
+  width:calc(780px * var(--s)); height:calc(780px * var(--s));
+  transform:translateX(-50%) translate3d(0, calc(var(--par) * .5), 0);
+  opacity:calc(var(--i) * .9);
+}
+.bg-about .l-sun .core{
+  inset:0; border-radius:50%;
+  background:radial-gradient(circle at 50% 60%, var(--hot-35) 0 26%, var(--hot-20) 34% 46%, var(--p-12) 52% 60%, transparent 67%);
+  animation:breathe calc(12s / var(--speed)) ease-in-out infinite alternate;
+}
+.bg-about .l-sun svg{inset:0; width:100%; height:100%}
+.bg-about .l-contours{opacity:calc(var(--i) * .55); transform:translate3d(0, calc(var(--par) * .9), 0)}
+.bg-about .l-contours svg{width:100%; height:100%; animation:sway calc(26s / var(--speed)) ease-in-out infinite alternate}
+.bg-about .l-strata svg{left:-5%; width:110%; animation:sway calc(20s / var(--speed)) ease-in-out infinite alternate}
+.bg-about .l-strata .w1{bottom:calc(110px * var(--s)); height:calc(300px * var(--s)); opacity:calc(var(--i) * .95); animation-duration:calc(30s / var(--speed))}
+.bg-about .l-strata .w2{bottom:calc(64px * var(--s));  height:calc(260px * var(--s)); opacity:calc(var(--i) * .9);  animation-duration:calc(24s / var(--speed)); animation-delay:-8s}
+.bg-about .l-strata .w3{bottom:calc(26px * var(--s));  height:calc(220px * var(--s)); opacity:calc(var(--i) * .9);  animation-duration:calc(19s / var(--speed)); animation-delay:-4s}
+.bg-about .l-strata .w4{bottom:calc(-8px * var(--s));  height:calc(180px * var(--s)); opacity:calc(var(--i) * .95); animation-duration:calc(16s / var(--speed)); animation-delay:-11s}
+.bg-about .l-time{
+  inset:auto; left:44px; top:17%; bottom:24%; width:2px;
+  background:repeating-linear-gradient(180deg, var(--faint) 0 6px, transparent 6px 14px);
+  opacity:calc(var(--i) * .6);
+}
+.bg-about .l-time i{left:-4px; width:10px; height:10px; border-radius:50%; background:var(--primary); border:2px solid var(--accent1)}
+.bg-about .l-time i b{
+  position:absolute; left:18px; top:-4px; font:600 11px/1 ui-monospace,'SF Mono',Menlo,monospace;
+  color:var(--muted); letter-spacing:.08em; font-style:normal;
+}
+.bg-about .l-time .t1{top:0}.bg-about .l-time .t2{top:33%}.bg-about .l-time .t3{top:66%}.bg-about .l-time .t4{top:100%}
+.bg-about .l-motes i{
+  bottom:-12px; width:6px; height:6px; border-radius:50%;
+  background:var(--hot); opacity:0;
+  animation:rise calc(18s / var(--speed)) linear infinite;
+}
+.bg-about .l-motes .m1{left:16%; animation-delay:-2s}
+.bg-about .l-motes .m2{left:30%; width:4px; height:4px; animation-delay:-9s; animation-duration:calc(23s / var(--speed))}
+.bg-about .l-motes .m3{left:47%; animation-delay:-14s}
+.bg-about .l-motes .m4{left:61%; width:5px; height:5px; animation-delay:-5s; animation-duration:calc(21s / var(--speed))}
+.bg-about .l-motes .m5{left:74%; animation-delay:-17s; animation-duration:calc(26s / var(--speed))}
+.bg-about .l-motes .m6{left:88%; width:4px; height:4px; animation-delay:-11s}
+.bg-about .l-glow{background:radial-gradient(70% 42% at 50% 104%, var(--hot-35), transparent 72%)}
+@media (max-width:900px){ .bg-about .l-time{display:none} }
+
+/* ============ 03 · GOLDEN HOUR (Hero) ============ */
+.bg-hero .l-base{background:linear-gradient(160deg, var(--p-06), var(--a3-10))}
+.bg-hero .l-meshA{
+  inset:-14%;
+  background:
+    radial-gradient(42% 55% at 18% 22%, var(--primary) 0%, transparent 70%),
+    radial-gradient(50% 60% at 82% 18%, var(--hot) 0%, transparent 72%),
+    radial-gradient(55% 65% at 78% 82%, var(--accent2) 0%, transparent 70%),
+    radial-gradient(45% 55% at 12% 86%, var(--deep) 0%, transparent 72%),
+    linear-gradient(160deg, var(--p-20), var(--a3-20));
+  opacity:var(--i);
+  animation:mesh-drift calc(26s / var(--speed)) ease-in-out infinite alternate;
+}
+.bg-hero .l-meshB{
+  inset:-14%;
+  background:
+    radial-gradient(46% 52% at 70% 30%, var(--p-35) 0%, transparent 68%),
+    radial-gradient(52% 60% at 24% 72%, var(--accent3) 0%, transparent 70%),
+    radial-gradient(40% 46% at 55% 55%, var(--hot) 0%, transparent 66%);
+  opacity:calc(var(--i) * .55);
+  animation:mesh-drift calc(34s / var(--speed)) ease-in-out infinite alternate-reverse;
+}
+.bg-hero .l-rays{
+  inset:auto; left:-22%; top:-72%; width:110%; aspect-ratio:1;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, var(--ray) 0deg 6deg, transparent 6deg 14deg);
+  -webkit-mask-image:radial-gradient(58% 58% at 50% 50%, #000, transparent 74%);
+          mask-image:radial-gradient(58% 58% at 50% 50%, #000, transparent 74%);
+  opacity:calc(var(--i) * .26);
+  animation:bg-spin calc(150s / var(--speed)) linear infinite;
+}
+.bg-hero .l-orbs i{border-radius:50%; filter:blur(calc(26px + 60px * var(--glow))); opacity:calc(var(--i) * .5);
+  animation:orb calc(22s / var(--speed)) ease-in-out infinite alternate}
+.bg-hero .l-orbs .o1{left:56%; top:8%;  width:340px; height:340px; background:var(--accent1)}
+.bg-hero .l-orbs .o2{left:8%;  top:58%; width:280px; height:280px; background:var(--accent2); animation-duration:calc(28s / var(--speed)); animation-delay:-9s}
+.bg-hero .l-orbs .o3{left:74%; top:64%; width:400px; height:400px; background:var(--primary); animation-duration:calc(32s / var(--speed)); animation-delay:-16s}
+.bg-hero .l-tiles .tile{
+  background:rgba(255,255,255,.93); border:1px solid rgba(193,54,8,.18);
+  border-radius:16px; padding:13px;
+  box-shadow:0 18px 40px -18px rgba(193,54,8,.5);
+  opacity:calc(.35 + .65 * var(--i));
+  animation:tile-bob calc(8s / var(--speed)) ease-in-out infinite alternate;
+  transform:rotate(var(--r,0deg));
+}
+.bg-hero .l-tiles svg{position:static; width:30px; height:30px}
+.bg-hero .l-tiles .t1{left:64%; top:16%; --r:-8deg}
+.bg-hero .l-tiles .t2{left:83%; top:36%; --r:6deg;  animation-duration:calc(10s / var(--speed)); animation-delay:-3s}
+.bg-hero .l-tiles .t3{left:58%; top:66%; --r:-5deg; animation-duration:calc(12s / var(--speed)); animation-delay:-6s}
+.bg-hero .l-tiles .t4{left:86%; top:74%; --r:9deg;  animation-duration:calc(9s / var(--speed));  animation-delay:-2s}
+.bg-hero .l-tiles .t5{left:75%; top:6%;  --r:3deg;  animation-duration:calc(11s / var(--speed)); animation-delay:-8s}
+.bg-hero .l-spark i{
+  width:12px; height:12px; background:#fff;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:twinkle calc(3s / var(--speed)) ease-in-out infinite;
+}
+.bg-hero .l-spark .s1{left:22%; top:14%}
+.bg-hero .l-spark .s2{left:46%; top:32%; animation-delay:-.8s; background:var(--accent1)}
+.bg-hero .l-spark .s3{left:70%; top:52%; animation-delay:-1.6s}
+.bg-hero .l-spark .s4{left:34%; top:74%; animation-delay:-2.2s; background:var(--accent1)}
+.bg-hero .l-spark .s5{left:90%; top:20%; animation-delay:-1.1s}
+.bg-hero .l-spark .s6{left:12%; top:44%; animation-delay:-2.8s; width:9px; height:9px}
+.bg-hero .l-spark .s7{left:58%; top:88%; animation-delay:-.4s; width:9px; height:9px}
+.bg-hero .l-spark .s8{left:80%; top:88%; animation-delay:-1.9s; background:var(--accent1)}
+.bg-hero .l-arc{inset:auto; right:-14%; bottom:-32%; width:58%; aspect-ratio:1; border-radius:50%;
+  border:2px solid rgba(255,255,255,.5); opacity:calc(var(--i) * .8)}
+.bg-hero .l-arc::after{content:""; position:absolute; inset:9%; border-radius:50%;
+  border:2px dashed rgba(193,54,8,.3)}
+@media (max-width:760px){
+  .bg-hero .l-tiles .tile{transform:scale(.72) rotate(var(--r,0deg)); animation:none}
+  .bg-hero .l-tiles .t1{left:6%;  top:auto; bottom:20%}
+  .bg-hero .l-tiles .t2{left:36%; top:auto; bottom:9%}
+  .bg-hero .l-tiles .t3{left:64%; top:auto; bottom:22%}
+  .bg-hero .l-tiles .t4{left:84%; top:auto; bottom:7%}
+  .bg-hero .l-tiles .t5{display:none}
+}
+
+/* ============ 04 · BAZAAR (Shop / Deals) ============ */
+.bg-market .l-wash{
+  background:
+    radial-gradient(50% 45% at 100% 0%, var(--p-12) 0%, transparent 60%),
+    radial-gradient(45% 45% at 0% 100%, var(--a3-10) 0%, transparent 58%);
+  opacity:calc(var(--i) * 1.1);
+}
+.bg-market .l-plus{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 20v16M20 28h16' stroke='%23E5E7EB' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size:calc(56px * var(--s)) calc(56px * var(--s));
+  -webkit-mask-image:radial-gradient(110% 88% at 50% 48%, transparent 30%, #000 76%);
+          mask-image:radial-gradient(110% 88% at 50% 48%, transparent 30%, #000 76%);
+  opacity:calc(var(--i) * .9);
+}
+.bg-market .l-stripeA,.bg-market .l-stripeB{
+  inset:auto; width:92%; transform:rotate(-16deg);
+  background:repeating-linear-gradient(90deg, var(--p-20) 0 16px, transparent 16px 34px);
+  animation:stripe-slide calc(24s / var(--speed)) linear infinite;
+  opacity:calc(var(--i) * .75);
+}
+.bg-market .l-stripeA{top:calc(-64px * var(--s)); right:-22%; height:calc(220px * var(--s))}
+.bg-market .l-stripeB{bottom:calc(-70px * var(--s)); left:-22%; height:calc(180px * var(--s));
+  background:repeating-linear-gradient(90deg, var(--a3-20) 0 16px, transparent 16px 34px);
+  animation-direction:reverse; animation-duration:calc(32s / var(--speed))}
+.bg-market .l-tags .tag{animation:floaty calc(9s / var(--speed)) ease-in-out infinite alternate;
+  opacity:calc(.3 + .7 * var(--i)); filter:drop-shadow(0 10px 16px rgba(193,54,8,.18))}
+.bg-market .l-tags .tag svg{position:static; width:100%; height:auto}
+.bg-market .l-tags .tag text{font:800 17px 'Inter',system-ui,sans-serif}
+.bg-market .l-tags .p1{left:11%; top:24%; width:calc(96px * var(--s));  transform:rotate(-14deg)}
+.bg-market .l-tags .p2{left:84%; top:56%; width:calc(84px * var(--s));  transform:rotate(9deg);  animation-delay:-3s; animation-duration:calc(11s / var(--speed))}
+.bg-market .l-tags .p3{left:19%; top:72%; width:calc(76px * var(--s));  transform:rotate(-6deg); animation-delay:-6s; animation-duration:calc(13s / var(--speed))}
+.bg-market .l-tags .p4{left:68%; top:12%; width:calc(104px * var(--s)); transform:rotate(12deg); animation-delay:-2s; animation-duration:calc(10s / var(--speed))}
+.bg-market .l-burst{inset:auto; top:9%; right:8%; width:calc(150px * var(--s)); height:calc(150px * var(--s));
+  opacity:calc(.35 + .65 * var(--i)); animation:wiggle calc(5s / var(--speed)) ease-in-out infinite alternate;
+  filter:drop-shadow(0 14px 24px rgba(193,54,8,.3))}
+.bg-market .l-burst svg{inset:0; width:100%; height:100%}
+.bg-market .l-burst text{font:800 30px 'Inter',system-ui,sans-serif}
+.bg-market .l-cubes{inset:auto; right:5%; bottom:6%; width:calc(210px * var(--s)); opacity:calc(var(--i) * .85);
+  transform:translate3d(0, calc(var(--par) * -.5), 0)}
+.bg-market .l-cubes svg{position:static; width:100%; height:auto}
+.bg-market .l-confetti i{opacity:calc(var(--i) * .55); animation:confetti calc(16s / var(--speed)) ease-in-out infinite alternate}
+.bg-market .l-confetti .c1{left:30%; top:18%; width:10px; height:5px; background:var(--accent2); transform:rotate(24deg)}
+.bg-market .l-confetti .c2{left:52%; top:10%; width:8px; height:8px; background:var(--primary); clip-path:polygon(50% 0,100% 100%,0 100%); animation-delay:-4s}
+.bg-market .l-confetti .c3{left:92%; top:38%; width:10px; height:5px; background:var(--accent1); transform:rotate(-30deg); animation-delay:-8s}
+.bg-market .l-confetti .c4{left:8%;  top:52%; width:8px; height:8px; background:var(--accent3); clip-path:polygon(50% 0,100% 100%,0 100%); animation-delay:-2s}
+.bg-market .l-confetti .c5{left:44%; top:82%; width:10px; height:5px; background:var(--primary); transform:rotate(60deg); animation-delay:-11s}
+.bg-market .l-confetti .c6{left:76%; top:86%; width:9px; height:9px; background:var(--accent2); border-radius:50%; animation-delay:-6s}
+.bg-market .l-glow{background:radial-gradient(40% 36% at 90% 14%, var(--p-35), transparent 70%)}
+
+/* ---- shared keyframes ---- */
+@keyframes bg-spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(.45); opacity:.9}100%{transform:scale(4.2); opacity:0}}
+@keyframes floaty{from{translate:0 -9px}to{translate:0 11px}}
+@keyframes route-dash{to{stroke-dashoffset:-320}}
+@keyframes sway{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes rise{0%{transform:translateY(0); opacity:0}12%{opacity:.55}85%{opacity:.4}100%{transform:translateY(-72cqh); opacity:0}}
+@keyframes mesh-drift{from{transform:rotate(-4deg) scale(1.05)}to{transform:rotate(5deg) scale(1.17)}}
+@keyframes orb{from{transform:translate(-40px,-24px)}to{transform:translate(46px,30px)}}
+@keyframes tile-bob{from{transform:translateY(-8px) rotate(var(--r,0deg))}to{transform:translateY(10px) rotate(calc(var(--r,0deg) + 3deg))}}
+@keyframes twinkle{0%,100%{transform:scale(.4); opacity:.25}50%{transform:scale(1); opacity:.95}}
+@keyframes stripe-slide{to{background-position:68px 0}}
+@keyframes wiggle{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes confetti{from{translate:0 -12px; rotate:-14deg}to{translate:0 14px; rotate:16deg}}
+@keyframes fly{
+  0%   {transform:translate(-6cqw, 76cqh) rotate(-4deg); opacity:0}
+  6%   {opacity:1}
+  30%  {transform:translate(30cqw, 52cqh) rotate(5deg)}
+  55%  {transform:translate(57cqw, 61cqh) rotate(-4deg)}
+  80%  {transform:translate(85cqw, 30cqh) rotate(6deg)}
+  94%  {opacity:1}
+  100% {transform:translate(107cqw, 17cqh) rotate(2deg); opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .promart-bg *,.promart-bg *::before,.promart-bg *::after{animation:none !important}
+  .bg-contact .l-plane{left:72%; top:26%; transform:rotate(8deg)}
+}
+
+html,body{margin:0;height:100%}
+.stage{position:fixed;inset:0}
+</style></head><body>
+<!-- ProMart background · Bazaar (Shop / deals) · palette-locked
+     settings: intensity 100% · scale 100% · motion 100% · grain 20% · glow 30% · warmth 15% · animate on
+     usage: paste the .promart-bg element into your page (it fills its nearest positioned parent), or keep this file as a full-viewport backdrop. -->
+<div class="stage"><div class="scene promart-bg bg-market" data-design="market" data-animate="on" style="--i: 1.000; --s: 1.000; --speed: 1.000; --grain: 0.200; --glow: 0.300; --warmn: 15;">
+        <div class="l l-wash"></div>
+        <div class="l l-plus"></div>
+        <div class="l-stripeA"></div>
+        <div class="l-stripeB"></div>
+        <div class="l l-tags" aria-hidden="true">
+          <div class="tag p1"><svg viewBox="0 0 64 40"><path d="M14 4 H56 a4 4 0 0 1 4 4 v24 a4 4 0 0 1-4 4 H14 L2 20 Z" fill="var(--p-12)" stroke="var(--accent2)" stroke-width="2" stroke-linejoin="round"></path><circle cx="15" cy="20" r="3" fill="none" stroke="var(--accent2)" stroke-width="2"></circle><text x="37" y="26" text-anchor="middle" fill="var(--accent1)">%</text></svg></div>
+          <div class="tag p2"><svg viewBox="0 0 64 40"><path d="M14 4 H56 a4 4 0 0 1 4 4 v24 a4 4 0 0 1-4 4 H14 L2 20 Z" fill="var(--a3-10)" stroke="var(--accent3)" stroke-width="2" stroke-linejoin="round"></path><circle cx="15" cy="20" r="3" fill="none" stroke="var(--accent3)" stroke-width="2"></circle><text x="37" y="26" text-anchor="middle" fill="var(--accent1)">$</text></svg></div>
+          <div class="tag p3"><svg viewBox="0 0 64 40"><path d="M14 4 H56 a4 4 0 0 1 4 4 v24 a4 4 0 0 1-4 4 H14 L2 20 Z" fill="var(--p-12)" stroke="var(--accent1)" stroke-width="2" stroke-linejoin="round"></path><circle cx="15" cy="20" r="3" fill="none" stroke="var(--accent1)" stroke-width="2"></circle><text x="37" y="26" text-anchor="middle" fill="var(--accent2)">%</text></svg></div>
+          <div class="tag p4"><svg viewBox="0 0 64 40"><path d="M14 4 H56 a4 4 0 0 1 4 4 v24 a4 4 0 0 1-4 4 H14 L2 20 Z" fill="var(--a2-14)" stroke="var(--accent2)" stroke-width="2" stroke-linejoin="round"></path><circle cx="15" cy="20" r="3" fill="none" stroke="var(--accent2)" stroke-width="2"></circle><text x="37" y="26" text-anchor="middle" fill="var(--accent1)">$</text></svg></div>
+        </div>
+        <div class="l-burst" aria-hidden="true">
+          <svg viewBox="0 0 150 150">
+            <polygon fill="var(--primary)" stroke="var(--accent1)" stroke-width="2.5" stroke-linejoin="round" points="75,4 88,26 112,14 116,40 142,42 132,66 150,75 132,84 142,108 116,110 112,136 88,124 75,146 62,124 38,136 34,110 8,108 18,84 0,75 18,66 8,42 34,40 38,14 62,26"></polygon>
+            <text x="75" y="86" text-anchor="middle" fill="var(--text)">−30%</text>
+          </svg>
+        </div>
+        <div class="l-cubes" aria-hidden="true">
+          <svg viewBox="0 0 220 150">
+            <g stroke="var(--accent1)" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M60 60 90 45 120 60 90 75 Z" fill="var(--p-20)"></path>
+              <path d="M60 60 60 95 90 110 90 75 Z" fill="var(--a3-20)"></path>
+              <path d="M120 60 120 95 90 110 90 75 Z" fill="var(--p-12)"></path>
+              <path d="M120 90 150 75 180 90 150 105 Z" fill="var(--p-20)"></path>
+              <path d="M120 90 120 122 150 137 150 105 Z" fill="var(--a2-14)"></path>
+              <path d="M180 90 180 122 150 137 150 105 Z" fill="var(--p-12)"></path>
+              <path d="M92 22 118 9 144 22 118 35 Z" fill="var(--p-35)"></path>
+              <path d="M92 22 92 50 118 63 118 35 Z" fill="var(--a3-20)"></path>
+              <path d="M144 22 144 50 118 63 118 35 Z" fill="var(--p-20)"></path>
+            </g>
+          </svg>
+        </div>
+        <div class="l l-confetti" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i></div>
+        <div class="l l-glow"></div>
+        <div class="l l-grain"></div>
+
+        
+        
+        
+        
+      </div></div>
+</body></html>

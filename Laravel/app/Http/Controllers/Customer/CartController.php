@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Customer;
 
+use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Product;
 use App\Functions\Randomizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,26 +26,20 @@ class CartController extends Controller
 
         foreach ($cart as $list) {
             $value = $list['product_id'];
-            $product = DB::table('products as p')->join('sub_categories as s', 'p.subcategory_id', '=', 's.id')
-            ->where('p.id', $value)
-            ->select(
-                'p.id',
-                'p.subcategory_id',
-                's.category_id',
-                'p.product_name',
-                'p.description',
-                'p.price',
-                'p.stock_quatity',
-                'p.image_url',
-                'p.ratings',
-                'p.previews'
-            )->first();
 
-        if ($product) {
-            $product->quantity = $list['quantity'];
+            $product = Product::with('subCategory:id,category_id')
+            ->select([
+                'id', 'subcategory_id', 'product_name',
+                'description', 'price', 'stock_quantity', 'image_url',
+                'ratings', 'previews',
+            ])
+            ->find($value);
 
-            $cartlist[] = $product;
-        }
+            if ($product) {
+                $product->quantity = $list['quantity'];
+
+                $cartlist[] = $product;
+            }
         }
 
         if ($previousIds !== []) {
@@ -64,9 +60,6 @@ class CartController extends Controller
                 )
                 ->values();
         }
-        //session()->put('cart', []);
-        //dd($cart);
-        //dd($cartlist);
         return view('customer.cart' , [
             'cartitems' => $cartlist,
             'recentlyViewed' => $recentlyViewed
@@ -207,7 +200,7 @@ class CartController extends Controller
                 ]);
             }
 
-            if ($quantity > $product->stock_quatity) {
+            if ($quantity > $product->stock_quantity) {
                 throw ValidationException::withMessages([
                     'cart' => "{$product->product_name} does not have enough stock.",
                 ]);

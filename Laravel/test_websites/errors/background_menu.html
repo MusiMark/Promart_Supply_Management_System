@@ -1,0 +1,1318 @@
+<!-- promart-page-banners.html — ProMart · Page Banner Studio (6 static split-hero banners) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProMart · Page Banner Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,700;1,9..144,500;1,9..144,650&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- ProMart brand tokens (unchanged) ---------- */
+:root{
+  --primary:#FFC000;
+  --accent1:#C13608;
+  --accent2:#D24C0E;
+  --accent3:#DE681B;
+  --text:#111827;
+  --muted:#6B7280;
+  --faint:#9CA3AF;
+  --line:#E5E7EB;
+  --bg:#FFFFFF;
+  --paper:#FFFDF8;
+  --p-06:#FFF9E6;
+  --p-12:#FFF2CC;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--primary) #F7F1E3;scrollbar-width:thin}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;padding-bottom:44px}
+::selection{background:var(--primary);color:var(--text)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#F7F1E3}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--primary),var(--accent3));border-radius:8px;border:2px solid #F7F1E3}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--accent3),var(--accent1))}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
+
+/* ---------- progress + header ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:200;background:linear-gradient(90deg,var(--primary),var(--accent1))}
+header{position:fixed;top:0;left:0;right:0;height:60px;z-index:100;display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px -18px rgba(193,54,8,.35)}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand .mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--primary);color:var(--text)}
+.brand .mark svg{width:16px;height:16px}
+.brand b{font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:650}
+.brand small{display:block;font:600 9px/1 'Inter';letter-spacing:.24em;color:var(--accent2);text-transform:uppercase;margin-top:2px}
+nav{display:flex;gap:2px;margin-left:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{position:relative;flex:none;padding:8px 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted);transition:.2s}
+nav a i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--faint);margin-right:4px}
+nav a:hover{color:var(--text);background:var(--p-06)}
+nav a.active{color:var(--accent1)}
+nav a.active::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--primary),var(--accent1))}
+.head-cta{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;background:var(--primary);color:var(--text);
+  font-weight:700;font-size:13px;padding:9px 15px;border-radius:10px;border:1px solid rgba(193,54,8,.25);transition:.2s}
+.head-cta:hover{transform:translateY(-1px);background:var(--accent3);color:#fff}
+
+/* ---------- intro ---------- */
+main{padding-top:60px}
+.intro{max-width:1180px;margin:0 auto;padding:70px 28px 26px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:700 10.5px/1 'Inter';letter-spacing:.26em;text-transform:uppercase;color:var(--accent2)}
+.kicker::before{content:"";width:26px;height:1.5px;background:var(--accent3)}
+.intro h1{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(38px,5.6vw,70px);line-height:1.03;margin:18px 0 16px;max-width:820px}
+.intro h1 em{font-style:italic;color:var(--accent1)}
+.intro p.lede{max-width:660px;color:var(--muted);font-size:16px;line-height:1.7}
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin:26px 0 4px}
+.chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px 6px 7px;
+  font:600 11px/1.25 ui-monospace,Menlo,monospace;color:var(--muted);transition:.18s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent3);color:var(--text)}
+.chip .sw{width:18px;height:18px;border-radius:5px;border:1px solid rgba(17,24,39,.12)}
+.chip b{color:var(--text);font-weight:700}
+.intro-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;color:var(--faint);font:600 11px/1 'Inter';letter-spacing:.08em}
+.intro-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--accent3)}
+.tokens-btn{display:inline-flex;align-items:center;gap:6px;font:700 11.5px 'Inter';color:var(--accent1);border:1px dashed var(--accent3);border-radius:9px;padding:7px 12px;transition:.2s;background:#fff}
+.tokens-btn:hover{background:var(--p-06);border-style:solid}
+.index-label{display:flex;align-items:center;gap:12px;margin:42px 0 14px;font:700 10.5px/1 'Inter';letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.index-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.index{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.thumb{display:block;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px;transition:.2s;position:relative}
+.thumb:hover{transform:translateY(-3px);border-color:var(--accent3);box-shadow:0 16px 32px -18px rgba(210,76,14,.4)}
+.thumb.active{border-color:var(--accent3)}
+.thumb.active::after{content:"";position:absolute;top:11px;right:11px;width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(255,192,0,.25)}
+.thumb-art{aspect-ratio:4/5;background:var(--paper);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.thumb-art svg{width:100%;height:100%;display:block}
+.thumb-meta{display:flex;align-items:baseline;gap:6px;padding:9px 3px 1px;flex-wrap:wrap}
+.thumb-meta i{font:600 9.5px ui-monospace,Menlo,monospace;font-style:normal;color:var(--faint)}
+.thumb-meta b{font-family:'Fraunces',serif;font-weight:650;font-size:13.5px}
+.thumb-meta span{width:100%;font:600 9px 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--accent2)}
+.intro .rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+body.loaded .intro .rise{opacity:1;transform:none}
+body.loaded .intro .rise:nth-child(2){transition-delay:.07s}
+body.loaded .intro .rise:nth-child(3){transition-delay:.14s}
+body.loaded .intro .rise:nth-child(4){transition-delay:.2s}
+body.loaded .intro .rise:nth-child(5){transition-delay:.26s}
+body.loaded .intro .rise:nth-child(6){transition-delay:.32s}
+body.loaded .intro .rise:nth-child(7){transition-delay:.38s}
+
+/* ---------- sections ---------- */
+.design{scroll-margin-top:74px}
+.design-head{max-width:1180px;margin:0 auto;padding:54px 28px 16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+.dh-num{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:650;font-size:44px;line-height:.9;color:var(--faint)}
+.dh-txt{flex:1;min-width:250px}
+.dh-txt h2{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(23px,3vw,31px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.page-tag{font:700 10px/1 'Inter';letter-spacing:.16em;text-transform:uppercase;color:var(--accent1);border:1px solid rgba(222,104,27,.45);background:var(--p-06);padding:6px 9px;border-radius:6px}
+.type-tag{font:700 10px/1 'Inter';letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(120deg,var(--accent3),var(--accent1));padding:6px 9px;border-radius:6px}
+.static-tag{font:700 10px/1 'Inter';letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:6px}
+.dh-txt p{color:var(--muted);font-size:14px;line-height:1.65;margin-top:7px;max-width:640px}
+.dh-actions{display:flex;gap:8px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px;font-weight:700;font-size:12.5px;background:#fff;border:1px solid var(--line);color:var(--text);transition:.18s}
+.act:hover{transform:translateY(-2px);border-color:var(--accent3);color:var(--accent1);box-shadow:0 10px 20px -12px rgba(210,76,14,.4)}
+.act.solid{background:var(--primary);border-color:rgba(193,54,8,.3)}
+.act.solid:hover{background:var(--accent3);color:#fff}
+.stage-bar{max-width:1180px;margin:0 auto;padding:0 28px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.viewtabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.viewtabs button{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;font-weight:700;font-size:12px;color:var(--muted);transition:.18s}
+.viewtabs button:hover{color:var(--text)}
+.viewtabs button[aria-pressed="true"]{background:var(--primary);color:var(--text)}
+.flip-btn{display:none;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-weight:700;font-size:12px;background:#fff;border:1px solid var(--line);color:var(--muted);transition:.18s}
+.flip-btn:hover{color:var(--accent1);border-color:var(--accent3)}
+.design[data-view="ctx"] .flip-btn{display:inline-flex}
+.dims{margin-left:auto;font:600 11px ui-monospace,Menlo,monospace;color:var(--faint);background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:8px}
+.dims b{color:var(--accent1)}
+.stage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:
+  radial-gradient(42% 55% at 0% 0%, var(--p-06) 0%, transparent 55%),
+  radial-gradient(40% 50% at 100% 100%, #FCEFE6 0%, transparent 55%),var(--paper)}
+.stage-inner{max-width:1180px;margin:0 auto;padding:42px 28px 52px}
+.art-mount{display:flex;justify-content:center}
+.art-box{position:relative;display:inline-block;line-height:0}
+.art-mount .art-box svg{max-width:100%;max-height:74vh;width:auto;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(193,54,8,.22))}
+.guides{position:absolute;inset:6%;border:1.5px dashed var(--accent2);border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;line-height:1}
+.guides b{position:absolute;top:-12px;left:12px;background:var(--accent2);color:#fff;font:700 9.5px/1 'Inter';letter-spacing:.14em;padding:5px 8px;border-radius:5px;text-transform:uppercase}
+.guides::before,.guides::after{content:"";position:absolute;background:rgba(210,76,14,.35)}
+.guides::before{left:50%;top:-6px;bottom:-6px;width:1px}
+.guides::after{top:50%;left:-6px;right:-6px;height:1px}
+.art-box[data-guides="on"] .guides{opacity:.9}
+.ctx-mount{display:none}
+.design[data-view="ctx"] .art-mount{display:none}
+.design[data-view="ctx"] .ctx-mount{display:block}
+.ctx{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,4.5vw,64px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,56px);box-shadow:0 26px 54px -30px rgba(193,54,8,.25)}
+.ctx.flip .ctx-copy{order:2}
+.ctx-copy .sk{font:700 10.5px/1 'Inter';letter-spacing:.26em;color:var(--accent1);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.ctx-copy .sk::after{content:"";height:1px;width:46px;background:var(--accent3)}
+.ctx-copy h3{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(28px,3.6vw,46px);line-height:1.06;margin:14px 0 12px}
+.ctx-copy h3 em{font-style:italic;color:var(--accent1)}
+.ctx-copy .sub{color:var(--muted);font-size:15px;line-height:1.7;max-width:470px}
+.ctx-ctas{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap}
+.cta-dark{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:#fff;font-weight:700;font-size:14px;padding:13px 21px;border-radius:11px;transition:.2s}
+.cta-dark:hover{transform:translateY(-2px);background:var(--accent1)}
+.cta-amber{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--text);font-weight:700;font-size:14px;padding:13px 21px;border-radius:11px;border:1px solid rgba(193,54,8,.28);transition:.2s}
+.cta-amber:hover{transform:translateY(-2px);background:var(--accent3);color:#fff}
+.cta-ghost{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--text);font-weight:700;font-size:14px;padding:13px 21px;border-radius:11px;border:1.5px solid var(--line);transition:.2s}
+.cta-ghost:hover{border-color:var(--accent1);color:var(--accent1)}
+.ctx-note{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.ctx-note span{display:inline-flex;align-items:center;gap:6px;font:600 11.5px 'Inter';color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.ctx-note svg{width:12px;height:12px;color:var(--accent2)}
+.ctx-slot .art-box{display:block}
+.ctx-slot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(193,54,8,.18))}
+.layer-chips{max-width:1180px;margin:0 auto;padding:14px 28px 6px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.layer-chips span{font:600 10.5px/1 ui-monospace,Menlo,monospace;color:var(--muted);background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.layer-chips span::before{content:"— ";color:var(--accent3)}
+.layer-chips em{margin-left:auto;font:600 10.5px 'Inter';font-style:normal;color:var(--faint);letter-spacing:.06em}
+.design .stage-inner{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.design.in .stage-inner{opacity:1;transform:none}
+
+/* ---------- dock ---------- */
+#dock{position:fixed;z-index:130;top:78px;right:18px;width:292px;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-top:2px solid var(--primary);border-radius:16px;
+  box-shadow:0 26px 54px -26px rgba(193,54,8,.4);padding:15px 15px 13px}
+#dock::-webkit-scrollbar{width:8px}
+.dock-head{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.dock-head svg{color:var(--accent2)}
+.dock-head b{font-size:13px;font-weight:800}
+.active-pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:700 10.5px 'Inter';color:var(--accent1);background:var(--p-06);border:1px solid rgba(222,104,27,.35);padding:4px 9px;border-radius:99px;max-width:130px}
+.active-pill i{width:7px;height:7px;border-radius:50%;background:var(--primary);flex:none}
+.active-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-hint{font-size:10.5px;color:var(--faint);margin-bottom:11px;line-height:1.5}
+.seg-label{font:700 10.5px/1 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.seg button{flex:1;min-width:42px;padding:7px 5px;border-radius:8px;font:700 11px ui-monospace,Menlo,monospace;color:var(--muted);background:#fff;border:1px solid var(--line);transition:.15s;text-align:center}
+.seg button:hover{color:var(--text);border-color:var(--accent3)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--text);border-color:rgba(193,54,8,.35)}
+.ctl{margin-bottom:9px}
+.ctl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.ctl-top label{font:700 10.5px/1 'Inter';letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.ctl-top output{font:700 11px ui-monospace,Menlo,monospace;color:var(--accent1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;--val:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:5px;background:linear-gradient(90deg,var(--primary) var(--val),var(--line) var(--val))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-5.5px;background:#fff;border:3px solid var(--accent3);box-shadow:0 2px 6px rgba(193,54,8,.35);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18);border-color:var(--accent1)}
+input[type=range]::-moz-range-track{height:6px;border-radius:5px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:5px;background:var(--primary)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent3)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px dashed var(--line)}
+.switch-row span{font:700 10.5px/1 'Inter';letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.switch-row span svg{width:13px;height:13px;color:var(--accent3)}
+.switch{width:38px;height:21px;border-radius:99px;background:var(--line);position:relative;transition:.2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(17,24,39,.3);transition:.2s}
+.switch[aria-pressed="true"]{background:linear-gradient(90deg,var(--primary),var(--accent3))}
+.switch[aria-pressed="true"]::after{left:20px}
+.dock-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.dock-actions .act{justify-content:center;padding:8px 7px;font-size:11.5px}
+.dock-actions .span2{grid-column:span 2}
+.dock-foot{margin-top:10px;font:600 9.5px/1.5 'Inter';color:var(--faint);letter-spacing:.04em;text-align:center}
+
+/* ---------- toasts / footer ---------- */
+#toasts{position:fixed;left:20px;bottom:20px;z-index:150;display:flex;flex-direction:column;gap:8px}
+.toast{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:11px;padding:11px 15px;font:600 12.5px 'Inter';box-shadow:0 16px 36px -16px rgba(193,54,8,.45);animation:toast-in .35s cubic-bezier(.2,.9,.3,1.2);max-width:330px}
+.toast svg{color:var(--accent1)}
+.toast.bye{animation:toast-out .3s ease forwards}
+@keyframes toast-in{from{opacity:0;transform:translateY(12px) scale(.95)}}
+@keyframes toast-out{to{opacity:0;transform:translateY(8px) scale(.95)}}
+footer.site{max-width:1180px;margin:30px auto 0;padding:32px 28px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--faint);font:600 12px 'Inter'}
+footer.site .swatches{display:flex;gap:5px;margin-left:auto}
+footer.site .swatches i{width:15px;height:15px;border-radius:4px;border:1px solid rgba(17,24,39,.1)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  #dock{top:auto;bottom:0;right:0;left:0;width:auto;max-height:none;border-radius:14px 14px 0 0;display:flex;gap:14px;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:11px 14px;border-top:2px solid var(--primary)}
+  #dock > *{flex:none}
+  .dock-head{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:104px}
+  .active-pill{margin-left:0}
+  .dock-hint,.dock-foot{display:none}
+  .dock-seg{display:flex;flex-direction:column;justify-content:center;min-width:206px}
+  .dock-seg .seg{margin-bottom:0}
+  .ctl{width:142px;margin:0;display:flex;flex-direction:column;justify-content:center}
+  .dock-switches{display:flex;flex-direction:column;justify-content:center;min-width:150px}
+  .switch-row{border-top:none;padding:3px 0}
+  .dock-actions{margin:0;align-content:center;min-width:216px}
+  body{padding-bottom:152px}
+  #toasts{bottom:160px}
+  .index{grid-template-columns:repeat(6,minmax(148px,1fr));overflow-x:auto;padding-bottom:6px}
+}
+@media (max-width:820px){
+  .ctx{grid-template-columns:1fr}
+  .ctx.flip .ctx-copy{order:0}
+  .ctx.flip .ctx-slot{order:-1}
+}
+@media (max-width:760px){
+  header{padding:0 12px;gap:8px}
+  .brand small{display:none}
+  .head-cta span{display:none}
+  .head-cta{padding:9px 11px}
+  .intro{padding:46px 20px 18px}
+  .design-head{padding:38px 20px 12px}
+  .dh-num{font-size:34px}
+  .stage-bar{padding:0 20px 10px}
+  .dims{margin-left:0;width:100%;order:5}
+  .stage-inner{padding:24px 16px 32px}
+  .art-mount .art-box svg{max-height:62vh}
+  .layer-chips{padding:12px 20px 6px}
+  .layer-chips em{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .intro .rise,.design .stage-inner{transition:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header id="header">
+  <a class="brand" href="#top" aria-label="ProMart Page Banner Studio home">
+    <span class="mark"><svg class="ic" viewBox="0 0 24 24"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></span>
+    <span><b>ProMart</b><small>Page Banner Studio</small></span>
+  </a>
+  <nav aria-label="Banners">
+    <a href="#contact" data-nav="contact"><i>01</i>Signal Desk</a>
+    <a href="#about" data-nav="about"><i>02</i>Maker’s Mark</a>
+    <a href="#home" data-nav="home"><i>03</i>Storefront</a>
+    <a href="#deals" data-nav="deals"><i>04</i>Bazaar</a>
+    <a href="#campaign" data-nav="campaign"><i>05</i>Golden Hour</a>
+    <a href="#night" data-nav="night"><i>06</i>Night Market</a>
+  </nav>
+  <button class="head-cta" id="dl-all"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Download all 6</span></button>
+</header>
+
+<main id="top">
+
+  <!-- ================= INTRO ================= -->
+  <section class="intro">
+    <span class="kicker rise">ProMart design system · Page banners</span>
+    <h1 class="rise">Six banners that <em>say their page.</em></h1>
+    <p class="lede rise">The first three carry the full identity kit — ProMart logo lockup, drawn icons and real page typography (“Contact us”, “About us”, “Welcome”) — so each panel announces itself in a split hero. The other three go freer: a deals bazaar, a golden-hour campaign and a glowing night market. All static SVG, palette-locked, recomposed per aspect, exported clean.</p>
+    <div class="palette rise" id="palette" aria-label="Brand palette — click a token to copy its hex"></div>
+    <div class="intro-meta rise">
+      <span>06 DESIGNS</span><i class="dot"></i><span>ICONS + LOGO + TYPE ON 01–03</span><i class="dot"></i><span>100% STATIC SVG</span><i class="dot"></i><span>PALETTE-LOCKED</span>
+      <button class="tokens-btn" id="copy-tokens"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy :root tokens</button>
+    </div>
+    <div class="index-label rise">Index · live thumbnails</div>
+    <div class="index rise" id="index"></div>
+  </section>
+
+  <!-- ================= 01 · SIGNAL DESK / CONTACT ================= -->
+  <section class="design" id="contact" data-view="art">
+    <div class="design-head">
+      <div class="dh-num">№01</div>
+      <div class="dh-txt">
+        <h2>Signal Desk <span class="page-tag">Contact us</span><span class="type-tag">Icons · Logo · Type</span><span class="static-tag">Static SVG</span></h2>
+        <p>The ProMart lockup, a big “Contact us” headline, an envelope card inside call-rings, a courier plane on a dashed route — plus mail / phone / address icon chips with real details.</p>
+      </div>
+      <div class="dh-actions">
+        <button class="act" data-copy="contact"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy SVG</button>
+        <button class="act solid" data-dl="contact"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>SVG</button>
+        <button class="act" data-png="contact"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>PNG 2×</button>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="viewtabs" role="group" aria-label="Preview mode">
+        <button data-view-btn="art" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>Artwork</button>
+        <button data-view-btn="ctx" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>In split hero</button>
+      </div>
+      <button class="flip-btn" data-flip><svg class="ic" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16m-4 10 4-4-4-4m4 4H4"/></svg>Flip sides</button>
+      <span class="dims" data-dims>—</span>
+    </div>
+    <div class="stage"><div class="stage-inner">
+      <div class="art-mount" data-art-mount></div>
+      <div class="ctx-mount">
+        <div class="ctx" data-ctx>
+          <div class="ctx-copy">
+            <span class="sk">Contact</span>
+            <h3>Talk to a <em>human.</em></h3>
+            <p class="sub">Questions about an order, a return, or a product? Real people reply within one business day — no bots, no ticket mazes.</p>
+            <div class="ctx-ctas">
+              <button class="cta-amber" data-mock="Opening your mail app… (preview CTA)"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email us</button>
+              <button class="cta-ghost" data-mock="Dialing +1 (555) 014-2026… (preview CTA)">Call support</button>
+            </div>
+            <div class="ctx-note">
+              <span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Replies &lt; 24h</span>
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>428 Market St, Portland</span>
+            </div>
+          </div>
+          <div class="ctx-slot" data-ctx-slot></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="layer-chips">
+      <span>logo lockup</span><span>“Contact us” headline</span><span>envelope card + badge</span><span>call rings</span><span>dashed route + plane</span><span>mail · phone · pin chips</span><span>grain</span>
+      <em>Icons + logo + page type · static · palette-locked</em>
+    </div>
+  </section>
+
+  <!-- ================= 02 · MAKER'S MARK / ABOUT ================= -->
+  <section class="design" id="about" data-view="art">
+    <div class="design-head">
+      <div class="dh-num">№02</div>
+      <div class="dh-txt">
+        <h2>Maker’s Mark <span class="page-tag">About us</span><span class="type-tag">Icons · Logo · Type</span><span class="static-tag">Static SVG</span></h2>
+        <p>Logo lockup, an “About us” headline over the rising-sun strata, a 2019→2026 milestone timeline, a stats line and three value chips with icons — the story, told in one panel.</p>
+      </div>
+      <div class="dh-actions">
+        <button class="act" data-copy="about"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy SVG</button>
+        <button class="act solid" data-dl="about"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>SVG</button>
+        <button class="act" data-png="about"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>PNG 2×</button>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="viewtabs" role="group" aria-label="Preview mode">
+        <button data-view-btn="art" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>Artwork</button>
+        <button data-view-btn="ctx" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>In split hero</button>
+      </div>
+      <button class="flip-btn" data-flip><svg class="ic" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16m-4 10 4-4-4-4m4 4H4"/></svg>Flip sides</button>
+      <span class="dims" data-dims>—</span>
+    </div>
+    <div class="stage"><div class="stage-inner">
+      <div class="art-mount" data-art-mount></div>
+      <div class="ctx-mount">
+        <div class="ctx" data-ctx>
+          <div class="ctx-copy">
+            <span class="sk">About ProMart</span>
+            <h3>Built by people who love <em>good markets.</em></h3>
+            <p class="sub">ProMart started as a weekend stall in 2019. Today we curate thousands of products from independent makers — with the same handshake honesty we started with.</p>
+            <div class="ctx-ctas">
+              <button class="cta-dark" data-mock="Our story page would open here. (preview CTA)">Read our story<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            </div>
+            <div class="ctx-note">
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.6.8-4.9 4.6 1.3 6.5L12 17l-5.9 3.2 1.3-6.5L2.5 9.1l6.6-.8L12 2z"/></svg>12,400+ products</span>
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>98% happy customers</span>
+            </div>
+          </div>
+          <div class="ctx-slot" data-ctx-slot></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="layer-chips">
+      <span>logo lockup</span><span>“About us” headline</span><span>sun + strata waves</span><span>milestone timeline</span><span>stats line</span><span>value icon chips</span><span>grain</span>
+      <em>Icons + logo + page type · static · palette-locked</em>
+    </div>
+  </section>
+
+  <!-- ================= 03 · STOREFRONT / HOME ================= -->
+  <section class="design" id="home" data-view="art">
+    <div class="design-head">
+      <div class="dh-num">№03</div>
+      <div class="dh-txt">
+        <h2>Storefront <span class="page-tag">Home</span><span class="type-tag">Icons · Logo · Type</span><span class="static-tag">Static SVG</span></h2>
+        <p>A drawn ProMart shop: striped scallop awning, PROMART sign, arched door, an OPEN sign and product icons in the windows — with a welcome headline, logo lockup and trust chips.</p>
+      </div>
+      <div class="dh-actions">
+        <button class="act" data-copy="home"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy SVG</button>
+        <button class="act solid" data-dl="home"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>SVG</button>
+        <button class="act" data-png="home"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>PNG 2×</button>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="viewtabs" role="group" aria-label="Preview mode">
+        <button data-view-btn="art" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>Artwork</button>
+        <button data-view-btn="ctx" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>In split hero</button>
+      </div>
+      <button class="flip-btn" data-flip><svg class="ic" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16m-4 10 4-4-4-4m4 4H4"/></svg>Flip sides</button>
+      <span class="dims" data-dims>—</span>
+    </div>
+    <div class="stage"><div class="stage-inner">
+      <div class="art-mount" data-art-mount></div>
+      <div class="ctx-mount">
+        <div class="ctx" data-ctx>
+          <div class="ctx-copy">
+            <span class="sk">Welcome to ProMart</span>
+            <h3>Your everyday <em>market.</em></h3>
+            <p class="sub">Curated goods from independent makers, delivered to your door. Fair prices, honest materials, and a human on the other end of every order.</p>
+            <div class="ctx-ctas">
+              <button class="cta-amber" data-mock="Opening the aisles… (preview CTA)">Start shopping<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <button class="cta-ghost" data-mock="New-in drops every Friday at 9am. (preview CTA)">Browse new in</button>
+            </div>
+            <div class="ctx-note">
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Ships in 24h</span>
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.6.8-4.9 4.6 1.3 6.5L12 17l-5.9 3.2 1.3-6.5L2.5 9.1l6.6-.8L12 2z"/></svg>4.9 rated</span>
+            </div>
+          </div>
+          <div class="ctx-slot" data-ctx-slot></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="layer-chips">
+      <span>logo lockup</span><span>welcome headline</span><span>drawn storefront</span><span>PROMART sign + OPEN sign</span><span>window product icons</span><span>trust chips</span><span>grain</span>
+      <em>Icons + logo + page type · static · palette-locked</em>
+    </div>
+  </section>
+
+  <!-- ================= 04 · BAZAAR / DEALS ================= -->
+  <section class="design" id="deals" data-view="art">
+    <div class="design-head">
+      <div class="dh-num">№04</div>
+      <div class="dh-txt">
+        <h2>Bazaar <span class="page-tag">Shop / deals</span><span class="static-tag">Static SVG</span></h2>
+        <p>Cool one: a scalloped market awning, hanging $ and % tags, a −30% starburst, iso crates and confetti over a plus-grid — promotion energy with the middle aisle left clear.</p>
+      </div>
+      <div class="dh-actions">
+        <button class="act" data-copy="deals"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy SVG</button>
+        <button class="act solid" data-dl="deals"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>SVG</button>
+        <button class="act" data-png="deals"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>PNG 2×</button>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="viewtabs" role="group" aria-label="Preview mode">
+        <button data-view-btn="art" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>Artwork</button>
+        <button data-view-btn="ctx" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>In split hero</button>
+      </div>
+      <button class="flip-btn" data-flip><svg class="ic" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16m-4 10 4-4-4-4m4 4H4"/></svg>Flip sides</button>
+      <span class="dims" data-dims>—</span>
+    </div>
+    <div class="stage"><div class="stage-inner">
+      <div class="art-mount" data-art-mount></div>
+      <div class="ctx-mount">
+        <div class="ctx" data-ctx>
+          <div class="ctx-copy">
+            <span class="sk">Weekend market</span>
+            <h3>Fresh deals, straight <em>from the aisle.</em></h3>
+            <p class="sub">Ceramic pour-overs, linen totes, amber candles — this weekend’s maker picks at up to 30% off, while stock lasts.</p>
+            <div class="ctx-ctas">
+              <button class="cta-amber" data-mock="Opening the deals aisle… (preview CTA)">Shop deals<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <button class="cta-ghost" data-mock="Members get an extra 10% off. (preview CTA)">Join members</button>
+            </div>
+            <div class="ctx-note">
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Up to −30%</span>
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Free shipping $50+</span>
+            </div>
+          </div>
+          <div class="ctx-slot" data-ctx-slot></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="layer-chips">
+      <span>scalloped awning</span><span>hanging tags ×2</span><span>−30% burst</span><span>iso crates</span><span>confetti</span><span>plus-grid</span><span>grain</span>
+      <em>Cool series · static · palette-locked</em>
+    </div>
+  </section>
+
+  <!-- ================= 05 · GOLDEN HOUR / CAMPAIGN ================= -->
+  <section class="design" id="campaign" data-view="art">
+    <div class="design-head">
+      <div class="dh-num">№05</div>
+      <div class="dh-txt">
+        <h2>Golden Hour <span class="page-tag">Campaign / hero</span><span class="static-tag">Static SVG</span></h2>
+        <p>Cool two: a saturated amber-to-rust field with frozen sunburst rays, a glowing sun disc, floating shop tiles and sparkles — the loud campaign panel.</p>
+      </div>
+      <div class="dh-actions">
+        <button class="act" data-copy="campaign"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy SVG</button>
+        <button class="act solid" data-dl="campaign"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>SVG</button>
+        <button class="act" data-png="campaign"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>PNG 2×</button>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="viewtabs" role="group" aria-label="Preview mode">
+        <button data-view-btn="art" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>Artwork</button>
+        <button data-view-btn="ctx" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>In split hero</button>
+      </div>
+      <button class="flip-btn" data-flip><svg class="ic" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16m-4 10 4-4-4-4m4 4H4"/></svg>Flip sides</button>
+      <span class="dims" data-dims>—</span>
+    </div>
+    <div class="stage"><div class="stage-inner">
+      <div class="art-mount" data-art-mount></div>
+      <div class="ctx-mount">
+        <div class="ctx" data-ctx>
+          <div class="ctx-copy">
+            <span class="sk">Winter ’26 drop · live now</span>
+            <h3>Golden hour,<br><em>every hour.</em></h3>
+            <p class="sub">Season picks from independent makers — up to 40% off while the light lasts. Free shipping over $50, always.</p>
+            <div class="ctx-ctas">
+              <button class="cta-dark" data-mock="Taking you to the sale aisle… (preview CTA)">Shop the sale<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <button class="cta-ghost" data-mock="New-in drops every Friday at 9am. (preview CTA)">Browse new in</button>
+            </div>
+          </div>
+          <div class="ctx-slot" data-ctx-slot></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="layer-chips">
+      <span>mesh field ×4</span><span>sunburst rays</span><span>sun disc</span><span>horizon arc</span><span>shop tiles ×5</span><span>sparkles</span><span>grain</span>
+      <em>Cool series · static · palette-locked</em>
+    </div>
+  </section>
+
+  <!-- ================= 06 · NIGHT MARKET / AFTER DARK ================= -->
+  <section class="design" id="night" data-view="art">
+    <div class="design-head">
+      <div class="dh-num">№06</div>
+      <div class="dh-txt">
+        <h2>Night Market <span class="page-tag">After dark</span><span class="static-tag">Static SVG</span></h2>
+        <p>Cool three: the palette flipped to midnight — ink sky, a pale amber moon, two sagging strings of glowing bulbs, lit stall windows and fireflies. ProMart after hours.</p>
+      </div>
+      <div class="dh-actions">
+        <button class="act" data-copy="night"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy SVG</button>
+        <button class="act solid" data-dl="night"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>SVG</button>
+        <button class="act" data-png="night"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>PNG 2×</button>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="viewtabs" role="group" aria-label="Preview mode">
+        <button data-view-btn="art" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>Artwork</button>
+        <button data-view-btn="ctx" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>In split hero</button>
+      </div>
+      <button class="flip-btn" data-flip><svg class="ic" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16m-4 10 4-4-4-4m4 4H4"/></svg>Flip sides</button>
+      <span class="dims" data-dims>—</span>
+    </div>
+    <div class="stage"><div class="stage-inner">
+      <div class="art-mount" data-art-mount></div>
+      <div class="ctx-mount">
+        <div class="ctx" data-ctx>
+          <div class="ctx-copy">
+            <span class="sk">ProMart · after dark</span>
+            <h3>The late <em>shift.</em></h3>
+            <p class="sub">Night Market runs Fridays till 11 — late drops, warm lights and members-only prices under the string bulbs.</p>
+            <div class="ctx-ctas">
+              <button class="cta-dark" data-mock="Night Market opens Fridays at 6pm. (preview CTA)">See late hours<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <button class="cta-ghost" data-mock="One quiet email before each Night Market. (preview CTA)">Get the invite</button>
+            </div>
+          </div>
+          <div class="ctx-slot" data-ctx-slot></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="layer-chips">
+      <span>ink sky</span><span>crescent moon</span><span>bulb strings ×2</span><span>lit stalls ×4</span><span>fireflies</span><span>star sparkles</span><span>light grain</span>
+      <em>Cool series · static · palette-locked</em>
+    </div>
+  </section>
+
+  <footer class="site">
+    <span>ProMart Page Banner Studio · palette-locked to your tokens · © 2026 ProMart</span>
+    <span class="swatches" aria-hidden="true">
+      <i style="background:#FFC000"></i><i style="background:#C13608"></i><i style="background:#D24C0E"></i><i style="background:#DE681B"></i><i style="background:#111827"></i><i style="background:#6B7280"></i><i style="background:#9CA3AF"></i><i style="background:#E5E7EB"></i><i style="background:#FFFFFF"></i>
+    </span>
+  </footer>
+</main>
+
+<!-- ================= CONTROL DOCK ================= -->
+<aside id="dock" aria-label="Banner studio controls">
+  <div class="dock-head">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3"/><path d="M1 14h6M9 8h6m2 8h6"/></svg>
+    <b>Studio controls</b>
+    <span class="active-pill"><i id="active-dot"></i><span id="active-name">Signal Desk</span></span>
+  </div>
+  <p class="dock-hint">Applied live to the banner in view. Exports are static, standalone SVG.</p>
+
+  <div class="dock-seg">
+    <span class="seg-label">Aspect · split-hero panel</span>
+    <div class="seg" id="seg-aspect" role="group" aria-label="Aspect ratio">
+      <button data-aspect="4:5" aria-pressed="true">4:5</button>
+      <button data-aspect="1:1" aria-pressed="false">1:1</button>
+      <button data-aspect="3:4" aria-pressed="false">3:4</button>
+      <button data-aspect="16:10" aria-pressed="false">16:10</button>
+      <button data-aspect="9:16" aria-pressed="false">9:16</button>
+    </div>
+  </div>
+
+  <div class="ctl"><div class="ctl-top"><label for="c-warmth">Amber ↔ Rust</label><output id="o-warmth">25%</output></div>
+    <input type="range" id="c-warmth" min="0" max="100" value="25" aria-label="Warmth balance"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-scale">Motif scale</label><output id="o-scale">100%</output></div>
+    <input type="range" id="c-scale" min="60" max="140" value="100" aria-label="Focal motif scale"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-density">Density</label><output id="o-density">55%</output></div>
+    <input type="range" id="c-density" min="0" max="100" value="55" aria-label="Pattern and scatter density"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-stroke">Line weight</label><output id="o-stroke">1.5</output></div>
+    <input type="range" id="c-stroke" min="0.6" max="3" step="0.1" value="1.5" aria-label="Line weight"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-glow">Glow</label><output id="o-glow">40%</output></div>
+    <input type="range" id="c-glow" min="0" max="100" value="40" aria-label="Glow amount"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-grain">Grain</label><output id="o-grain">14%</output></div>
+    <input type="range" id="c-grain" min="0" max="100" value="14" aria-label="Grain amount"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-radius">Corner radius</label><output id="o-radius">26</output></div>
+    <input type="range" id="c-radius" min="0" max="72" value="26" aria-label="Panel corner radius"></div>
+
+  <div class="dock-switches">
+    <div class="switch-row"><span><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Micro-marks</span>
+      <button class="switch" id="t-marks" aria-pressed="true" aria-label="Toggle micro-marks and details"></button></div>
+    <div class="switch-row"><span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>Safe-area guides</span>
+      <button class="switch" id="t-guides" aria-pressed="false" aria-label="Toggle safe-area guides"></button></div>
+  </div>
+
+  <div class="dock-actions">
+    <button class="act" id="a-reset"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+    <button class="act" id="a-shuffle"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>Shuffle</button>
+    <button class="act" id="a-copy"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy SVG</button>
+    <button class="act solid" id="a-dl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>SVG</button>
+    <button class="act span2" id="a-png"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>Download PNG 2×</button>
+  </div>
+  <p class="dock-foot">No scripts, no animation, no external assets —<br>drop straight into the visual half of your hero.</p>
+</aside>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+/* ================= data ================= */
+const PRIMARY="#FFC000", A1="#C13608", A2="#D24C0E", A3="#DE681B",
+      TEXT="#111827", MUTED="#6B7280", FAINT="#9CA3AF", LINE="#E5E7EB", BG="#FFFFFF";
+const TOKENS=[["--primary",PRIMARY],["--accent1",A1],["--accent2",A2],["--accent3",A3],
+  ["--text",TEXT],["--muted",MUTED],["--faint",FAINT],["--line",LINE],["--bg",BG]];
+const META={
+  contact:{name:"Signal Desk",page:"Contact us",dot:PRIMARY,idx:1},
+  about:{name:"Maker’s Mark",page:"About us",dot:A3,idx:2},
+  home:{name:"Storefront",page:"Home",dot:A2,idx:3},
+  deals:{name:"Bazaar",page:"Shop / deals",dot:A1,idx:4},
+  campaign:{name:"Golden Hour",page:"Campaign",dot:A2,idx:5},
+  night:{name:"Night Market",page:"After dark",dot:TEXT,idx:6}
+};
+const IDS=Object.keys(META);
+const ASPECTS={"4:5":[1000,1250],"1:1":[1000,1000],"3:4":[900,1200],"16:10":[1400,875],"9:16":[810,1440]};
+const DEFAULTS={
+  contact:{aspect:"4:5",warmth:25,scale:100,density:55,stroke:1.5,glow:40,grain:14,radius:26,marks:true,guides:false,seed:11,view:"art",flip:false},
+  about:{aspect:"4:5",warmth:40,scale:100,density:50,stroke:1.5,glow:45,grain:16,radius:26,marks:true,guides:false,seed:23,view:"art",flip:false},
+  home:{aspect:"4:5",warmth:20,scale:100,density:55,stroke:1.5,glow:40,grain:12,radius:26,marks:true,guides:false,seed:37,view:"art",flip:false},
+  deals:{aspect:"4:5",warmth:15,scale:100,density:60,stroke:1.6,glow:30,grain:16,radius:26,marks:true,guides:false,seed:53,view:"art",flip:false},
+  campaign:{aspect:"4:5",warmth:30,scale:100,density:60,stroke:1.6,glow:60,grain:30,radius:26,marks:true,guides:false,seed:71,view:"art",flip:false},
+  night:{aspect:"4:5",warmth:25,scale:100,density:60,stroke:1.5,glow:70,grain:22,radius:26,marks:true,guides:false,seed:97,view:"art",flip:false}
+};
+const LS="promart-page-banners-v1";
+let state=JSON.parse(JSON.stringify(DEFAULTS));
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");
+  if(s)IDS.forEach(id=>{if(s[id])state[id]=Object.assign({},DEFAULTS[id],s[id]);});}catch(e){}
+let active="contact";
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const sections={};IDS.forEach(id=>sections[id]=document.getElementById(id));
+
+/* ================= utils ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function hx(h){h=h.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(a,b,t){const A=hx(a),B=hx(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("").toUpperCase();}
+function rgba(h,a){const[r,g,b]=hx(h);return`rgba(${r},${g},${b},${a})`;}
+const N=n=>+n.toFixed(1);
+const SANS=`font-family="Inter,'Segoe UI',system-ui,sans-serif"`;
+const SERIF=`font-family="Fraunces,Georgia,'Times New Roman',serif"`;
+const MONO=`font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace"`;
+function warm(st){const w=st.warmth/100;return{hot:mix(PRIMARY,A2,w*.85),deep:mix(A3,A1,w)};}
+const ICONS={
+  bag:'<path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+  tag:'<path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  box:'<path d="m12 2 9 5v10l-9 5-9-5V7l9-5z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+  pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  star:'<path d="m12 2 2.9 6.3 6.6.8-4.9 4.6 1.3 6.5L12 17l-5.9 3.2 1.3-6.5L2.5 9.1l6.6-.8L12 2z"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  mail:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  chat:'<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.4a8.3 8.3 0 0 1-1-4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/>',
+  heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'
+};
+function icon(name,x,y,size,color,weight,fill){
+  const sw=N(weight*24/size);
+  return `<g transform="translate(${N(x)},${N(y)}) scale(${N(size/24)})" fill="${fill||'none'}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</g>`;
+}
+function sparkle(x,y,r,fill,op){
+  const k=r*.32;
+  return `<path d="M${N(x)} ${N(y-r)} L${N(x+k)} ${N(y-k)} L${N(x+r)} ${N(y)} L${N(x+k)} ${N(y+k)} L${N(x)} ${N(y+r)} L${N(x-k)} ${N(y+k)} L${N(x-r)} ${N(y)} L${N(x-k)} ${N(y-k)} Z" fill="${fill}" opacity="${op}"/>`;
+}
+function plus(x,y,r,stroke,sw,op){
+  return `<path d="M${N(x)} ${N(y-r)}v${N(2*r)}M${N(x-r)} ${N(y)}h${N(2*r)}" stroke="${stroke}" stroke-width="${N(sw)}" stroke-linecap="round" opacity="${op}" fill="none"/>`;
+}
+/* ProMart logo lockup — drawn mark + wordmark + microtag */
+function logo(g,x,y,tag,dark){
+  const u=g.u, ink=dark?BG:TEXT, sub=dark?rgba(BG,.6):MUTED;
+  let s=`<rect x="${N(x)}" y="${N(y)}" width="${N(46*u)}" height="${N(46*u)}" rx="${N(13*u)}" fill="${PRIMARY}"/>`;
+  s+=icon('bag',x+10*u,y+10*u,26*u,TEXT,2.4*u);
+  s+=`<text x="${N(x+60*u)}" y="${N(y+27*u)}" ${SERIF} font-size="${N(27*u)}" font-weight="700" fill="${ink}">ProMart</text>`;
+  if(tag)s+=`<text x="${N(x+61*u)}" y="${N(y+43*u)}" ${SANS} font-size="${N(9.5*u)}" font-weight="700" letter-spacing="${N(2.6*u)}" fill="${sub}">${tag}</text>`;
+  return s;
+}
+/* icon + label pill chips, wrapping within maxW (u-space) */
+function chipRow(g,x,y,items,maxW,dark){
+  const u=g.u,sw=g.st.stroke*u,h=42*u,gap=12*u;
+  const card=dark?rgba(BG,.08):BG, line=dark?rgba(BG,.25):rgba(g.c.deep,.35),
+        ink=dark?BG:TEXT, ic=dark?PRIMARY:g.c.deep;
+  let cx=x,cy=y,out="";
+  items.forEach(([nm,label])=>{
+    const w=14*u+20*u+10*u+label.length*7.4*u+16*u;
+    if(cx+w>x+maxW){cx=x;cy+=h+gap;}
+    out+=`<rect x="${N(cx)}" y="${N(cy)}" width="${N(w)}" height="${N(h)}" rx="${N(h/2)}" fill="${card}" stroke="${line}" stroke-width="${N(sw*.9)}"/>`;
+    out+=icon(nm,cx+14*u,cy+11*u,20*u,ic,2*u);
+    out+=`<text x="${N(cx+44*u)}" y="${N(cy+27*u)}" ${SANS} font-size="${N(13.5*u)}" font-weight="600" fill="${ink}">${label}</text>`;
+    cx+=w+gap;
+  });
+  return out;
+}
+function regMarks(g,dark){
+  if(!g.st.marks)return"";
+  const{W,H,u,id}=g,m=58*u,col=dark?rgba(BG,.45):FAINT;
+  return plus(m,m,5*u,col,1.2*u,.9)+plus(W-m,H-m,5*u,col,1.2*u,.9)+
+  `<text x="${N(W-m)}" y="${N(H-m*0.5)}" text-anchor="end" ${MONO} font-size="${N(10*u)}" letter-spacing="${N(2.4*u)}" fill="${col}">PROMART · 0${META[id].idx}</text>`;
+}
+function titleBlock(g,x,y,kicker,line1,line2,sub,dark){
+  const u=g.u, ink=dark?BG:TEXT, kc=dark?PRIMARY:A1, sc=dark?rgba(BG,.72):MUTED;
+  let s=`<text x="${N(x)}" y="${N(y)}" ${SANS} font-size="${N(13*u)}" font-weight="800" letter-spacing="${N(4*u)}" fill="${kc}">${kicker}</text>`;
+  s+=`<text x="${N(x)}" y="${N(y+72*u)}" ${SERIF} font-size="${N(80*u)}" font-weight="650" fill="${ink}">${line1}</text>`;
+  let dy=72*u;
+  if(line2){dy+=76*u;s+=`<text x="${N(x)}" y="${N(y+dy)}" ${SERIF} font-size="${N(80*u)}" font-weight="650" font-style="italic" fill="${dark?PRIMARY:A1}">${line2}</text>`;}
+  if(sub)s+=`<text x="${N(x)}" y="${N(y+dy+44*u)}" ${SANS} font-size="${N(16.5*u)}" font-weight="500" fill="${sc}">${sub}</text>`;
+  return s;
+}
+
+/* ================= generators ================= */
+function genContact(g){
+  const{W,H,u,st,c,rng,ns}=g, Wu=W/u, Hu=H/u, m=88, sw=st.stroke*u, d=st.density/100, sc=st.scale/100;
+  const side=Wu>=1180, cf=Hu<1100&&!side?0.86:1;
+  const fx=side?Wu*.74:Wu*.58, fy=side?Hu*.44:Hu*.315, r=205*sc*cf;
+  let defs=`
+  <linearGradient id="${ns}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BG}"/><stop offset="1" stop-color="${mix(c.hot,BG,.9)}"/></linearGradient>
+  <radialGradient id="${ns}-w1" cx="10%" cy="4%" r="55%"><stop offset="0" stop-color="${mix(c.hot,BG,.84)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.84)}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${ns}-gl" cx="78%" cy="20%" r="50%"><stop offset="0" stop-color="${mix(c.hot,BG,.45)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.45)}" stop-opacity="0"/></radialGradient>
+  <pattern id="${ns}-dots" width="${N((46-20*d)*u)}" height="${N((46-20*d)*u)}" patternUnits="userSpaceOnUse"><circle cx="${N((23-10*d)*u)}" cy="${N((23-10*d)*u)}" r="${N(1.6*u)}" fill="${mix(FAINT,c.hot,.4)}"/></pattern>
+  <radialGradient id="${ns}-df"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#000"/><stop offset=".85" stop-color="#fff"/></radialGradient>
+  <mask id="${ns}-dm"><rect width="${W}" height="${H}" fill="url(#${ns}-df)"/></mask>
+  <filter id="${ns}-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="${N(9*u)}" stdDeviation="${N(12*u)}" flood-color="${A1}" flood-opacity=".22"/></filter>`;
+  let s=`<rect width="${W}" height="${H}" fill="url(#${ns}-w1)"/>
+  <rect width="${W}" height="${H}" fill="url(#${ns}-dots)" mask="url(#${ns}-dm)" opacity=".55"/>`;
+  const cx=fx*u, cy=fy*u, R=r*u;
+  [.55,.78,1.02,1.28].forEach((f,i)=>{
+    const dash=i===1?` stroke-dasharray="${N(9*u)} ${N(13*u)}"`:"";
+    s+=`<circle cx="${N(cx)}" cy="${N(cy)}" r="${N(R*f)}" fill="none" stroke="${i%2?c.hot:c.deep}" stroke-width="${N(sw*(1.25-i*.12))}" opacity="${N(.5-i*.09)}"${dash}/>`;
+  });
+  /* route + plane */
+  const px=cx+R*.82, py=cy-R*.86;
+  s+=`<path d="M${N(Wu*.7*u)} ${N((Hu-200)*u)} C ${N(Wu*.8*u)} ${N((Hu-330)*u)}, ${N(cx+R*.5)} ${N(cy+R*1.1)}, ${N(px)} ${N(py)}" fill="none" stroke="${c.hot}" stroke-width="${N(sw*1.1)}" stroke-linecap="round" stroke-dasharray="${N(2*u)} ${N(12*u)}" opacity=".6"/>
+  <circle cx="${N(Wu*.7*u)}" cy="${N((Hu-200)*u)}" r="${N(5.5*u)}" fill="${A1}"/>
+  <g transform="translate(${N(px)},${N(py)}) rotate(14)" filter="url(#${ns}-sh)">${icon('send',-21*u,-21*u,42*u,A1,2.5*u,mix(c.hot,BG,.75))}</g>`;
+  /* envelope card */
+  const cw=210*u*sc*cf, ch=160*u*sc*cf;
+  s+=`<g transform="translate(${N(cx-cw/2)},${N(cy-ch/2)}) rotate(-4 ${N(cw/2)} ${N(ch/2)})" filter="url(#${ns}-sh)">
+    <rect width="${N(cw)}" height="${N(ch)}" rx="${N(20*u)}" fill="${BG}" stroke="${rgba(c.deep,.35)}" stroke-width="${N(sw)}"/>
+    ${icon('mail',cw/2-56*u,ch/2-46*u,112*u,c.deep,2.8*u)}
+    <circle cx="${N(cw-12*u)}" cy="${N(12*u)}" r="${N(14*u)}" fill="${A1}"/>
+    <text x="${N(cw-12*u)}" y="${N(18*u)}" text-anchor="middle" ${SANS} font-size="${N(16*u)}" font-weight="800" fill="${BG}">1</text></g>`;
+  /* sparkle pluses */
+  const np=Math.max(3,Math.round(3+d*6));
+  for(let i=0;i<np;i++){
+    const x=(0.06+rng()*.88)*W, y=(0.06+rng()*.88)*H;
+    if(Math.hypot(x-cx,y-cy)<R*1.35)continue;
+    s+=plus(x,y,(5+rng()*5)*u,c.hot,sw,N(.3+rng()*.3));
+  }
+  s+=logo(g,m*u,64*u,"SUPPORT DESK",false);
+  const ty=side?Hu*.36:Hu*.60;
+  s+=titleBlock(g,m*u,ty*u,"WE’RE LISTENING · 24H REPLIES","Contact <tspan font-style='italic' fill='"+A1+"'>us.</tspan>",null,"Real humans, real answers — within one business day.",false);
+  s+=chipRow(g,m*u,(Hu-150)*u,[["mail","support@promart.shop"],["phone","+1 (555) 014-2026"],["pin","428 Market St"]],(side?Wu*.55:Wu-2*m)*u,false);
+  s+=`<rect width="${W}" height="${H}" fill="url(#${ns}-gl)" opacity="${N(st.glow/100*.7)}"/>`;
+  return{defs,markup:s+regMarks(g,false)};
+}
+
+function genAbout(g){
+  const{W,H,u,st,c,rng,ns}=g, Wu=W/u, Hu=H/u, m=88, sw=st.stroke*u, d=st.density/100, sc=st.scale/100;
+  const side=Wu>=1180, cf=Hu<1100&&!side?0.85:1;
+  const sx=(side?Wu*.68:Wu*.40)*u, sy=(side?Hu*.32:Hu*.27)*u, sr=165*sc*cf*u;
+  let defs=`
+  <linearGradient id="${ns}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BG}"/><stop offset=".6" stop-color="${mix(c.hot,BG,.94)}"/><stop offset="1" stop-color="${mix(A3,BG,.88)}"/></linearGradient>
+  <radialGradient id="${ns}-sun"><stop offset="0" stop-color="${mix(c.hot,BG,.3)}"/><stop offset=".55" stop-color="${mix(c.hot,BG,.68)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.68)}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${ns}-gl" cx="50%" cy="102%" r="60%"><stop offset="0" stop-color="${mix(c.hot,BG,.45)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.45)}" stop-opacity="0"/></radialGradient>
+  <filter id="${ns}-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="${N(7*u)}" stdDeviation="${N(9*u)}" flood-color="${A1}" flood-opacity=".2"/></filter>`;
+  let s=`<circle cx="${N(sx)}" cy="${N(sy)}" r="${N(sr*1.55)}" fill="url(#${ns}-sun)"/>
+  <circle cx="${N(sx)}" cy="${N(sy)}" r="${N(sr*.6)}" fill="${mix(c.hot,BG,.3)}" opacity=".6"/>
+  <circle cx="${N(sx)}" cy="${N(sy)}" r="${N(sr)}" fill="none" stroke="${c.deep}" stroke-width="${N(sw*1.15)}" opacity=".45"/>
+  <circle cx="${N(sx)}" cy="${N(sy)}" r="${N(sr*1.2)}" fill="none" stroke="${c.hot}" stroke-width="${N(sw)}" stroke-dasharray="${N(8*u)} ${N(12*u)}" opacity=".4"/>`;
+  const nm=Math.max(4,Math.round(4+d*8));
+  for(let i=0;i<nm;i++)s+=`<circle cx="${N((0.08+rng()*.84)*W)}" cy="${N((0.05+rng()*.3)*H)}" r="${N((2.5+rng()*3)*u)}" fill="${c.hot}" opacity="${N(.3+rng()*.3)}"/>`;
+  const nc=3+Math.round(d*3);
+  for(let i=0;i<nc;i++){
+    const y=Hu*(.42+.05*i)*u, a=(14+rng()*18)*u;
+    s+=`<path d="M${N(-30*u)} ${N(y)} C ${N(W*.25)} ${N(y-a)}, ${N(W*.5)} ${N(y+a)}, ${N(W*.72)} ${N(y-a*.4)} S ${N(W*.95)} ${N(y+a*.6)}, ${N(W+30*u)} ${N(y-a*.3)}" fill="none" stroke="${i%2?c.hot:c.deep}" stroke-width="${N(sw)}" opacity="${N(.35-i*.05)}"/>`;
+  }
+  const waves=[.30,.24,.18,.13], fills=[mix(c.hot,BG,.82),mix(A3,BG,.76),mix(A2,BG,.82),mix(A1,BG,.87)];
+  waves.forEach((hf,i)=>{
+    const h=H*hf, y0=h*.32, a=(18+rng()*22)*u;
+    s+=`<path d="M0 ${N(y0+a)} C ${N(W*.24)} ${N(y0-a)}, ${N(W*.48)} ${N(y0+a*1.2)}, ${N(W*.7)} ${N(y0)} S ${N(W*.94)} ${N(y0-a)}, ${W} ${N(y0+a*.5)} L${W} ${N(h)} L0 ${N(h)} Z" transform="translate(0,${N(H-h)})" fill="${fills[i]}"/>`;
+  });
+  /* timeline */
+  const tx=(Wu-104)*u, t0=Hu*.15*u, t1=Hu*(side?.56:.44)*u;
+  s+=`<line x1="${N(tx)}" y1="${N(t0)}" x2="${N(tx)}" y2="${N(t1)}" stroke="${rgba(c.deep,.5)}" stroke-width="${N(sw)}" stroke-dasharray="${N(6*u)} ${N(9*u)}"/>`;
+  ["2019","2021","2024","2026"].forEach((yr,i)=>{
+    const y=t0+(t1-t0)*i/3;
+    s+=`<circle cx="${N(tx)}" cy="${N(y)}" r="${N(6.5*u)}" fill="${PRIMARY}" stroke="${A1}" stroke-width="${N(sw*1.1)}"/>
+    <g filter="url(#${ns}-sh)"><rect x="${N(tx-82*u)}" y="${N(y-13*u)}" width="${N(64*u)}" height="${N(26*u)}" rx="${N(8*u)}" fill="${BG}" stroke="${rgba(c.deep,.3)}" stroke-width="${N(sw*.8)}"/></g>
+    <text x="${N(tx-50*u)}" y="${N(y+4.5*u)}" text-anchor="middle" ${MONO} font-size="${N(12.5*u)}" font-weight="700" fill="${TEXT}">${yr}</text>`;
+  });
+  s+=logo(g,m*u,64*u,"OUR STORY · EST. 2019",false);
+  const ty=side?Hu*.38:Hu*.565;
+  s+=titleBlock(g,m*u,ty*u,"SINCE 2019 · INDEPENDENT MAKERS","About <tspan font-style='italic' fill='"+A1+"'>us.</tspan>",null,"Built by people who love good markets.",false);
+  s+=`<text x="${N(m*u)}" y="${N((ty+160)*u)}" ${SANS} font-size="${N(13*u)}" font-weight="700" letter-spacing="${N(.6*u)}" fill="${A2}">12,400+ products · 98% happy customers · 4.9★</text>`;
+  s+=chipRow(g,m*u,(Hu-150)*u,[["star","Curated quality"],["heart","Fair prices"],["chat","Human support"]],(side?Wu*.55:Wu-2*m)*u,false);
+  s+=`<rect width="${W}" height="${H}" fill="url(#${ns}-gl)" opacity="${N(st.glow/100*.7)}"/>`;
+  return{defs,markup:s+regMarks(g,false)};
+}
+
+function genHome(g){
+  const{W,H,u,st,c,rng,ns}=g, Wu=W/u, Hu=H/u, m=88, sw=st.stroke*u, d=st.density/100, sc=st.scale/100;
+  const side=Wu>=1180, cf=Hu<1100&&!side?0.84:1;
+  const fw=470*sc*cf, fh=290*sc*cf, cx=(side?Wu*.72:Wu*.5), baseY=(side?Hu*.80:Hu*.535);
+  const fx=(cx-fw/2)*u, fy=(baseY-fh)*u, FW=fw*u, FH=fh*u;
+  let defs=`
+  <linearGradient id="${ns}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BG}"/><stop offset="1" stop-color="${mix(c.hot,BG,.9)}"/></linearGradient>
+  <radialGradient id="${ns}-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${mix(c.hot,BG,.4)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.4)}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${ns}-gl" cx="72%" cy="24%" r="52%"><stop offset="0" stop-color="${mix(c.hot,BG,.5)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.5)}" stop-opacity="0"/></radialGradient>
+  <pattern id="${ns}-plus" width="${N((70-24*d)*u)}" height="${N((70-24*d)*u)}" patternUnits="userSpaceOnUse"><path d="M${N((35-12*d)*u)} ${N((28-12*d)*u)}v${N(14*u)}M${N((28-12*d)*u)} ${N((35-12*d)*u)}h${N(14*u)}" stroke="${LINE}" stroke-width="${N(1.8*u)}" stroke-linecap="round"/></pattern>
+  <radialGradient id="${ns}-pf"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset=".88" stop-color="#fff"/></radialGradient>
+  <mask id="${ns}-pm"><rect width="${W}" height="${H}" fill="url(#${ns}-pf)"/></mask>
+  <filter id="${ns}-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="${N(10*u)}" stdDeviation="${N(13*u)}" flood-color="${A1}" flood-opacity=".22"/></filter>`;
+  let s=`<rect width="${W}" height="${H}" fill="url(#${ns}-plus)" mask="url(#${ns}-pm)" opacity=".8"/>
+  <circle cx="${N(cx*u)}" cy="${N((baseY-fh*.75)*u)}" r="${N(240*sc*cf*u)}" fill="url(#${ns}-sun)"/>`;
+  /* ground */
+  s+=`<line x1="${N((cx-fw*.72)*u)}" y1="${N(baseY*u)}" x2="${N((cx+fw*.72)*u)}" y2="${N(baseY*u)}" stroke="${rgba(TEXT,.7)}" stroke-width="${N(sw*1.2)}" stroke-linecap="round"/>`;
+  /* facade */
+  s+=`<g filter="url(#${ns}-sh)"><rect x="${N(fx)}" y="${N(fy)}" width="${N(FW)}" height="${N(FH)}" rx="${N(6*u)}" fill="${BG}" stroke="${rgba(TEXT,.8)}" stroke-width="${N(sw*1.3)}"/></g>`;
+  s+=`<text x="${N(cx*u)}" y="${N(fy+46*u*cf)}" text-anchor="middle" ${SERIF} font-size="${N(30*u*cf)}" font-weight="700" letter-spacing="${N(7*u)}" fill="${TEXT}">PROMART</text>`;
+  /* awning */
+  const aw=FW+36*u, ax=fx-18*u, ay=fy+64*u*cf, ah=42*u*cf, k=7, stw=aw/k;
+  let awn="";
+  for(let i=0;i<k;i++){
+    const x=ax+i*stw, col=i%2?BG:c.hot;
+    awn+=`<rect x="${N(x)}" y="${N(ay)}" width="${N(stw+1)}" height="${N(ah)}" fill="${col}" stroke="${rgba(TEXT,.35)}" stroke-width="${N(sw*.6)}"/>
+    <path d="M${N(x)} ${N(ay+ah)} A${N(stw/2)} ${N(stw/2)} 0 0 0 ${N(x+stw)} ${N(ay+ah)} Z" fill="${col}" stroke="${rgba(TEXT,.35)}" stroke-width="${N(sw*.6)}"/>`;
+  }
+  s+=`<g filter="url(#${ns}-sh)">${awn}</g>`;
+  /* windows with product icons */
+  const wy=ay+ah+34*u*cf, ww=104*u*cf, wh=92*u*cf;
+  const w1x=fx+34*u*cf, w2x=fx+34*u*cf+ww+26*u*cf;
+  [[w1x,'bag'],[w2x,'box']].forEach(([wx,nm])=>{
+    s+=`<rect x="${N(wx)}" y="${N(wy)}" width="${N(ww)}" height="${N(wh)}" rx="${N(10*u)}" fill="${mix(c.hot,BG,.92)}" stroke="${rgba(TEXT,.75)}" stroke-width="${N(sw*1.1)}"/>`;
+    s+=icon(nm,wx+ww/2-23*u*cf,wy+wh/2-23*u*cf,46*u*cf,c.deep,2.5*u);
+  });
+  /* arched door */
+  const dw=88*u*cf, dh=150*u*cf, dx=fx+FW-dw-36*u*cf, db=baseY*u;
+  s+=`<path d="M${N(dx)} ${N(db)} L${N(dx)} ${N(db-dh+dw/2)} A${N(dw/2)} ${N(dw/2)} 0 0 1 ${N(dx+dw)} ${N(db-dh+dw/2)} L${N(dx+dw)} ${N(db)} Z" fill="${mix(c.hot,BG,.85)}" stroke="${A1}" stroke-width="${N(sw*1.5)}"/>
+  <circle cx="${N(dx+dw-16*u*cf)}" cy="${N(db-dh*.45)}" r="${N(4.5*u)}" fill="${A1}"/>
+  <rect x="${N(dx-10*u)}" y="${N(db)}" width="${N(dw+20*u)}" height="${N(9*u)}" rx="${N(4*u)}" fill="${rgba(TEXT,.15)}"/>`;
+  /* OPEN sign */
+  const ox=w1x+ww/2, oy=ay+ah;
+  s+=`<line x1="${N(ox)}" y1="${N(oy)}" x2="${N(ox)}" y2="${N(oy+16*u)}" stroke="${rgba(TEXT,.6)}" stroke-width="${N(sw)}"/>
+  <g filter="url(#${ns}-sh)"><rect x="${N(ox-38*u)}" y="${N(oy+16*u)}" width="${N(76*u)}" height="${N(30*u)}" rx="${N(15*u)}" fill="${BG}" stroke="${A1}" stroke-width="${N(sw*1.2)}"/></g>
+  <text x="${N(ox)}" y="${N(oy+36*u)}" text-anchor="middle" ${SANS} font-size="${N(13*u)}" font-weight="800" letter-spacing="${N(2.5*u)}" fill="${A1}">OPEN</text>`;
+  const ns2=Math.max(3,Math.round(3+d*6));
+  for(let i=0;i<ns2;i++){
+    const x=(0.06+rng()*.88)*W, y=(0.06+rng()*.5)*H;
+    if(x>fx-40*u&&x<fx+FW+40*u&&y>fy-60*u)continue;
+    s+=sparkle(x,y,(6+rng()*7)*u,i%3?c.hot:A2,N(.35+rng()*.35));
+  }
+  s+=logo(g,m*u,64*u,"GOODS · MAKERS · DAILY",false);
+  const ty=side?Hu*.34:Hu*.635;
+  s+=titleBlock(g,m*u,ty*u,"WELCOME TO PROMART","Your everyday","market.","Curated goods from independent makers, delivered daily.",false);
+  s+=chipRow(g,m*u,(Hu-150)*u,[["box","Ships in 24h"],["tag","Maker-fair prices"],["star","4.9 rated"]],(side?Wu*.52:Wu-2*m)*u,false);
+  s+=`<rect width="${W}" height="${H}" fill="url(#${ns}-gl)" opacity="${N(st.glow/100*.6)}"/>`;
+  return{defs,markup:s+regMarks(g,false)};
+}
+
+function genDeals(g){
+  const{W,H,u,st,c,rng,ns}=g, Wu=W/u, Hu=H/u, sw=st.stroke*u, d=st.density/100, sc=st.scale/100;
+  const ah=Hu*.13*u, k=Math.max(6,Math.round(Wu/96)), stw=W/k;
+  let defs=`
+  <linearGradient id="${ns}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BG}"/><stop offset="1" stop-color="${mix(c.hot,BG,.92)}"/></linearGradient>
+  <radialGradient id="${ns}-w1" cx="100%" cy="4%" r="55%"><stop offset="0" stop-color="${mix(c.hot,BG,.82)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.82)}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${ns}-gl" cx="86%" cy="14%" r="48%"><stop offset="0" stop-color="${mix(c.hot,BG,.4)}"/><stop offset="1" stop-color="${mix(c.hot,BG,.4)}" stop-opacity="0"/></radialGradient>
+  <pattern id="${ns}-plus" width="${N((72-26*d)*u)}" height="${N((72-26*d)*u)}" patternUnits="userSpaceOnUse"><path d="M${N((36-13*d)*u)} ${N((29-13*d)*u)}v${N(14*u)}M${N((29-13*d)*u)} ${N((36-13*d)*u)}h${N(14*u)}" stroke="${LINE}" stroke-width="${N(1.8*u)}" stroke-linecap="round"/></pattern>
+  <radialGradient id="${ns}-pf"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#000"/><stop offset=".85" stop-color="#fff"/></radialGradient>
+  <mask id="${ns}-pm"><rect width="${W}" height="${H}" fill="url(#${ns}-pf)"/></mask>
+  <filter id="${ns}-sh" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="${N(9*u)}" stdDeviation="${N(12*u)}" flood-color="${A1}" flood-opacity=".24"/></filter>`;
+  let s=`<rect width="${W}" height="${H}" fill="url(#${ns}-w1)"/>
+  <rect width="${W}" height="${H}" fill="url(#${ns}-plus)" mask="url(#${ns}-pm)" opacity=".8"/>`;
+  let awn="";
+  for(let i=0;i<k;i++){
+    const x=i*stw, col=i%2?BG:c.hot;
+    awn+=`<rect x="${N(x)}" y="0" width="${N(stw+1)}" height="${N(ah)}" fill="${col}"/>
+    <path d="M${N(x)} ${N(ah)} A${N(stw/2)} ${N(stw/2)} 0 0 0 ${N(x+stw)} ${N(ah)} Z" fill="${col}"/>`;
+  }
+  s+=`<g filter="url(#${ns}-sh)">${awn}</g>`;
+  const tag=(x,y,rot,glyph)=>{
+    const tw=148*u*sc, th=90*u*sc, axp=x+tw*.1;
+    return `<path d="M${N(axp)} ${N(ah+stw*.4)} Q ${N(axp-13*u)} ${N((ah+stw*.4+y)/2)}, ${N(axp)} ${N(y)}" fill="none" stroke="${rgba(c.deep,.5)}" stroke-width="${N(sw)}"/>
+    <g transform="translate(${N(x)},${N(y)}) rotate(${rot})" filter="url(#${ns}-sh)">
+      <path d="M${N(tw*.22)} 0 H${N(tw-10*u)} a${N(10*u)} ${N(10*u)} 0 0 1 ${N(10*u)} ${N(10*u)} V${N(th-10*u)} a${N(10*u)} ${N(10*u)} 0 0 1 ${N(-10*u)} ${N(10*u)} H${N(tw*.22)} L0 ${N(th/2)} Z" fill="${mix(c.hot,BG,.85)}" stroke="${A2}" stroke-width="${N(sw*1.4)}" stroke-linejoin="round"/>
+      <circle cx="${N(tw*.24)}" cy="${N(th/2)}" r="${N(6.5*u)}" fill="none" stroke="${A2}" stroke-width="${N(sw*1.3)}"/>
+      <text x="${N(tw*.62)}" y="${N(th*.68)}" text-anchor="middle" ${SANS} font-size="${N(38*u*sc)}" font-weight="800" fill="${A1}">${glyph}</text></g>`;
+  };
+  s+=tag(Wu*.15*u,Hu*.30*u,-12,"$")+tag(Wu*.68*u,Hu*.24*u,9,"%");
+  const bx=Wu*.40*u, by=Hu*.585*u, br=145*sc*u;let pts="";
+  for(let i=0;i<24;i++){
+    const r=i%2?br*.82:br, a=i/24*Math.PI*2-Math.PI/2;
+    pts+=`${N(bx+r*Math.cos(a))},${N(by+r*Math.sin(a))} `;
+  }
+  s+=`<g filter="url(#${ns}-sh)"><polygon points="${pts.trim()}" fill="${PRIMARY}" stroke="${A1}" stroke-width="${N(sw*1.7)}" stroke-linejoin="round"/></g>
+  <text x="${N(bx)}" y="${N(by+14*u*sc)}" text-anchor="middle" ${SANS} font-size="${N(44*u*sc)}" font-weight="800" fill="${TEXT}">−30%</text>`;
+  const px=Wu*.09*u, py=Hu*.845*u;
+  s+=`<g filter="url(#${ns}-sh)"><rect x="${N(px)}" y="${N(py)}" width="${N(186*u)}" height="${N(42*u)}" rx="${N(21*u)}" fill="${BG}" stroke="${rgba(c.deep,.35)}" stroke-width="${N(sw)}"/></g>
+  ${icon('tag',px+14*u,py+11*u,20*u,A2,2*u)}
+  <text x="${N(px+108*u)}" y="${N(py+27*u)}" text-anchor="middle" ${SANS} font-size="${N(13.5*u)}" font-weight="800" letter-spacing="${N(2*u)}" fill="${TEXT}">FRESH DEALS</text>`;
+  const cs=1.3*u*sc, cx0=Wu*.64*u, cy0=Hu*.70*u;
+  s+=`<g transform="translate(${N(cx0)},${N(cy0)}) scale(${N(cs)})" stroke="${A1}" stroke-width="${N(1.7*u/cs*1.3)}" stroke-linejoin="round" filter="url(#${ns}-sh)">
+    <path d="M60 60 90 45 120 60 90 75 Z" fill="${mix(PRIMARY,BG,.55)}"/><path d="M60 60 60 95 90 110 90 75 Z" fill="${mix(A3,BG,.6)}"/><path d="M120 60 120 95 90 110 90 75 Z" fill="${mix(PRIMARY,BG,.75)}"/>
+    <path d="M120 90 150 75 180 90 150 105 Z" fill="${mix(PRIMARY,BG,.55)}"/><path d="M120 90 120 122 150 137 150 105 Z" fill="${mix(A2,BG,.7)}"/><path d="M180 90 180 122 150 137 150 105 Z" fill="${mix(PRIMARY,BG,.75)}"/>
+    <path d="M92 22 118 9 144 22 118 35 Z" fill="${mix(PRIMARY,BG,.35)}"/><path d="M92 22 92 50 118 63 118 35 Z" fill="${mix(A3,BG,.6)}"/><path d="M144 22 144 50 118 63 118 35 Z" fill="${mix(PRIMARY,BG,.55)}"/></g>`;
+  const nf=Math.max(5,Math.round(5+d*10)), conf=[A1,A2,A3,PRIMARY];
+  for(let i=0;i<nf;i++){
+    const x=(0.06+rng()*.88)*W, y=(0.2+rng()*.7)*H, col=conf[i%4], rot=N(rng()*90-45), t=rng();
+    if(Math.hypot(x-bx,y-by)<br*1.15)continue;
+    if(t<.4)s+=`<rect x="${N(x)}" y="${N(y)}" width="${N(12*u)}" height="${N(6*u)}" fill="${col}" opacity=".55" transform="rotate(${rot} ${N(x)} ${N(y)})"/>`;
+    else if(t<.7)s+=`<path d="M${N(x)} ${N(y-6*u)} L${N(x+6*u)} ${N(y+5*u)} L${N(x-6*u)} ${N(y+5*u)} Z" fill="${col}" opacity=".5" transform="rotate(${rot} ${N(x)} ${N(y)})"/>`;
+    else s+=`<circle cx="${N(x)}" cy="${N(y)}" r="${N(4.5*u)}" fill="${col}" opacity=".5"/>`;
+  }
+  s+=`<rect width="${W}" height="${H}" fill="url(#${ns}-gl)" opacity="${N(st.glow/100*.7)}"/>`;
+  return{defs,markup:s+regMarks(g,false)};
+}
+
+function genCampaign(g){
+  const{W,H,u,st,c,rng,ns}=g, Wu=W/u, Hu=H/u, sw=st.stroke*u, d=st.density/100, sc=st.scale/100;
+  const rx=Wu*.24*u, ry=Hu*.20*u, R=Math.max(W,H)*1.05;
+  const bgB=mix(A2,A1,.3+.5*st.warmth/100);
+  let defs=`
+  <linearGradient id="${ns}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.hot}"/><stop offset="1" stop-color="${bgB}"/></linearGradient>
+  <radialGradient id="${ns}-m1" cx="20%" cy="24%" r="58%"><stop offset="0" stop-color="${mix(PRIMARY,BG,.15)}"/><stop offset="1" stop-color="${PRIMARY}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${ns}-m2" cx="82%" cy="80%" r="62%"><stop offset="0" stop-color="${A2}"/><stop offset="1" stop-color="${A2}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${ns}-m3" cx="10%" cy="92%" r="55%"><stop offset="0" stop-color="${c.deep}"/><stop offset="1" stop-color="${A3}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${ns}-gl" cx="24%" cy="18%" r="46%"><stop offset="0" stop-color="${rgba(BG,.55)}"/><stop offset="1" stop-color="${rgba(BG,0)}"/></radialGradient>
+  <radialGradient id="${ns}-rf"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#888"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="${ns}-rm"><rect width="${W}" height="${H}" fill="url(#${ns}-rf)" transform="translate(${N(rx-W/2)},${N(ry-H/2)})"/></mask>
+  <filter id="${ns}-sh" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="${N(11*u)}" stdDeviation="${N(15*u)}" flood-color="#7A2604" flood-opacity=".35"/></filter>`;
+  let s=`<rect width="${W}" height="${H}" fill="url(#${ns}-m1)"/><rect width="${W}" height="${H}" fill="url(#${ns}-m2)"/><rect width="${W}" height="${H}" fill="url(#${ns}-m3)"/>`;
+  let rays="";const n=26;
+  for(let i=0;i<n;i+=2){
+    const a0=i/n*Math.PI*2, a1=a0+Math.PI/n*.62;
+    rays+=`<path d="M${N(rx)} ${N(ry)} L${N(rx+R*Math.cos(a0))} ${N(ry+R*Math.sin(a0))} A${N(R)} ${N(R)} 0 0 1 ${N(rx+R*Math.cos(a1))} ${N(ry+R*Math.sin(a1))} Z" fill="${rgba(BG,.55)}"/>`;
+  }
+  s+=`<g mask="url(#${ns}-rm)" opacity=".5">${rays}</g>`;
+  s+=`<circle cx="${N(rx)}" cy="${N(ry)}" r="${N(88*u*sc)}" fill="${mix(PRIMARY,BG,.6)}" opacity=".9"/>
+  <circle cx="${N(rx)}" cy="${N(ry)}" r="${N(120*u*sc)}" fill="none" stroke="${BG}" stroke-width="${N(sw*1.2)}" opacity=".6"/>
+  <circle cx="${N(rx)}" cy="${N(ry)}" r="${N(148*u*sc)}" fill="none" stroke="${BG}" stroke-width="${N(sw*.8)}" stroke-dasharray="${N(8*u)} ${N(12*u)}" opacity=".35"/>`;
+  s+=`<circle cx="${N(W*1.04)}" cy="${N(H*1.08)}" r="${N(Math.min(W,H)*.52*sc)}" fill="none" stroke="${BG}" stroke-width="${N(sw*1.3)}" opacity=".5"/>
+  <circle cx="${N(W*1.04)}" cy="${N(H*1.08)}" r="${N(Math.min(W,H)*.44*sc)}" fill="none" stroke="${BG}" stroke-width="${N(sw*.8)}" stroke-dasharray="${N(7*u)} ${N(11*u)}" opacity=".3"/>`;
+  const tiles=[["bag",.64,.34,-8,A1],["tag",.83,.52,6,A2],["box",.58,.68,-5,A3],["pct",.85,.80,9,A1],["star",.73,.12,3,A2]];
+  tiles.forEach(([nm,fx,fy,rot,col])=>{
+    const size=90*u*sc, x=W*fx-size/2, y=H*fy-size/2;
+    s+=`<g transform="translate(${N(x)},${N(y)}) rotate(${rot} ${N(size/2)} ${N(size/2)})" filter="url(#${ns}-sh)">
+      <rect width="${N(size)}" height="${N(size)}" rx="${N(19*u)}" fill="${BG}" stroke="${rgba(A1,.25)}" stroke-width="${N(sw)}"/>
+      ${icon(nm,size*.24,size*.24,size*.52,col,2.7*u)}</g>`;
+  });
+  const nsp=Math.max(5,Math.round(5+d*9));
+  for(let i=0;i<nsp;i++){
+    const x=(0.05+rng()*.9)*W, y=(0.05+rng()*.9)*H;
+    if(Math.hypot(x-rx,y-ry)<165*u)continue;
+    s+=sparkle(x,y,(7+rng()*9)*u,i%3===0?c.hot:BG,N(.35+rng()*.5));
+  }
+  const px=88*u, py=80*u;
+  s+=`<g filter="url(#${ns}-sh)"><rect x="${N(px)}" y="${N(py)}" width="${N(228*u)}" height="${N(44*u)}" rx="${N(22*u)}" fill="${rgba(BG,.94)}" stroke="${rgba(A1,.3)}" stroke-width="${N(sw)}"/></g>
+  ${sparkle(px+24*u,py+22*u,8*u,A1,1)}
+  <text x="${N(px+130*u)}" y="${N(py+28*u)}" text-anchor="middle" ${SANS} font-size="${N(13*u)}" font-weight="800" letter-spacing="${N(2.4*u)}" fill="${A1}">WINTER ’26 · LIVE</text>`;
+  s+=`<rect width="${W}" height="${H}" fill="url(#${ns}-gl)" opacity="${N(st.glow/100*.85)}"/>`;
+  return{defs,markup:s+regMarks(g,false)};
+}
+
+function genNight(g){
+  const{W,H,u,st,c,rng,ns}=g, Wu=W/u, Hu=H/u, m=88, sw=st.stroke*u, d=st.density/100, sc=st.scale/100;
+  const skyTop=mix(TEXT,A1,.16), skyMid=TEXT, skyBot=mix(TEXT,A2,.10);
+  const bulbWarm=mix(PRIMARY,A2,st.warmth/100*.6);
+  let defs=`
+  <linearGradient id="${ns}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${skyTop}"/><stop offset=".55" stop-color="${skyMid}"/><stop offset="1" stop-color="${skyBot}"/></linearGradient>
+  <radialGradient id="${ns}-bulb"><stop offset="0" stop-color="${rgba(bulbWarm,.85)}"/><stop offset=".4" stop-color="${rgba(bulbWarm,.3)}"/><stop offset="1" stop-color="${rgba(bulbWarm,0)}"/></radialGradient>
+  <radialGradient id="${ns}-moon"><stop offset="0" stop-color="${rgba(mix(PRIMARY,BG,.7),.5)}"/><stop offset="1" stop-color="${rgba(PRIMARY,0)}"/></radialGradient>
+  <mask id="${ns}-cres"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${N(Wu*.80*u)}" cy="${N(Hu*.135*u)}" r="${N(56*u*sc)}" fill="#000"/></mask>
+  <filter id="${ns}-sh" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="${N(8*u)}" stdDeviation="${N(11*u)}" flood-color="#000000" flood-opacity=".45"/></filter>`;
+  let s="";
+  /* stars */
+  const nst=Math.max(6,Math.round(6+d*14));
+  for(let i=0;i<nst;i++){
+    const x=(0.04+rng()*.92)*W, y=(0.04+rng()*.5)*H;
+    s+=sparkle(x,y,(3+rng()*5)*u,i%4===0?bulbWarm:BG,N(.25+rng()*.5));
+  }
+  /* moon */
+  const mx=Wu*.74*u, my=Hu*.16*u, mr=62*u*sc;
+  s+=`<circle cx="${N(mx)}" cy="${N(my)}" r="${N(mr*2.4)}" fill="url(#${ns}-moon)" opacity="${N(.4+st.glow/100*.6)}"/>
+  <circle cx="${N(mx)}" cy="${N(my)}" r="${N(mr)}" fill="${mix(PRIMARY,BG,.78)}" mask="url(#${ns}-cres)"/>
+  <circle cx="${N(mx)}" cy="${N(my)}" r="${N(mr*1.35)}" fill="none" stroke="${rgba(BG,.22)}" stroke-width="${N(sw*.8)}"/>`;
+  /* bulb strings */
+  const qp=(a,cq,b,t)=>{const v=1-t;return[v*v*a[0]+2*v*t*cq[0]+t*t*b[0],v*v*a[1]+2*v*t*cq[1]+t*t*b[1]];};
+  const strings=[
+    {a:[-20*u,Hu*.22*u],cq:[Wu*.5*u,Hu*.335*u],b:[(Wu+20)*u,Hu*.20*u]},
+    {a:[-20*u,Hu*.33*u],cq:[Wu*.5*u,Hu*.45*u],b:[(Wu+20)*u,Hu*.315*u]}
+  ];
+  const nb=Math.max(5,Math.round(5+d*6));
+  strings.forEach((sg,si)=>{
+    s+=`<path d="M${N(sg.a[0])} ${N(sg.a[1])} Q ${N(sg.cq[0])} ${N(sg.cq[1])}, ${N(sg.b[0])} ${N(sg.b[1])}" fill="none" stroke="${rgba(BG,.4)}" stroke-width="${N(sw*.9)}"/>`;
+    for(let i=1;i<=nb;i++){
+      const t=i/(nb+1),[bx,by]=qp(sg.a,sg.cq,sg.b,t);
+      const col=i%3===0?mix(bulbWarm,BG,.55):(i%3===1?bulbWarm:A3);
+      s+=`<line x1="${N(bx)}" y1="${N(by)}" x2="${N(bx)}" y2="${N(by+9*u)}" stroke="${rgba(BG,.55)}" stroke-width="${N(sw*.8)}"/>
+      <circle cx="${N(bx)}" cy="${N(by+16*u)}" r="${N(26*u)}" fill="url(#${ns}-bulb)" opacity="${N(st.glow/100)}"/>
+      <circle cx="${N(bx)}" cy="${N(by+16*u)}" r="${N(6.5*u)}" fill="${col}"/>`;
+    }
+  });
+  /* stalls */
+  const baseY=Hu*.865*u, stallFill=mix(TEXT,A1,.24), awnFill=mix(TEXT,A1,.36);
+  s+=`<line x1="${N(m*.6*u)}" y1="${N(baseY)}" x2="${N((Wu-m*.6)*u)}" y2="${N(baseY)}" stroke="${rgba(BG,.25)}" stroke-width="${N(sw)}"/>`;
+  const stalls=[[.07,.17,150],[.30,.16,128],[.52,.18,164],[.76,.16,138]];
+  stalls.forEach(([fx,fw2,hh],si)=>{
+    const x=Wu*fx*u, w=Wu*fw2*u, h=hh*u*sc, y=baseY-h;
+    s+=`<g filter="url(#${ns}-sh)"><rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(h)}" fill="${stallFill}"/></g>`;
+    const kk=4, ss=w/kk;
+    for(let i=0;i<kk;i++){
+      s+=`<rect x="${N(x+i*ss)}" y="${N(y-14*u)}" width="${N(ss+1)}" height="${N(14*u)}" fill="${awnFill}"/>
+      <path d="M${N(x+i*ss)} ${N(y)} A${N(ss/2)} ${N(ss/2)} 0 0 0 ${N(x+(i+1)*ss)} ${N(y)} Z" fill="${awnFill}"/>`;
+    }
+    const winGlow=N(.5+st.glow/100*.5);
+    s+=`<rect x="${N(x+w*.18)}" y="${N(y+h*.34)}" width="${N(17*u)}" height="${N(23*u)}" rx="${N(3*u)}" fill="${bulbWarm}" opacity="${winGlow}"/>
+    <rect x="${N(x+w*.58)}" y="${N(y+h*.34)}" width="${N(17*u)}" height="${N(23*u)}" rx="${N(3*u)}" fill="${bulbWarm}" opacity="${winGlow}"/>`;
+    if(si===2)s+=`<rect x="${N(x+w*.36)}" y="${N(baseY-46*u)}" width="${N(26*u)}" height="${N(46*u)}" rx="${N(4*u)}" fill="${mix(TEXT,A1,.1)}" stroke="${rgba(bulbWarm,.6)}" stroke-width="${N(sw*.8)}"/>`;
+  });
+  /* fireflies */
+  const nff=Math.max(3,Math.round(3+d*5));
+  for(let i=0;i<nff;i++){
+    const x=(0.08+rng()*.84)*W, y=Hu*(.6+rng()*.2)*u;
+    s+=`<circle cx="${N(x)}" cy="${N(y)}" r="${N(14*u)}" fill="url(#${ns}-bulb)" opacity="${N(st.glow/100*.8)}"/><circle cx="${N(x)}" cy="${N(y)}" r="${N(2.6*u)}" fill="${bulbWarm}"/>`;
+  }
+  /* copy */
+  const ty=Hu*.56;
+  s+=`<rect x="${N(m*u)}" y="${N((ty-30)*u)}" width="${N(238*u)}" height="${N(38*u)}" rx="${N(19*u)}" fill="none" stroke="${rgba(BG,.35)}" stroke-width="${N(sw)}"/>
+  <text x="${N((m+119)*u)}" y="${N((ty-5)*u)}" text-anchor="middle" ${SANS} font-size="${N(11.5*u)}" font-weight="800" letter-spacing="${N(3*u)}" fill="${BG}">PROMART · AFTER DARK</text>`;
+  s+=titleBlock(g,m*u,(ty+52)*u,"FRIDAYS · 6PM — 11PM","Night <tspan font-style='italic' fill='"+PRIMARY+"'>Market.</tspan>",null,"Late drops, warm lights, members-only prices.",true);
+  s+=logo(g,m*u,64*u,null,true);
+  return{defs,markup:s+regMarks(g,true)};
+}
+const GEN={contact:genContact,about:genAbout,home:genHome,deals:genDeals,campaign:genCampaign,night:genNight};
+
+/* ================= build + render ================= */
+function buildSVG(id,ns){
+  ns=ns||id;
+  const st=state[id],[W,H]=ASPECTS[st.aspect]||ASPECTS["4:5"],u=Math.min(W,H)/1000;
+  const c=warm(st),rng=mulberry32(st.seed|0);
+  const body=GEN[id]({W,H,u,st,c,rng,ns,id});
+  const R=N(st.radius*u), dark=id==="night";
+  const grainMatrix=dark
+    ?"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.5 0 0 0 0"
+    :"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 0";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ProMart ${META[id].name} banner — ${META[id].page}">
+<defs>
+<clipPath id="${ns}-clip"><rect width="${W}" height="${H}" rx="${R}"/></clipPath>
+<filter id="${ns}-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="${grainMatrix}"/></filter>
+${body.defs}
+</defs>
+<g clip-path="url(#${ns}-clip)">
+<rect width="${W}" height="${H}" fill="url(#${ns}-bg)"/>
+${body.markup}
+<rect width="${W}" height="${H}" filter="url(#${ns}-grain)" opacity="${N(st.grain/100*(dark?.3:.4))}"/>
+<rect x="0.5" y="0.5" width="${W-1}" height="${H-1}" rx="${R}" fill="none" stroke="${dark?rgba(BG,.14):rgba(TEXT,.08)}" stroke-width="1"/>
+</g>
+</svg>`;
+}
+const thumbEls={};
+function renderThumb(id){if(thumbEls[id])thumbEls[id].innerHTML=buildSVG(id,"th-"+id);}
+function render(id){
+  const sec=sections[id],st=state[id];
+  const art=sec.querySelector("[data-art-mount]"),slot=sec.querySelector("[data-ctx-slot]");
+  const box=`<div class="art-box" data-guides="${st.guides?'on':'off'}">${buildSVG(id)}<div class="guides" aria-hidden="true"><b>Safe area</b></div></div>`;
+  if(st.view==="ctx"){art.innerHTML="";slot.innerHTML=box;}
+  else{slot.innerHTML="";art.innerHTML=box;}
+  sec.dataset.view=st.view;
+  sec.querySelector("[data-ctx]").classList.toggle("flip",st.flip);
+  sec.querySelectorAll("[data-view-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.viewBtn===st.view)));
+  const[W,H]=ASPECTS[st.aspect];
+  sec.querySelector("[data-dims]").innerHTML=`<b>${W} × ${H}</b> viewBox · ${st.aspect} · static SVG`;
+  renderThumb(id);
+}
+function renderAll(){IDS.forEach(render);}
+
+/* ================= index ================= */
+const indexEl=$("#index");
+IDS.forEach(id=>{
+  const a=document.createElement("a");
+  a.className="thumb";a.href="#"+id;a.dataset.thumb=id;
+  a.setAttribute("aria-label","Jump to "+META[id].name);
+  a.innerHTML=`<div class="thumb-art"></div><div class="thumb-meta"><i>0${META[id].idx}</i><b>${META[id].name}</b><span>${META[id].page}</span></div>`;
+  a.addEventListener("click",()=>setActive(id));
+  indexEl.appendChild(a);
+  thumbEls[id]=a.querySelector(".thumb-art");
+});
+
+/* ================= dock ================= */
+const SLIDERS=["warmth","scale","density","stroke","glow","grain","radius"];
+const inputs={},outputs={};
+SLIDERS.forEach(k=>{
+  inputs[k]=document.getElementById("c-"+k);
+  outputs[k]=document.getElementById("o-"+k);
+  inputs[k].addEventListener("input",()=>{
+    state[active][k]=+inputs[k].value;
+    paintSlider(k);render(active);save();
+  });
+});
+function paintSlider(k){
+  const el=inputs[k],min=+el.min,max=+el.max,v=state[active][k];
+  el.value=v;
+  el.style.setProperty("--val",(((v-min)/(max-min))*100).toFixed(1)+"%");
+  outputs[k].textContent=(k==="stroke")?(+v).toFixed(1):(k==="radius"?Math.round(v):Math.round(v)+"%");
+}
+const switches={marks:$("#t-marks"),guides:$("#t-guides")};
+Object.keys(switches).forEach(k=>switches[k].addEventListener("click",()=>{
+  state[active][k]=!state[active][k];
+  switches[k].setAttribute("aria-pressed",String(state[active][k]));
+  render(active);save();
+}));
+function syncDock(){
+  SLIDERS.forEach(paintSlider);
+  $$("#seg-aspect button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.aspect===state[active].aspect)));
+  Object.keys(switches).forEach(k=>switches[k].setAttribute("aria-pressed",String(state[active][k])));
+  $("#active-name").textContent=META[active].name;
+  $("#active-dot").style.background=META[active].dot;
+  $$("nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===active));
+  $$(".thumb").forEach(t=>t.classList.toggle("active",t.dataset.thumb===active));
+}
+function setActive(id){if(!META[id])return;active=id;syncDock();}
+$$("#seg-aspect button").forEach(b=>b.addEventListener("click",()=>{
+  state[active].aspect=b.dataset.aspect;render(active);syncDock();save();
+  const[W,H]=ASPECTS[b.dataset.aspect];toast(`${META[active].name} recomposed to ${W}×${H}`);
+}));
+$("#a-reset").addEventListener("click",()=>{
+  const view=state[active].view,flip=state[active].flip;
+  state[active]=JSON.parse(JSON.stringify(DEFAULTS[active]));
+  state[active].view=view;state[active].flip=flip;
+  render(active);syncDock();save();toast(META[active].name+" reset to defaults");
+});
+$("#a-shuffle").addEventListener("click",()=>{
+  const r=(a,b)=>Math.round(a+Math.random()*(b-a));
+  Object.assign(state[active],{seed:r(1,99999),warmth:r(0,100),density:r(30,90),scale:r(85,120),glow:r(20,85)});
+  render(active);syncDock();save();toast("Shuffled "+META[active].name+" ✦");
+});
+$("#a-copy").addEventListener("click",()=>copySVG(active));
+$("#a-dl").addEventListener("click",()=>downloadSVG(active));
+$("#a-png").addEventListener("click",()=>downloadPNG(active));
+
+/* ================= view tabs / flip ================= */
+IDS.forEach(id=>{
+  const sec=sections[id];
+  sec.querySelectorAll("[data-view-btn]").forEach(b=>b.addEventListener("click",()=>{
+    state[id].view=b.dataset.viewBtn;render(id);save();
+    if(b.dataset.viewBtn==="ctx")toast("Split-hero preview — banner sits opposite your copy");
+  }));
+  sec.querySelector("[data-flip]").addEventListener("click",()=>{
+    state[id].flip=!state[id].flip;render(id);save();
+  });
+});
+$$("[data-mock]").forEach(b=>b.addEventListener("click",()=>toast(b.dataset.mock)));
+
+/* ================= export ================= */
+function svgFile(id){
+  const st=state[id],[W,H]=ASPECTS[st.aspect];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- ProMart page banner · ${META[id].name} (${META[id].page}) · ${W}×${H} · palette-locked
+     settings: aspect ${st.aspect} · warmth ${st.warmth}% · scale ${st.scale}% · density ${st.density}% · stroke ${st.stroke} · glow ${st.glow}% · grain ${st.grain}% · radius ${st.radius} · marks ${st.marks?"on":"off"} · seed ${st.seed}
+     usage: drop this SVG into the visual column of your split hero (img src, inline, or CSS background). No scripts, no animation, no external assets. -->
+${buildSVG(id)}`;
+}
+function copyText(txt,msg){
+  const done=()=>toast(msg);
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+  }else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement("textarea");
+  ta.value=txt;ta.style.cssText="position:fixed;opacity:0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done();}catch(e){toast("Copy failed — use Download instead");}
+  ta.remove();
+}
+function copySVG(id){copyText(svgFile(id),META[id].name+" SVG copied — static, standalone");}
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function downloadSVG(id){
+  downloadBlob(new Blob([svgFile(id)],{type:"image/svg+xml"}),"promart-banner-"+id+".svg");
+  toast("Downloading promart-banner-"+id+".svg");
+}
+function downloadPNG(id){
+  const st=state[id],[W,H]=ASPECTS[st.aspect];
+  const scale=Math.min(2,2800/Math.max(W,H));
+  const url=URL.createObjectURL(new Blob([buildSVG(id)],{type:"image/svg+xml"}));
+  const img=new Image();
+  toast("Rendering PNG at "+Math.round(W*scale)+"×"+Math.round(H*scale)+"…");
+  img.onload=()=>{
+    try{
+      const cv=document.createElement("canvas");
+      cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob(b=>{
+        if(!b){toast("PNG export failed in this browser — use SVG");return;}
+        downloadBlob(b,"promart-banner-"+id+"@2x.png");
+        toast("Downloading promart-banner-"+id+"@2x.png");
+      },"image/png");
+    }catch(e){URL.revokeObjectURL(url);toast("PNG export failed — use SVG instead");}
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);toast("PNG export failed — use SVG instead");};
+  img.src=url;
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>copySVG(b.dataset.copy)));
+$$("[data-dl]").forEach(b=>b.addEventListener("click",()=>downloadSVG(b.dataset.dl)));
+$$("[data-png]").forEach(b=>b.addEventListener("click",()=>downloadPNG(b.dataset.png)));
+$("#dl-all").addEventListener("click",()=>{
+  IDS.forEach((id,i)=>setTimeout(()=>downloadSVG(id),i*400));
+  toast("Downloading 6 SVGs — allow multiple downloads if prompted");
+});
+
+/* ================= palette chips ================= */
+const pal=$("#palette");
+TOKENS.forEach(([name,hex])=>{
+  const b=document.createElement("button");
+  b.className="chip";b.setAttribute("aria-label","Copy "+name+" "+hex);
+  b.innerHTML=`<span class="sw" style="background:${hex}"></span><span><b>${name}</b><br>${hex}</span>`;
+  b.addEventListener("click",()=>copyText(hex,name+" · "+hex+" copied"));
+  pal.appendChild(b);
+});
+$("#copy-tokens").addEventListener("click",()=>
+  copyText(":root{\n"+TOKENS.map(([n,h])=>`  ${n}: ${h};`).join("\n")+"\n}",":root tokens copied"));
+
+/* ================= scroll ================= */
+const header=$("#header"),progress=$("#progress");
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;
+    header.classList.toggle("scrolled",scrollY>8);
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.width=(max>0?(scrollY/max)*100:0)+"%";
+  });
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",onScroll);
+onScroll();
+const spy=new IntersectionObserver(es=>{
+  es.forEach(en=>{if(en.isIntersecting)setActive(en.target.id);});
+},{rootMargin:"-42% 0px -42% 0px"});
+IDS.forEach(id=>spy.observe(sections[id]));
+const revealer=new IntersectionObserver(es=>{
+  es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revealer.unobserve(en.target);}});
+},{threshold:.1});
+$$(".design").forEach(d=>revealer.observe(d));
+$$("nav a").forEach(a=>a.addEventListener("click",()=>setActive(a.dataset.nav)));
+
+/* ================= toasts ================= */
+const toasts=$("#toasts");
+function toast(msg){
+  const t=document.createElement("div");
+  t.className="toast";
+  t.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span></span>';
+  t.querySelector("span").textContent=msg;
+  toasts.appendChild(t);
+  while(toasts.children.length>3)toasts.firstChild.remove();
+  setTimeout(()=>{t.classList.add("bye");setTimeout(()=>t.remove(),320);},2600);
+}
+
+/* ================= init ================= */
+renderAll();syncDock();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("loaded")));
+})();
+</script>
+</body>
+</html>

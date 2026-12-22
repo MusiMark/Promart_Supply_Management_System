@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Customer;
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -27,7 +27,7 @@ class WishlistController extends Controller
                     'p.product_name',
                     'p.description',
                     'p.price',
-                    'p.stock_quatity',
+                    'p.stock_quantity',
                     'p.image_url',
                     'p.ratings',
                     'p.previews'
@@ -50,7 +50,7 @@ class WishlistController extends Controller
                         'p.product_name',
                         'p.description',
                         'p.price',
-                        'p.stock_quatity',
+                        'p.stock_quantity',
                         'p.image_url',
                         'p.ratings',
                         'p.previews'

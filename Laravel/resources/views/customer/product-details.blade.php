@@ -18,7 +18,8 @@
                 <li>
                     <div class="flex items-center">
                         <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
-                        <a href="/products/{{ $category }}" class="text-gray-600 hover:text-[#C13608] ml-1 md:ml-2">{{ $category }}</a>
+                        <a href="/products/{{ $category }}" class="text-gray-600 hover:text-[#C13608] ml-1 md:ml-2">{{
+                            $category }}</a>
                     </div>
                 </li>
                 @if($category == $sub_category)
@@ -32,7 +33,8 @@
                 <li>
                     <div class="flex items-center">
                         <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
-                        <a href="/products/{{ $category }}/{{ $sub_category }}" class="text-gray-600 hover:text-[#C13608] ml-1 md:ml-2">{{ $sub_category }}</a>
+                        <a href="/products/{{ $category }}/{{ $sub_category }}"
+                            class="text-gray-600 hover:text-[#C13608] ml-1 md:ml-2">{{ $sub_category }}</a>
                     </div>
                 </li>
                 <li aria-current="page">
@@ -52,12 +54,15 @@
             <!-- Product Gallery -->
             <div class="lg:pr-8">
                 <div class="gallery-main rounded-xl overflow-hidden mb-4">
-                    <img id="mainImage" src="{{ asset($productImages->first() ?? 'storage/logo/placeholder.avif') }}" alt="{{ $product->product_name }}" class="w-full h-auto rounded-xl" />
+                    <img id="mainImage" src="{{ asset($productImages->first() ?? 'storage/logo/placeholder.avif') }}"
+                        alt="{{ $product->product_name }}" class="w-full h-auto rounded-xl" />
                 </div>
                 <div class="grid grid-cols-4 gap-3 justify-items-center">
                     @foreach($productImages->skip(1) as $image)
-                    <div class="gallery-thumb rounded-lg overflow-hidden {{ $loop->first ? 'active' : '' }}" onclick="changeImage('{{ asset($image) }}')">
-                        <img src="{{ asset($image) }}" alt="Thumbnail {{ $loop->iteration }}" class="w-full h-24 object-cover" />
+                    <div class="gallery-thumb rounded-lg overflow-hidden {{ $loop->first ? 'active' : '' }}"
+                        onclick="changeImage('{{ asset($image) }}')">
+                        <img src="{{ asset($image) }}" alt="Thumbnail {{ $loop->iteration }}"
+                            class="w-full h-24 object-cover" />
                     </div>
                     @endforeach
                 </div>
@@ -69,15 +74,15 @@
                         <h1 class="text-3xl font-bold text-gray-800 mb-2">{{ $product->product_name }}</h1>
                         <div class="flex items-center mb-3">
                             <div class="flex text-yellow-400 mr-2">
-                                @for($i = 1; $i <= 5; $i++)
-                                    @if($i <= floor($product->ratings))
-                                        <i class="fas fa-star"></i>
-                                    @elseif($i == ceil($product->ratings) && ($product->ratings - floor($product->ratings)) > 0)
-                                        <i class="fas fa-star-half-alt"></i>
+                                @for($i = 1; $i <= 5; $i++) @if($i <=floor($product->ratings))
+                                    <i class="fas fa-star"></i>
+                                    @elseif($i == ceil($product->ratings) && ($product->ratings -
+                                    floor($product->ratings)) > 0)
+                                    <i class="fas fa-star-half-alt"></i>
                                     @else
-                                        <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
                                     @endif
-                                @endfor
+                                    @endfor
                             </div>
                             <span class="text-gray-600">({{ $product->previews }} Reviews)</span>
                             <span class="mx-3 text-gray-300">|</span>
@@ -95,17 +100,20 @@
                         @else
                         <button class="text-gray-400 hover:text-[#C13608]" type="submit" aria-label="Toggle wishlist">
                             <i class="far fa-heart text-2xl"></i>
-                        </button>   
+                        </button>
                         @endif
                     </form>
                 </div>
 
                 <div class="mb-6">
                     <div class="flex items-center mb-3">
-                        <span class="text-2xl font-bold text-[#C13608] mr-4">UGX {{ number_format($product->price, 1) }}</span>
+                        <span class="text-2xl font-bold text-[#C13608] mr-4">UGX {{ number_format($product->price, 1)
+                            }}</span>
                         {{-- @if($product->original_price > $product->price)
-                            <span class="text-lg text-gray-500 line-through">UGX {{ number_format($product->original_price, 0, ',', '.') }}</span>
-                            <span class="ml-4 px-2 py-1 bg-red-100 text-red-800 text-sm font-bold rounded">Save Rp {{ number_format($product->discount, 0, ',', '.') }}</span>
+                        <span class="text-lg text-gray-500 line-through">UGX {{ number_format($product->original_price,
+                            0, ',', '.') }}</span>
+                        <span class="ml-4 px-2 py-1 bg-red-100 text-red-800 text-sm font-bold rounded">Save Rp {{
+                            number_format($product->discount, 0, ',', '.') }}</span>
                         @endif --}}
                     </div>
                     <p class="text-gray-600 mb-4">{{ $product->description }}</p>
@@ -114,13 +122,16 @@
                 {{-- <div class="mb-6">
                     <h3 class="text-lg font-semibold text-gray-800 mb-3">Color Options</h3>
                     <div class="flex space-x-3">
-                        <div class="color-option w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center cursor-pointer hover:border-[#C13608] active-color" data-color="black" style="background-color: #1e293b;">
+                        <div class="color-option w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center cursor-pointer hover:border-[#C13608] active-color"
+                            data-color="black" style="background-color: #1e293b;">
                             <i class="fas fa-check text-white text-xs"></i>
                         </div>
-                        <div class="color-option w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center cursor-pointer hover:border-[#C13608]" data-color="silver" style="background-color: #e2e8f0;">
+                        <div class="color-option w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center cursor-pointer hover:border-[#C13608]"
+                            data-color="silver" style="background-color: #e2e8f0;">
                             <i class="fas fa-check text-gray-800 text-xs hidden"></i>
                         </div>
-                        <div class="color-option w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center cursor-pointer hover:border-[#C13608]" data-color="blue" style="background-color: #1d4ed8;">
+                        <div class="color-option w-10 h-10 rounded-full border-2 border-gray-300 flex items-center justify-center cursor-pointer hover:border-[#C13608]"
+                            data-color="blue" style="background-color: #1d4ed8;">
                             <i class="fas fa-check text-white text-xs hidden"></i>
                         </div>
                     </div>
@@ -129,79 +140,100 @@
                 <div class="mb-6">
                     <h3 class="text-lg font-semibold text-gray-800 mb-3">Storage Capacity</h3>
                     <div class="flex space-x-3">
-                        <button class="storage-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-[#C13608] bg-[#FFC000] border-[#C13608] text-[#C13608]" data-storage="256">256GB SSD</button>
-                        <button class="storage-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-[#C13608]" data-storage="512">512GB SSD</button>
-                        <button class="storage-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-[#C13608]" data-storage="1024">1TB SSD</button>
+                        <button
+                            class="storage-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-[#C13608] bg-[#FFC000] border-[#C13608] text-[#C13608]"
+                            data-storage="256">256GB SSD</button>
+                        <button
+                            class="storage-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-[#C13608]"
+                            data-storage="512">512GB SSD</button>
+                        <button
+                            class="storage-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-[#C13608]"
+                            data-storage="1024">1TB SSD</button>
                     </div>
                 </div> --}}
 
                 <div class="mb-8">
                     <div class="text-gray-600">
-                        Only <span class="font-bold text-[#C13608]">{{ $product->stock_quatity }} items</span> left!
+                        Only <span class="font-bold text-[#C13608]">{{ $product->stock_quantity }} items</span> left!
                     </div>
                 </div>
 
-                <div class="product-cart-controls flex flex-wrap sm:flex-row flex-col-reverse gap-3" data-product-id="{{ $product->id }}">
-                     @if (session()->has('cart') && isset(session('cart')[$product->id]))
-                     <!-- Add to Cart Button (initially hidden) -->
-                    <button class="add-to-cart flex-1 min-w-[200px] py-4 hidden bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
+                <div class="product-cart-controls flex flex-wrap sm:flex-row flex-col-reverse gap-3"
+                    data-product-id="{{ $product->id }}">
+                    @if (session()->has('cart') && isset(session('cart')[$product->id]))
+                    <!-- Add to Cart Button (initially hidden) -->
+                    <button
+                        class="add-to-cart flex-1 min-w-[200px] py-4 hidden bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
                         <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
                     </button>
-                    
+
                     <!-- Quantity Controls (initially visible) -->
                     <div class="added-quantity flex-1 w-full">
                         <div class="h-full flex items-center border border-gray-300 rounded-lg bg-white">
-                            <button class="h-full quantity-minus px-4 py-3 text-gray-600 rounded-lg hover:bg-gray-100 relative">
+                            <button
+                                class="h-full quantity-minus px-4 py-3 text-gray-600 rounded-lg hover:bg-gray-100 relative">
                                 <i class="fas fa-minus"></i>
-                                <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
+                                <span
+                                    class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
                                     <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
                                 </span>
                             </button>
-                            <input type="text" class="quantity-value w-full text-center border-0 focus:ring-0 text-lg outline-none" value="{{ session('cart')[$product->id]['quantity'] }}" readonly>
-                            <button class="h-full quantity-plus px-4 py-3 text-gray-600 rounded-lg hover:bg-gray-100 relative">
+                            <input type="text"
+                                class="quantity-value w-full text-center border-0 focus:ring-0 text-lg outline-none"
+                                value="{{ session('cart')[$product->id]['quantity'] }}" readonly>
+                            <button
+                                class="h-full quantity-plus px-4 py-3 text-gray-600 rounded-lg hover:bg-gray-100 relative">
                                 <i class="fas fa-plus"></i>
-                                <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
+                                <span
+                                    class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
                                     <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
                                 </span>
                             </button>
                         </div>
                     </div>
-                    
-                    <button class="flex-1 min-w-[200px] py-4 bg-[#C13608] hover:bg-[#D24C0E] text-white font-bold rounded-lg transition-colors">
+
+                    <button
+                        class="flex-1 min-w-[200px] py-4 bg-[#C13608] hover:bg-[#D24C0E] text-white font-bold rounded-lg transition-colors">
                         Buy Now
                     </button>
-                     @else
-                     
+                    @else
+
                     <!-- Add to Cart Button (initially visible) -->
-                    <button class="add-to-cart flex-1 min-w-[200px] py-4 bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
+                    <button
+                        class="add-to-cart flex-1 min-w-[200px] py-4 bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
                         <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
                     </button>
-                    
+
                     <!-- Quantity Controls (initially hidden) -->
                     <div class="added-quantity hidden flex-1 min-w-[200px]">
                         <div class="flex items-center justify-center h-full">
                             <div class="flex items-center border border-gray-300 rounded-lg bg-white">
                                 <button class="quantity-minus px-4 py-3 text-gray-600 hover:bg-gray-100 relative">
                                     <i class="fas fa-minus"></i>
-                                    <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
+                                    <span
+                                        class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
                                         <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
                                     </span>
                                 </button>
-                                <input type="text" class="quantity-value w-full text-center border-0 focus:ring-0 text-lg outline-none" value="1" readonly>
+                                <input type="text"
+                                    class="quantity-value w-full text-center border-0 focus:ring-0 text-lg outline-none"
+                                    value="1" readonly>
                                 <button class="quantity-plus px-4 py-3 text-gray-600 hover:bg-gray-100 relative">
                                     <i class="fas fa-plus"></i>
-                                    <span class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
+                                    <span
+                                        class="quantity-loader hidden absolute inset-0 flex items-center justify-center bg-white">
                                         <i class="fas fa-spinner fa-spin text-[#C13608]"></i>
                                     </span>
                                 </button>
                             </div>
                         </div>
                     </div>
-                    
-                    <button class="flex-1 min-w-[200px] py-4 bg-[#C13608] hover:bg-[#D24C0E] text-white font-bold rounded-lg transition-colors">
+
+                    <button
+                        class="flex-1 min-w-[200px] py-4 bg-[#C13608] hover:bg-[#D24C0E] text-white font-bold rounded-lg transition-colors">
                         Buy Now
                     </button>
-                    @endif 
+                    @endif
                 </div>
 
                 <!-- Product Highlights -->
@@ -231,9 +263,12 @@
         <!-- Product Details Tabs -->
         <div class="border-t border-gray-200 mt-4">
             <div class="flex border-b border-gray-200">
-                <button class="tab-btn active py-4 px-6 font-medium text-gray-800 border-b-2 border-[#C13608]" data-tab="description">Description</button>
-                <button class="tab-btn py-4 px-6 font-medium text-gray-600 hover:text-gray-800" data-tab="specifications">Specifications</button>
-                <button class="tab-btn py-4 px-6 font-medium text-gray-600 hover:text-gray-800" data-tab="reviews">Reviews ({{ $product->previews}})</button>
+                <button class="tab-btn active py-4 px-6 font-medium text-gray-800 border-b-2 border-[#C13608]"
+                    data-tab="description">Description</button>
+                <button class="tab-btn py-4 px-6 font-medium text-gray-600 hover:text-gray-800"
+                    data-tab="specifications">Specifications</button>
+                <button class="tab-btn py-4 px-6 font-medium text-gray-600 hover:text-gray-800"
+                    data-tab="reviews">Reviews ({{ $product->previews}})</button>
             </div>
 
             <div class="p-8">
@@ -242,14 +277,14 @@
                     {{-- <h2 class="text-2xl font-bold text-gray-800 mb-4">About this item</h2>
                     <div class="prose max-w-none text-gray-600">
                         <p>{{ $product['long_description'] }}</p>
-                        
+
                         <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Key Features</h3>
                         <ul class="list-disc pl-5 space-y-2">
                             @foreach($product['features'] as $feature)
                             <li>{{ $feature }}</li>
                             @endforeach
                         </ul>
-                        
+
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                             <div class="bg-[#f8f9fa] rounded-xl p-6">
                                 <div class="flex items-start mb-3">
@@ -258,7 +293,8 @@
                                     </div>
                                     <div>
                                         <h4 class="font-bold text-gray-800 mb-1">Free Shipping & Returns</h4>
-                                        <p class="text-gray-600">Free standard shipping on all orders. 30-day return policy.</p>
+                                        <p class="text-gray-600">Free standard shipping on all orders. 30-day return
+                                            policy.</p>
                                     </div>
                                 </div>
                             </div>
@@ -277,7 +313,7 @@
                     </div> --}}
                     <h2 class="text-2xl font-bold text-gray-800 mb-4">Description Tab coming soon</h2>
                 </div>
-                
+
                 <!-- Specifications Tab -->
                 <div id="specificationsTab" class="tab-content hidden">
                     {{-- <h2 class="text-2xl font-bold text-gray-800 mb-4">Technical Specifications</h2>
@@ -291,7 +327,7 @@
                     </div> --}}
                     <h2 class="text-2xl font-bold text-gray-800 mb-4">Specifications Tab coming soon</h2>
                 </div>
-                
+
                 <!-- Reviews Tab -->
                 <div id="reviewsTab" class="tab-content hidden">
                     {{-- <h2 class="text-2xl font-bold text-gray-800 mb-4">Customer Reviews</h2>
@@ -308,7 +344,8 @@
                                 <span class="font-semibold">Excellent product!</span>
                             </div>
                             <p class="text-gray-600 mb-2">By John D. on August 12, 2025</p>
-                            <p class="text-gray-700">This laptop exceeded all my expectations. The performance is phenomenal and battery lasts all day!</p>
+                            <p class="text-gray-700">This laptop exceeded all my expectations. The performance is
+                                phenomenal and battery lasts all day!</p>
                         </div>
                     </div> --}}
                     <h2 class="text-2xl font-bold text-gray-800 mb-4">Reviews Tab coming soon</h2>
@@ -322,22 +359,26 @@
         <h2 class="text-2xl font-bold text-gray-800 mb-6">You May Also Like</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @forelse ($relatedProducts as $item)
-                <a class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300" href="{{ route('products.show', ['category' => $item->category_id,
-                'sub_category' => $item->subcategory_id,'product_id' => $item->id,]) }}">
+            <a class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                href="{{ route('products.show', ['category' => $item->subCategory->category_id,
+                'sub_category' => $item->subcategory_id,'product' => $item->id,]) }}">
 
-                    <div class="relative">
-                        <img class="w-full h-56 object-cover" src="{{ asset($item->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $item->product_name }}">
-                    </div>
+                <div class="relative">
+                    <img class="w-full h-56 object-cover"
+                        src="{{ asset($item->image_url ?? 'storage/logo/placeholder.avif') }}"
+                        alt="{{ $item->product_name }}">
+                </div>
 
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ $item->product_name }}</h3>
-                        <div class="flex justify-between items-center">
-                            <span class="text-base font-semibold text-[#C13608]">UGX {{ number_format($item->price, 1) }}</span>
-                        </div>
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ $item->product_name }}</h3>
+                    <div class="flex justify-between items-center">
+                        <span class="text-base font-semibold text-[#C13608]">UGX {{ number_format($item->price, 1)
+                            }}</span>
                     </div>
-                </a>
+                </div>
+            </a>
             @empty
-                <h3 class="text-lg font-light text-gray-800 mb-1">No related products found.</h3>
+            <h3 class="text-lg font-light text-gray-800 mb-1">No related products found.</h3>
             @endforelse
         </div>
     </div>
@@ -493,7 +534,7 @@
                         quantityControls.classList.remove('hidden');
                     }
                     
-                    updateCartCount();
+                    window.updateCartCount();
                     triggerCartAnimation();
 
                     //Notification
@@ -544,7 +585,7 @@
             const productId = container.getAttribute('data-product-id');
             const quantityInput = button.parentElement.querySelector('.quantity-value');
             let quantity = parseInt(quantityInput.value);
-            const max = {{ $product->stock_quatity }};
+            const max = {{ $product->stock_quantity }};
             
             if (quantity < max) {
                 quantity++;
@@ -685,7 +726,7 @@
                             quantityControls.classList.add('hidden');
                         }
                     
-                        updateCartCount();
+                        window.updateCartCount();
                         triggerCartAnimation();
 
                         //Notification

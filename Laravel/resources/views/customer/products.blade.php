@@ -69,7 +69,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         @foreach($products as $product)
         <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-            <a href="{{ route('products.show', ['category' => $product->category_id,'sub_category' => $product->subcategory_id,'product_id' => $product->id]) }}">
+            <a href="{{ route('products.show', ['category' => $product->subCategory->category_id,'sub_category' => $product->subcategory_id,'product_id' => $product->id]) }}">
             {{-- Image and badges --}}
             <div class="relative">
                 <img src="{{ asset($product->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $product->product_name }}" class="w-full h-56 object-cover" />
@@ -156,7 +156,20 @@
     </div>
 
     {{-- Pagination --}}
-    @if($totalPages > 1)
+    @if($products->hasPages())
+    @php
+        $currentPage = $products->currentPage();
+        $totalPages  = $products->lastPage();
+        $startPage   = max(1, $currentPage - 2);
+        $endPage     = min($totalPages, $currentPage + 2);
+
+        if ($currentPage <= 2) {
+            $endPage = min(5, $totalPages);
+        }
+        if ($currentPage >= $totalPages - 1) {
+            $startPage = max(1, $totalPages - 4);
+        }
+    @endphp
     <div class="mt-12 flex justify-center">
         <nav class="flex items-center space-x-1">
             {{-- Previous --}}
@@ -249,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(data => {
                 if (data.success) {
                     // Update UI
-                    updateCartCount();
+                    window.updateCartCount();
                     triggerCartAnimation();
                     
                     qtyDiv.classList.remove('hidden');
@@ -409,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                updateCartCount();
+                window.updateCartCount();
                 triggerCartAnimation();
                 
                 // Show Add button, hide controls

@@ -11,7 +11,7 @@ RUN a2enmod rewrite
 # 3. Install system dependencies, PHP extensions, AND Node.js 20
 RUN apt-get update && apt-get install -y \
     git curl unzip libpq-dev libonig-dev libzip-dev zip sqlite3 libsqlite3-dev \
-    && curl -fsSL https://nodesource.com | bash - \
+    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y nodejs \
     && docker-php-ext-install pdo pdo_mysql pdo_sqlite mbstring zip \
     && rm -rf /var/lib/apt/lists/*

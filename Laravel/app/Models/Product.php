@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -21,7 +23,10 @@ class Product extends Model
         'product_name',	
         'description',	
         'price',	
-        'stock_quatity',
+        'stock_quantity',
+        'image_url',
+        'ratings',
+        'previews',
     ];
 
     /**
@@ -41,7 +46,21 @@ class Product extends Model
     protected function casts(): array
     {
         return [
-            
+            'subcategory_id' => 'integer',
+            'price' => 'decimal:2',
+            'stock_quantity' => 'integer',
+            'ratings' => 'decimal:1',
+            'previews' => 'integer',
         ];
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(ProductImage::class, 'product_id');
+    }
+
+    public function subCategory() : BelongsTo 
+    {
+        return $this->belongsTo(SubCategory::class, 'subcategory_id');
     }
 }

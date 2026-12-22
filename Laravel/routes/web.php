@@ -2,12 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\WishlistController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\OrderController;
-
+use App\Http\Controllers\Customer\ProductController;
+use App\Http\Controllers\Customer\CartController;
+use App\Http\Controllers\Customer\WishlistController;
+use App\Http\Controllers\Customer\ProfileController;
+use App\Http\Controllers\Customer\OrderController;
+use App\Http\Controllers\Customer\PageController;
 
 //Login
 Route::get('/login', [LoginController::class , 'index' ] )->name('login');
@@ -18,10 +18,20 @@ Route::post('/login', [LoginController::class , 'authenticate' ] );
 // Handle logout
 Route::post('/logout', [LoginController::class , 'logout' ] )->name('logout');
 
+/* ============================================================
+                    ADIM INTERFACE
+============================================================ */
 
-/*
-* Customer Interface
-*/
+Route::prefix('admin')->name('admin')->group(function () {
+    Route::get('/', function () {
+        return view('admin.dashboard');
+    })->name('');
+});
+
+
+/* ============================================================
+                    CUSTOMER INTERFACE
+============================================================ */
 
 //Home Page
 Route::get('/', function () {
@@ -33,14 +43,13 @@ Route::get('/register', [LoginController::class , 'registerView' ])->name('regis
 Route::post('/register', [LoginController::class , 'registerUser' ]);
 
 //Products Page
-Route::get('/products/{category}/{sub_category}', [ProductController::class, 'index']);
-Route::get('/products/{category}', [ProductController::class, 'index2']);
-Route::get('/products/{category}/{sub_category}/{product_id}', [ProductController::class, 'productDetails'])->name('products.show');
+Route::get('/products/{category:category}/{sub_category:sub_category}', [ProductController::class, 'index']);
+Route::get('/products/{category:category}', [ProductController::class, 'index2']);
+Route::get('/products/{category}/{sub_category}/{product}', [ProductController::class, 'productDetails'])->name('products.show');
 
 //Search
 Route::get('/search', [ProductController::class, 'search'])->name('products.search');
 Route::get('/autocomplete', [ProductController::class, 'autocomplete'])->name('products.autocomplete');
-
 
 //Cart Page
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
@@ -111,10 +120,31 @@ Route::prefix('profile')->name('profile')->middleware('auth')->controller(Profil
 
 Route::get('/notifications', [ProfileController::class, 'notificationsInboxView'])
     ->middleware('auth')
-    ->name('notifications');
+    ->name('notifications')
+;
 
 //Wishlist
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
 Route::post('/wishlist/{productId}', [WishlistController::class, 'toggle'])
     ->whereNumber('productId')
-    ->name('wishlist.toggle');
+    ->name('wishlist.toggle')
+;
+
+/* ============================================================
+                    VENDOR INTERFACE
+============================================================ */
+Route::prefix('vendor')->name('vendor')->group(function () {
+    Route::get('/', function () {
+        return view('vendor.index');
+    })->name('');
+});
+
+/* ============================================================
+                    SHARED PAGES
+============================================================ */
+// About Us
+Route::get('/about-us', [PageController::class, 'aboutView'])->name('aboutus');
+
+// Contact Us
+Route::get('/contact-us', [PageController::class, 'contactView'])->name('contactus');
+
