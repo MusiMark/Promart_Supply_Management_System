@@ -1,4 +1,4 @@
-@extends('layouts.nav')
+@extends('layouts.customer-nav')
 
 @section('content')
 <!-- Enhanced Hero Carousel -->
@@ -299,5 +299,5 @@
         
         // Update countdown every second
         setInterval(updateCountdown, 1000);
-</script>        
+</script>
 @endsection

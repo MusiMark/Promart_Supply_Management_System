@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Admin Console | ProMart</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+        <style>
+            :root {
+                --ink: #17202e;
+                --muted: #758094;
+                --line: #e7eaf0;
+                --bg: #f5f7fa;
+                --white: #fff;
+                --gold: #ffc000;
+                --red: #c13608;
+                --green: #138a62;
+                --blue: #4668da;
+                --shadow: 0 12px 35px rgba(27, 39, 58, 0.06);
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font:
+                    14px "DM Sans",
+                    sans-serif;
+            }
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit;
+            }
+            button,
+            a {
+                cursor: pointer;
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .shell {
+                min-height: 100vh;
+            }
+            .sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: 250px;
+                background: #17202e;
+                color: #dbe1eb;
+                padding: 24px 16px;
+                display: flex;
+                flex-direction: column;
+                z-index: 5;
+            }
+            .brand {
+                font:
+                    800 22px Manrope,
+                    sans-serif;
+                color: #fff;
+                padding: 0 12px 28px;
+            }
+            .brand b {
+                color: var(--gold);
+            }
+            .section-label {
+                color: #8490a2;
+                text-transform: uppercase;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 1.2px;
+                padding: 12px 12px 8px;
+            }
+            .nav {
+                display: grid;
+                gap: 4px;
+            }
+            .nav a {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                padding: 11px 12px;
+                border-radius: 9px;
+                color: #c5ccda;
+                font-weight: 500;
+            }
+            .nav a i {
+                width: 18px;
+                text-align: center;
+            }
+            .nav a:hover,
+            .nav a.active {
+                background: #293546;
+                color: #fff;
+            }
+            .nav a.active {
+                box-shadow: inset 3px 0 var(--gold);
+            }
+            .nav .badge {
+                margin-left: auto;
+                background: #bb4b2d;
+                color: white;
+                border-radius: 20px;
+                padding: 2px 7px;
+                font-size: 10px;
+            }
+            .sidebar-bottom {
+                margin-top: auto;
+                border-top: 1px solid #344050;
+                padding-top: 16px;
+            }
+            .admin-card {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                padding: 10px 12px;
+            }
+            .avatar {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: #ffedb3;
+                color: #4d3b00;
+                font-weight: 700;
+            }
+            .admin-card small {
+                display: block;
+                color: #9aa5b7;
+                margin-top: 3px;
+            }
+            .main {
+                margin-left: 250px;
+                min-height: 100vh;
+            }
+            .topbar {
+                height: 72px;
+                background: #fff;
+                border-bottom: 1px solid var(--line);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 34px;
+                position: sticky;
+                top: 0;
+                z-index: 4;
+            }
+            .crumb {
+                color: var(--muted);
+                font-size: 13px;
+            }
+            .top-actions {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+            }
+            .icon-btn {
+                border: 0;
+                background: transparent;
+                color: #657185;
+                font-size: 17px;
+                position: relative;
+            }
+            .dot {
+                position: absolute;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #df5839;
+                right: -2px;
+                top: -2px;
+            }
+            .content {
+                max-width: 1450px;
+                margin: auto;
+                padding: 30px 34px 50px;
+            }
+            .page-head {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+            .page-head h1 {
+                font:
+                    800 25px Manrope,
+                    sans-serif;
+                margin: 0 0 6px;
+            }
+            .page-head p {
+                margin: 0;
+                color: var(--muted);
+            }
+            .button {
+                border: 0;
+                border-radius: 8px;
+                padding: 10px 15px;
+                font-weight: 700;
+                background: var(--gold);
+                color: #322700;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .button.dark {
+                background: var(--ink);
+                color: #fff;
+            }
+            .button.outline {
+                background: #fff;
+                border: 1px solid var(--line);
+                color: var(--ink);
+            }
+            .button.danger {
+                background: #fff0ed;
+                color: #b8381b;
+            }
+            .button.success {
+                background: #e8f7f1;
+                color: #147554;
+            }
+            .button.small {
+                font-size: 12px;
+                padding: 7px 10px;
+            }
+            .button:hover {
+                filter: brightness(0.97);
+            }
+            .grid {
+                display: grid;
+                gap: 16px;
+            }
+            .stats {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                margin-bottom: 20px;
+            }
+            .card {
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                box-shadow: var(--shadow);
+            }
+            .stat {
+                padding: 18px 20px;
+            }
+            .stat-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                color: var(--muted);
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .stat-icon {
+                width: 36px;
+                height: 36px;
+                display: grid;
+                place-items: center;
+                background: #fff5d5;
+                color: #a87900;
+                border-radius: 10px;
+                font-size: 15px;
+            }
+            .stat strong {
+                font:
+                    800 25px Manrope,
+                    sans-serif;
+                display: block;
+                margin: 11px 0 4px;
+            }
+            .trend {
+                font-size: 11px;
+                color: var(--green);
+            }
+            .trend.down {
+                color: #c84b31;
+            }
+            .panel {
+                padding: 20px;
+            }
+            .panel-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+            .panel-head h2 {
+                margin: 0;
+                font:
+                    700 15px Manrope,
+                    sans-serif;
+            }
+            .panel-head small {
+                color: var(--muted);
+            }
+            .two-col {
+                grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.9fr);
+            }
+            .table-wrap {
+                overflow: auto;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+                white-space: nowrap;
+            }
+            .table th {
+                text-align: left;
+                color: #8791a1;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.65px;
+                padding: 11px 12px;
+                border-bottom: 1px solid var(--line);
+            }
+            .table td {
+                padding: 13px 12px;
+                border-bottom: 1px solid #eef0f4;
+                font-size: 12px;
+            }
+            .table tr:last-child td {
+                border-bottom: 0;
+            }
+            .person {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+            }
+            .mini-avatar {
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                display: grid;
+                place-items: center;
+                background: #eef2f8;
+                color: #52617a;
+                font-weight: 700;
+            }
+            .subtext {
+                display: block;
+                color: var(--muted);
+                font-size: 11px;
+                margin-top: 3px;
+            }
+            .pill {
+                display: inline-flex;
+                border-radius: 30px;
+                padding: 5px 9px;
+                font-size: 10px;
+                font-weight: 700;
+                background: #eff2f7;
+                color: #667085;
+            }
+            .pill.green {
+                background: #e8f7f1;
+                color: #137b58;
+            }
+            .pill.orange {
+                background: #fff4dc;
+                color: #a36c00;
+            }
+            .pill.red {
+                background: #fff0ed;
+                color: #bc4124;
+            }
+            .pill.blue {
+                background: #edf1ff;
+                color: #4d61bb;
+            }
+            .toolbar {
+                display: flex;
+                gap: 9px;
+                align-items: center;
+                flex-wrap: wrap;
+                margin-bottom: 15px;
+            }
+            .search {
+                height: 38px;
+                min-width: 220px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                padding: 0 12px;
+                outline: none;
+            }
+            .search:focus,
+            select:focus,
+            input:focus,
+            textarea:focus {
+                border-color: #e4b326;
+                box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.13);
+                outline: 0;
+            }
+            .select {
+                height: 38px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: #fff;
+                padding: 0 10px;
+                color: #465267;
+            }
+            .actions {
+                display: flex;
+                gap: 6px;
+                align-items: center;
+            }
+            .link-btn {
+                border: 0;
+                background: transparent;
+                color: #59667b;
+                font-size: 13px;
+                padding: 5px;
+            }
+            .link-btn:hover {
+                color: var(--red);
+            }
+            .bars {
+                height: 190px;
+                display: flex;
+                align-items: end;
+                justify-content: space-around;
+                border-bottom: 1px solid var(--line);
+                padding: 10px 4px 0;
+                gap: 10px;
+            }
+            .bar-group {
+                height: 100%;
+                display: flex;
+                flex: 1;
+                align-items: end;
+                justify-content: center;
+                gap: 5px;
+                position: relative;
+            }
+            .bar {
+                width: 22px;
+                border-radius: 5px 5px 0 0;
+                background: #ffcf42;
+            }
+            .bar.secondary {
+                background: #dce4f7;
+            }
+            .month {
+                position: absolute;
+                bottom: -23px;
+                color: var(--muted);
+                font-size: 10px;
+            }
+            .legend {
+                display: flex;
+                gap: 15px;
+                margin-top: 28px;
+                color: var(--muted);
+                font-size: 11px;
+            }
+            .legend i {
+                color: #ffcf42;
+                margin-right: 5px;
+            }
+            .legend .blue {
+                color: #dce4f7;
+            }
+            .list {
+                display: grid;
+                gap: 13px;
+            }
+            .list-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            .list-row strong {
+                font-size: 12px;
+            }
+            .list-row small {
+                color: var(--muted);
+                display: block;
+                margin-top: 3px;
+            }
+            .progress {
+                height: 6px;
+                background: #edf0f5;
+                border-radius: 5px;
+                margin-top: 8px;
+                overflow: hidden;
+            }
+            .progress span {
+                height: 100%;
+                display: block;
+                background: var(--gold);
+                border-radius: 5px;
+            }
+            .form-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .field {
+                display: grid;
+                gap: 6px;
+            }
+            .field.full {
+                grid-column: 1/-1;
+            }
+            .field label {
+                font-size: 12px;
+                font-weight: 700;
+            }
+            .field input,
+            .field select,
+            .field textarea {
+                width: 100%;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                padding: 10px 11px;
+                background: white;
+            }
+            .field textarea {
+                min-height: 90px;
+                resize: vertical;
+            }
+            .notice {
+                padding: 14px;
+                border: 1px solid #f1dfab;
+                background: #fff9e8;
+                border-radius: 9px;
+                color: #765c17;
+                font-size: 12px;
+                margin-bottom: 15px;
+            }
+            .empty {
+                padding: 35px;
+                text-align: center;
+                color: var(--muted);
+            }
+            .empty i {
+                font-size: 26px;
+                margin-bottom: 10px;
+                color: #aab2c0;
+            }
+            .toast {
+                position: fixed;
+                right: 24px;
+                bottom: 24px;
+                background: #17202e;
+                color: #fff;
+                padding: 13px 18px;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px #17202e30;
+                opacity: 0;
+                transform: translateY(12px);
+                transition: 0.25s;
+                z-index: 20;
+            }
+            .toast.show {
+                opacity: 1;
+                transform: none;
+            }
+            .mobile-toggle {
+                display: none;
+            }
+            @media (max-width: 1050px) {
+                .sidebar {
+                    width: 215px;
+                }
+                .main {
+                    margin-left: 215px;
+                }
+                .stats {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .two-col {
+                    grid-template-columns: 1fr;
+                }
+                .content {
+                    padding: 25px 22px;
+                }
+            }
+            @media (max-width: 720px) {
+                .sidebar {
+                    transform: translateX(-100%);
+                    transition: 0.2s;
+                    width: 250px;
+                }
+                .sidebar.open {
+                    transform: none;
+                    box-shadow: 10px 0 35px #0002;
+                }
+                .main {
+                    margin-left: 0;
+                }
+                .mobile-toggle {
+                    display: inline-block;
+                }
+                .topbar {
+                    padding: 0 16px;
+                    height: 62px;
+                }
+                .content {
+                    padding: 22px 15px 40px;
+                }
+                .page-head {
+                    align-items: flex-start;
+                }
+                .page-head h1 {
+                    font-size: 21px;
+                }
+                .stats {
+                    gap: 10px;
+                }
+                .stat {
+                    padding: 14px;
+                }
+                .stat strong {
+                    font-size: 21px;
+                }
+                .page-head .button {
+                    font-size: 11px;
+                    padding: 9px;
+                }
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+                .field.full {
+                    grid-column: auto;
+                }
+                .search {
+                    min-width: 150px;
+                    flex: 1;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="?page=overview"
+                >Pro<b>Mart</b>
+                <span
+                    style="
+                        font: 600 10px &quot;DM Sans&quot;;
+                        color: #9aa5b7;
+                        margin-left: 4px;
+                    "
+                    >ADMIN</span
+                ></a
+            >
+            <div class="section-label">Workspace</div>
+            <nav class="nav" id="nav">
+                <a href="?page=overview" data-page="overview"
+                    ><i class="fa-solid fa-chart-pie"></i>Overview</a
+                >
+                <a href="?page=vendors" data-page="vendors"
+                    ><i class="fa-solid fa-store"></i>Vendors
+                    <span class="badge">6</span></a
+                >
+                <a href="?page=products" data-page="products"
+                    ><i class="fa-solid fa-box"></i>Products</a
+                >
+                <a href="?page=orders" data-page="orders"
+                    ><i class="fa-solid fa-receipt"></i>Orders</a
+                >
+                <a href="?page=customers" data-page="customers"
+                    ><i class="fa-solid fa-users"></i>Customers</a
+                >
+                <a href="?page=campaigns" data-page="campaigns"
+                    ><i class="fa-solid fa-bullhorn"></i>Promotions</a
+                >
+                <a href="?page=reports" data-page="reports"
+                    ><i class="fa-solid fa-chart-line"></i>Reports</a
+                >
+            </nav>
+            <div class="section-label" style="margin-top: 14px">System</div>
+            <nav class="nav">
+                <a href="?page=settings" data-page="settings"
+                    ><i class="fa-solid fa-sliders"></i>Settings</a
+                >
+                <a href="?page=audit" data-page="audit"
+                    ><i class="fa-solid fa-clock-rotate-left"></i>Activity
+                    log</a
+                >
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="admin-card">
+                    <div class="avatar">AM</div>
+                    <div>
+                        <strong>Alex Morgan</strong><small>Administrator</small>
+                    </div>
+                    <i
+                        class="fa-solid fa-ellipsis"
+                        style="margin-left: auto"
+                    ></i>
+                </div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 13px">
+                    <button
+                        class="icon-btn mobile-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle menu"
+                    >
+                        <i class="fa-solid fa-bars"></i></button
+                    ><span class="crumb"
+                        >ProMart <span style="margin: 0 7px">/</span
+                        ><strong id="crumb">Overview</strong></span
+                    >
+                </div>
+                <div class="top-actions">
+                    <button
+                        class="icon-btn"
+                        data-action="notify"
+                        aria-label="Notifications"
+                    >
+                        <i class="fa-regular fa-bell"></i
+                        ><span class="dot"></span>
+                    </button>
+                    <div class="avatar" style="width: 32px; height: 32px">
+                        AM
+                    </div>
+                </div>
+            </header>
+            <section class="content" id="content"></section>
+        </main>
+        <div class="toast" id="toast" role="status"></div>
+        <script>
+            const vendors = [
+                {
+                    name: "Northstar Electronics",
+                    owner: "Daniel Kim",
+                    email: "daniel@northstar.ug",
+                    date: "Today, 10:42",
+                    status: "Pending",
+                },
+                {
+                    name: "Kampala Home & Living",
+                    owner: "Sarah Nansubuga",
+                    email: "sarah@kampalahome.ug",
+                    date: "Today, 09:18",
+                    status: "Pending",
+                },
+                {
+                    name: "Urban Thread Co.",
+                    owner: "Grace A.",
+                    email: "hello@urbanthread.ug",
+                    date: "Yesterday",
+                    status: "Pending",
+                },
+                {
+                    name: "Fresh Basket",
+                    owner: "Peter Okello",
+                    email: "peter@freshbasket.ug",
+                    date: "Dec 18, 2026",
+                    status: "Approved",
+                },
+                {
+                    name: "TechHub Uganda",
+                    owner: "James Kato",
+                    email: "sales@techhub.ug",
+                    date: "Dec 16, 2026",
+                    status: "Approved",
+                },
+            ];
+            const products = [
+                {
+                    name: "Wireless Noise-Cancelling Headphones",
+                    sku: "ELE-2041",
+                    vendor: "Northstar Electronics",
+                    price: "UGX 389,000",
+                    stock: 18,
+                    status: "Pending review",
+                },
+                {
+                    name: "Classic Cotton Oxford Shirt",
+                    sku: "FAS-1082",
+                    vendor: "Urban Thread Co.",
+                    price: "UGX 95,000",
+                    stock: 42,
+                    status: "Active",
+                },
+                {
+                    name: "Smart LED Desk Lamp",
+                    sku: "HOM-0813",
+                    vendor: "Kampala Home & Living",
+                    price: "UGX 145,000",
+                    stock: 4,
+                    status: "Low stock",
+                },
+                {
+                    name: "Ceramic Dinner Set — 16 pieces",
+                    sku: "HOM-0452",
+                    vendor: "Kampala Home & Living",
+                    price: "UGX 220,000",
+                    stock: 0,
+                    status: "Out of stock",
+                },
+                {
+                    name: "Running Shoes Pro",
+                    sku: "SPO-2290",
+                    vendor: "ActiveLife",
+                    price: "UGX 275,000",
+                    stock: 26,
+                    status: "Active",
+                },
+            ];
+            const orders = [
+                {
+                    id: "ORD-2026-0841",
+                    customer: "Mariam K.",
+                    vendor: "Northstar Electronics",
+                    date: "Dec 23, 2026",
+                    total: "UGX 778,000",
+                    status: "Processing",
+                },
+                {
+                    id: "ORD-2026-0840",
+                    customer: "John Ssemanda",
+                    vendor: "Urban Thread Co.",
+                    date: "Dec 23, 2026",
+                    total: "UGX 190,000",
+                    status: "Pending",
+                },
+                {
+                    id: "ORD-2026-0839",
+                    customer: "Aisha N.",
+                    vendor: "Fresh Basket",
+                    date: "Dec 22, 2026",
+                    total: "UGX 86,500",
+                    status: "Shipped",
+                },
+                {
+                    id: "ORD-2026-0838",
+                    customer: "Robert O.",
+                    vendor: "Kampala Home & Living",
+                    date: "Dec 22, 2026",
+                    total: "UGX 365,000",
+                    status: "Delivered",
+                },
+                {
+                    id: "ORD-2026-0837",
+                    customer: "Lydia M.",
+                    vendor: "TechHub Uganda",
+                    date: "Dec 21, 2026",
+                    total: "UGX 1,250,000",
+                    status: "Cancelled",
+                },
+            ];
+            const customers = [
+                {
+                    name: "Mariam Kato",
+                    email: "mariam.k@example.com",
+                    orders: 14,
+                    spent: "UGX 2,480,000",
+                    joined: "Aug 14, 2026",
+                    status: "Active",
+                },
+                {
+                    name: "John Ssemanda",
+                    email: "john.s@example.com",
+                    orders: 8,
+                    spent: "UGX 1,165,000",
+                    joined: "Sep 02, 2026",
+                    status: "Active",
+                },
+                {
+                    name: "Aisha Nambasa",
+                    email: "aisha.n@example.com",
+                    orders: 3,
+                    spent: "UGX 342,000",
+                    joined: "Nov 10, 2026",
+                    status: "Active",
+                },
+                {
+                    name: "Robert Ochieng",
+                    email: "robert.o@example.com",
+                    orders: 0,
+                    spent: "UGX 0",
+                    joined: "Dec 21, 2026",
+                    status: "Review",
+                },
+            ];
+            const campaigns = [
+                {
+                    name: "End of Year Tech Sale",
+                    code: "YEAR-END",
+                    discount: "15% off",
+                    period: "Dec 20 – Dec 31",
+                    uses: "284 / 500",
+                    status: "Active",
+                },
+                {
+                    name: "New Customer Welcome",
+                    code: "WELCOME10",
+                    discount: "10% off",
+                    period: "Ongoing",
+                    uses: "1,205 / Unlimited",
+                    status: "Active",
+                },
+                {
+                    name: "Black Friday Deals",
+                    code: "BLACKFRI26",
+                    discount: "Up to 30%",
+                    period: "Nov 25 – Nov 30",
+                    uses: "981 / 1,000",
+                    status: "Ended",
+                },
+            ];
+            const titles = {
+                overview: "Overview",
+                vendors: "Vendor management",
+                products: "Product moderation",
+                orders: "Order management",
+                customers: "Customers",
+                campaigns: "Promotions",
+                reports: "Reports & analytics",
+                settings: "Marketplace settings",
+                audit: "Activity log",
+            };
+            const page =
+                new URLSearchParams(location.search).get("page") || "overview";
+            document.title = titles[page] + " | ProMart Admin";
+            document.getElementById("crumb").textContent =
+                titles[page] || "Overview";
+            document
+                .querySelectorAll("[data-page]")
+                .forEach((a) =>
+                    a.classList.toggle("active", a.dataset.page === page),
+                );
+            const esc = (s) =>
+                String(s).replace(
+                    /[&<>"']/g,
+                    (c) =>
+                        ({
+                            "&": "&amp;",
+                            "<": "&lt;",
+                            ">": "&gt;",
+                            '"': "&quot;",
+                            "'": "&#39;",
+                        })[c],
+                );
+            const pill = (s) =>
+                `<span class="pill ${/approved|active|delivered|shipped/i.test(s) ? "green" : /pending|processing|review/i.test(s) ? "orange" : /cancel|ended|suspended|out of stock/i.test(s) ? "red" : "blue"}">${esc(s)}</span>`;
+            const stat = (label, value, icon, change, down = false) =>
+                `<article class="card stat"><div class="stat-top">${label}<span class="stat-icon"><i class="fa-solid ${icon}"></i></span></div><strong>${value}</strong><span class="trend ${down ? "down" : ""}"><i class="fa-solid fa-arrow-${down ? "down" : "up"}"></i> ${change} <span style="color:#9099a8">vs last month</span></span></article>`;
+            const avatar = (name) =>
+                `<span class="mini-avatar">${name
+                    .split(/\s+/)
+                    .map((x) => x[0])
+                    .slice(0, 2)
+                    .join("")
+                    .toUpperCase()}</span>`;
+            function table(headers, rows) {
+                return `<div class="table-wrap"><table class="table"><thead><tr>${headers.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+            }
+            function toolbar(
+                placeholder = "Search...",
+                filters = ["All statuses"],
+            ) {
+                return `<div class="toolbar"><input class="search table-search" placeholder="${placeholder}">${filters
+                    .map((f) => {
+                        const choices =
+                            f === "All statuses"
+                                ? [
+                                      "Pending",
+                                      "Active",
+                                      "Approved",
+                                      "Processing",
+                                      "Shipped",
+                                      "Delivered",
+                                      "Cancelled",
+                                      "Suspended",
+                                      "Review",
+                                  ]
+                                : ["Last 30 days", "Last 90 days"];
+                        return `<select class="select table-filter"><option>${f}</option>${choices.map((x) => `<option>${x}</option>`).join("")}</select>`;
+                    })
+                    .join(
+                        "",
+                    )}<button class="button outline small" data-action="export"><i class="fa-solid fa-download"></i> Export</button></div>`;
+            }
+            function header(title, desc, button = "") {
+                return `<div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div>${button}</div>`;
+            }
+            function tablePanel(title, body, sub = "") {
+                return `<section class="card panel"><div class="panel-head"><h2>${title}</h2><small>${sub}</small></div>${body}</section>`;
+            }
+            function overview() {
+                const recent = orders
+                    .slice(0, 4)
+                    .map(
+                        (o) =>
+                            `<tr><td><strong>${o.id}</strong></td><td>${o.customer}</td><td>${o.date}</td><td>${o.total}</td><td>${pill(o.status)}</td><td><button class="link-btn" data-action="view" data-name="${o.id}" aria-label="View order"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></td></tr>`,
+                    )
+                    .join("");
+                return `${header("Good afternoon, Alex 👋", "Here's what's happening across your marketplace today.", '<button class="button" data-action="export"><i class="fa-solid fa-download"></i> Export report</button>')}<div class="grid stats">${stat("Gross sales", "UGX 48.26M", "fa-sack-dollar", "+12.8%")}${stat("Orders", "1,284", "fa-bag-shopping", "+8.2%")}${stat("Active vendors", "86", "fa-store", "+4.6%")}${stat("Pending reviews", "12", "fa-clock", "6 need attention", true)}</div><div class="grid two-col"><div class="grid">${tablePanel("Sales overview", `<div class="bars">${[38, 56, 47, 70, 53, 79, 63, 90, 68, 82, 60, 98].map((n, i) => `<div class="bar-group"><div class="bar secondary" style="height:${Math.max(20, n - 18)}%"></div><div class="bar" style="height:${n}%"></div><span class="month">${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i]}</span></div>`).join("")}</div><div class="legend"><span><i class="fa-solid fa-square"></i> This year</span><span><i class="fa-solid fa-square blue"></i> Last year</span></div>`, "Last 12 months")}${tablePanel("Latest orders", table(["Order", "Customer", "Date", "Total", "Status", ""], recent), '<a href="?page=orders">View all →</a>')}</div><div class="grid">${tablePanel("Needs your attention", `<div class="list"><div class="list-row"><span><strong>Vendor applications</strong><small>New sellers waiting for review</small></span><span class="pill orange">6 pending</span></div><div class="list-row"><span><strong>Product submissions</strong><small>Listings to moderate</small></span><span class="pill orange">12 pending</span></div><div class="list-row"><span><strong>Refund requests</strong><small>Customer support queue</small></span><span class="pill red">3 open</span></div><div class="list-row"><span><strong>Low inventory</strong><small>Products nearly out of stock</small></span><span class="pill blue">18 items</span></div></div>`)}${tablePanel(
+                    "Top categories",
+                    `<div class="list">${[
+                        ["Electronics", "34%", "78"],
+                        ["Fashion", "26%", "62"],
+                        ["Home & Living", "21%", "48"],
+                        ["Sports", "13%", "32"],
+                    ]
+                        .map(
+                            (x) =>
+                                `<div><div class="list-row"><strong>${x[0]}</strong><small>${x[1]}</small></div><div class="progress"><span style="width:${x[2]}%"></span></div></div>`,
+                        )
+                        .join("")}</div>`,
+                )}</div></div>`;
+            }
+            function vendorsPage() {
+                const rows = vendors
+                    .map(
+                        (v, i) =>
+                            `<tr><td><div class="person">${avatar(v.name)}<span><strong>${v.name}</strong><span class="subtext">${v.email}</span></span></div></td><td>${v.owner}</td><td>${v.date}</td><td>${pill(v.status)}</td><td><div class="actions">${v.status === "Pending" ? `<button class="button success small" data-action="approve" data-index="${i}">Approve</button><button class="button danger small" data-action="reject" data-index="${i}">Reject</button>` : `<button class="button outline small" data-action="suspend" data-index="${i}">Manage</button>`}</div></td></tr>`,
+                    )
+                    .join("");
+                return `${header("Vendor management", "Review applications and manage seller accounts.", '<button class="button outline" data-action="export"><i class="fa-solid fa-download"></i> Export</button>')}<div class="grid stats">${stat("Total vendors", "92", "fa-store", "+5 this month")}${stat("Active", "86", "fa-circle-check", "+4.6%")}${stat("Pending approval", "6", "fa-hourglass-half", "Needs review", true)}${stat("Suspended", "2", "fa-ban", "No change")}</div>${tablePanel("All vendors", `${toolbar("Search vendor, owner, email...")}<div id="tableArea">${table(["Vendor / contact", "Owner", "Applied", "Status", "Actions"], rows)}</div>`, "92 vendors")}`;
+            }
+            function productsPage() {
+                const rows = products
+                    .map(
+                        (p, i) =>
+                            `<tr><td><div class="person">${avatar(p.name)}<span><strong>${p.name}</strong><span class="subtext">${p.sku}</span></span></div></td><td>${p.vendor}</td><td>${p.price}</td><td>${p.stock}</td><td>${pill(p.status)}</td><td><div class="actions">${p.status === "Pending review" ? `<button class="button success small" data-action="product-approve" data-index="${i}">Approve</button><button class="link-btn" data-action="product-reject" data-index="${i}" title="Reject"><i class="fa-solid fa-xmark"></i></button>` : `<button class="button outline small" data-action="product-toggle" data-index="${i}">More</button>`}</div></td></tr>`,
+                    )
+                    .join("");
+                return `${header("Product moderation", "Review listings and keep the marketplace catalog healthy.", '<button class="button outline" data-action="export"><i class="fa-solid fa-download"></i> Export</button>')}<div class="grid stats">${stat("Live listings", "2,416", "fa-box", "+9.1%")}${stat("Awaiting review", "12", "fa-eye", "4 urgent", true)}${stat("Flagged", "8", "fa-flag", "3 new", true)}${stat("Out of stock", "31", "fa-box-open", "7 replenished")}</div>${tablePanel("Catalog", `${toolbar("Search product, SKU, vendor...")}<div id="tableArea">${table(["Product", "Vendor", "Price", "Stock", "Status", "Actions"], rows)}</div>`, "2,467 listings")}`;
+            }
+            function ordersPage() {
+                const rows = orders
+                    .map(
+                        (o, i) =>
+                            `<tr><td><strong>${o.id}</strong></td><td>${o.customer}</td><td>${o.vendor}</td><td>${o.date}</td><td>${o.total}</td><td>${pill(o.status)}</td><td><button class="button outline small" data-action="order-status" data-index="${i}">Update status</button></td></tr>`,
+                    )
+                    .join("");
+                return `${header("Order management", "Track marketplace orders, delivery exceptions, and refunds.", '<button class="button outline" data-action="export"><i class="fa-solid fa-download"></i> Export orders</button>')}<div class="grid stats">${stat("All orders", "1,284", "fa-receipt", "+8.2%")}${stat("Needs processing", "42", "fa-boxes-packing", "11 overdue", true)}${stat("In transit", "106", "fa-truck-fast", "+12.4%")}${stat("Refund requests", "3", "fa-rotate-left", "2 new", true)}</div>${tablePanel("All orders", `${toolbar("Search order, customer...")}<div id="tableArea">${table(["Order ID", "Customer", "Vendor", "Date", "Total", "Status", "Action"], rows)}</div>`)}`;
+            }
+            function customersPage() {
+                const rows = customers
+                    .map(
+                        (c, i) =>
+                            `<tr><td><div class="person">${avatar(c.name)}<span><strong>${c.name}</strong><span class="subtext">${c.email}</span></span></div></td><td>${c.orders}</td><td>${c.spent}</td><td>${c.joined}</td><td>${pill(c.status)}</td><td><button class="button outline small" data-action="customer-toggle" data-index="${i}">${c.status === "Active" ? "Manage" : "Review"}</button></td></tr>`,
+                    )
+                    .join("");
+                return `${header("Customers", "View customer accounts and marketplace activity.", '<button class="button outline" data-action="export"><i class="fa-solid fa-download"></i> Export customers</button>')}<div class="grid stats">${stat("Registered customers", "8,642", "fa-users", "+10.3%")}${stat("New this month", "628", "fa-user-plus", "+6.4%")}${stat("Repeat purchase rate", "38.6%", "fa-repeat", "+2.1%")}${stat("Accounts flagged", "4", "fa-user-shield", "1 new", true)}</div>${tablePanel("Customer directory", `${toolbar("Search name or email...")}<div id="tableArea">${table(["Customer", "Orders", "Lifetime spend", "Joined", "Status", ""], rows)}</div>`)}`;
+            }
+            function campaignsPage() {
+                const rows = campaigns
+                    .map(
+                        (c, i) =>
+                            `<tr><td><strong>${c.name}</strong><span class="subtext">${c.code}</span></td><td>${c.discount}</td><td>${c.period}</td><td>${c.uses}</td><td>${pill(c.status)}</td><td><button class="button outline small" data-action="campaign-toggle" data-index="${i}">${c.status === "Active" ? "Pause" : "Edit"}</button></td></tr>`,
+                    )
+                    .join("");
+                return `${header("Promotions & campaigns", "Create and monitor marketplace-wide offers.", '<button class="button" data-action="new-campaign"><i class="fa-solid fa-plus"></i> Create promotion</button>')}<div class="grid stats">${stat("Active campaigns", "4", "fa-bullhorn", "+1 this month")}${stat("Coupon redemptions", "2,470", "fa-ticket", "+18.2%")}${stat("Revenue attributed", "UGX 12.4M", "fa-sack-dollar", "+22.5%")}${stat("Scheduled", "2", "fa-calendar-days", "Upcoming")}</div>${tablePanel("Campaigns", `${toolbar("Search campaign or code...")}<div id="tableArea">${table(["Campaign", "Offer", "Period", "Redemptions", "Status", ""], rows)}</div>`)}<div class="notice" style="margin-top:16px"><strong>Flash sale checklist:</strong> Set start/end times, eligible products, discount limits, and inventory caps. Confirm vendor participation before publishing.</div>`;
+            }
+            function reportsPage() {
+                return `${header("Reports & analytics", "Review marketplace performance and export useful summaries.", '<button class="button" data-action="export"><i class="fa-solid fa-download"></i> Download report</button>')}<div class="toolbar"><select class="select"><option>Last 30 days</option><option>Last 90 days</option><option>This year</option></select><select class="select"><option>All vendors</option><option>Top vendors</option></select><span class="subtext" style="margin:0 0 0 5px">Demo data · Dec 2026</span></div><div class="grid stats">${stat("Gross merchandise value", "UGX 48.26M", "fa-sack-dollar", "+12.8%")}${stat("Net platform revenue", "UGX 4.83M", "fa-chart-line", "+14.2%")}${stat("Average order value", "UGX 186,400", "fa-basket-shopping", "+3.8%")}${stat("Cancellation rate", "2.4%", "fa-ban", "0.6% lower")}</div><div class="grid two-col">${tablePanel("Sales by month", `<div class="bars">${[42, 54, 49, 68, 61, 72, 65, 84, 76, 91, 70, 100].map((n, i) => `<div class="bar-group"><div class="bar" style="height:${n}%"></div><span class="month">${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i]}</span></div>`).join("")}</div>`)}${tablePanel(
+                    "Top vendors",
+                    table(
+                        ["Vendor", "Orders", "Sales"],
+                        [
+                            ["Northstar Electronics", "324", "UGX 18.4M"],
+                            ["Urban Thread Co.", "291", "UGX 12.1M"],
+                            ["Fresh Basket", "248", "UGX 8.7M"],
+                            ["Kampala Home & Living", "187", "UGX 6.2M"],
+                        ]
+                            .map(
+                                (x) =>
+                                    `<tr><td>${x[0]}</td><td>${x[1]}</td><td><strong>${x[2]}</strong></td></tr>`,
+                            )
+                            .join(""),
+                    ),
+                )}</div>`;
+            }
+            function settingsPage() {
+                return `${header("Marketplace settings", "Configure marketplace policies and administrative preferences.")}<div class="grid two-col">${tablePanel("Marketplace profile", `<form class="demo-form"><div class="form-grid"><div class="field"><label>Marketplace name</label><input value="ProMart"></div><div class="field"><label>Support email</label><input type="email" value="support@promart.ug"></div><div class="field"><label>Default currency</label><select><option>UGX — Ugandan Shilling</option></select></div><div class="field"><label>Default timezone</label><select><option>Africa/Kampala (EAT)</option></select></div><div class="field full"><label>Marketplace description</label><textarea>Connecting shoppers with trusted local sellers.</textarea></div></div><button class="button" style="margin-top:16px">Save changes</button></form>`)}${tablePanel("Seller policies", `<form class="demo-form"><div class="field"><label>Default commission rate (%)</label><input type="number" value="10" min="0" max="100"></div><div class="field" style="margin-top:13px"><label>Vendor application review required</label><select><option>Yes — manual approval</option><option>No — automatic approval</option></select></div><div class="field" style="margin-top:13px"><label>Product listing review</label><select><option>Review new listings before publishing</option><option>Publish immediately</option></select></div><button class="button" style="margin-top:16px">Save policies</button></form>`)}${tablePanel("Admin access", `<div class="notice">Only grant admin permissions to trusted operators. Record every role change in the audit log.</div><div class="list-row"><span><strong>Alex Morgan</strong><small>alex@promart.ug · Super admin</small></span><span class="pill green">Active</span></div><button class="button outline small" style="margin-top:14px" data-action="invite-admin">Invite administrator</button>`)}</div>`;
+            }
+            function auditPage() {
+                const data = [
+                    [
+                        "Vendor approved",
+                        "Alex Morgan",
+                        "Northstar Electronics",
+                        "Today, 10:15",
+                    ],
+                    [
+                        "Product flagged",
+                        "Automated review",
+                        "Smart LED Desk Lamp",
+                        "Today, 09:48",
+                    ],
+                    [
+                        "Refund marked complete",
+                        "Alex Morgan",
+                        "ORD-2026-0821",
+                        "Yesterday, 16:31",
+                    ],
+                    [
+                        "Commission updated",
+                        "Alex Morgan",
+                        "Marketplace policy",
+                        "Dec 20, 2026",
+                    ],
+                    [
+                        "Vendor application rejected",
+                        "Jamie Lee",
+                        "QuickBuy Imports",
+                        "Dec 19, 2026",
+                    ],
+                ];
+                return `${header("Activity log", "A record of administrative actions for accountability.", '<button class="button outline" data-action="export"><i class="fa-solid fa-download"></i> Export log</button>')}${tablePanel("Recent activity", `${toolbar("Search actor or action...", ["All statuses"])}${table(["Action", "Performed by", "Record", "Date"], data.map((x) => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join(""))}`, "Last 30 days")}`;
+            }
+            const renderers = {
+                overview,
+                vendors: vendorsPage,
+                products: productsPage,
+                orders: ordersPage,
+                customers: customersPage,
+                campaigns: campaignsPage,
+                reports: reportsPage,
+                settings: settingsPage,
+                audit: auditPage,
+            };
+            document.getElementById("content").innerHTML = (
+                renderers[page] || overview
+            )();
+            function toast(message) {
+                const el = document.getElementById("toast");
+                el.textContent = message;
+                el.classList.add("show");
+                clearTimeout(window.toastTimer);
+                window.toastTimer = setTimeout(
+                    () => el.classList.remove("show"),
+                    2600,
+                );
+            }
+            document
+                .getElementById("content")
+                .addEventListener("input", (e) => {
+                    if (!e.target.matches(".table-search")) return;
+                    const q = e.target.value.toLowerCase();
+                    e.target
+                        .closest(".panel")
+                        .querySelectorAll("tbody tr")
+                        .forEach(
+                            (row) =>
+                                (row.hidden = !row.innerText
+                                    .toLowerCase()
+                                    .includes(q)),
+                        );
+                });
+            document
+                .getElementById("content")
+                .addEventListener("change", (e) => {
+                    if (!e.target.matches(".table-filter")) return;
+                    const q = e.target.value.toLowerCase();
+                    e.target
+                        .closest(".panel")
+                        .querySelectorAll("tbody tr")
+                        .forEach(
+                            (row) =>
+                                (row.hidden =
+                                    q !== "all statuses" &&
+                                    !row.innerText.toLowerCase().includes(q)),
+                        );
+                });
+            document.addEventListener("click", (e) => {
+                const action = e.target.closest("[data-action]");
+                if (!action) return;
+                const { action: kind, index } = action.dataset;
+                if (kind === "approve") {
+                    vendors[index].status = "Approved";
+                    action.closest("tr").querySelector(".pill").outerHTML =
+                        pill("Approved");
+                    action.closest(".actions").innerHTML =
+                        '<button class="button outline small" data-action="suspend">Manage</button>';
+                    toast("Vendor approved (demo)");
+                } else if (kind === "reject") {
+                    vendors[index].status = "Rejected";
+                    action.closest("tr").querySelector(".pill").outerHTML =
+                        pill("Rejected");
+                    action.closest(".actions").innerHTML = "—";
+                    toast("Application rejected (demo)");
+                } else if (kind === "product-approve") {
+                    products[index].status = "Active";
+                    action.closest("tr").querySelector(".pill").outerHTML =
+                        pill("Active");
+                    action.closest(".actions").innerHTML =
+                        '<button class="button outline small" data-action="product-toggle">More</button>';
+                    toast("Listing approved (demo)");
+                } else if (kind === "product-reject") {
+                    products[index].status = "Rejected";
+                    action.closest("tr").querySelector(".pill").outerHTML =
+                        pill("Rejected");
+                    toast("Listing rejected (demo)");
+                } else if (kind === "order-status") {
+                    const next = {
+                        Pending: "Processing",
+                        Processing: "Shipped",
+                        Shipped: "Delivered",
+                        Delivered: "Delivered",
+                        Cancelled: "Cancelled",
+                    };
+                    orders[index].status = next[orders[index].status];
+                    action.closest("tr").children[5].innerHTML = pill(
+                        orders[index].status,
+                    );
+                    toast("Order status updated (demo)");
+                } else if (kind === "customer-toggle") {
+                    customers[index].status =
+                        customers[index].status === "Active"
+                            ? "Suspended"
+                            : "Active";
+                    action.closest("tr").children[4].innerHTML = pill(
+                        customers[index].status,
+                    );
+                    action.textContent =
+                        customers[index].status === "Active"
+                            ? "Manage"
+                            : "Reactivate";
+                    toast("Customer status updated (demo)");
+                } else if (kind === "campaign-toggle") {
+                    campaigns[index].status =
+                        campaigns[index].status === "Active"
+                            ? "Paused"
+                            : "Active";
+                    action.closest("tr").children[4].innerHTML = pill(
+                        campaigns[index].status,
+                    );
+                    action.textContent =
+                        campaigns[index].status === "Active" ? "Pause" : "Edit";
+                    toast("Promotion updated (demo)");
+                } else if (kind === "export") {
+                    toast("Export prepared (demo)");
+                } else if (kind === "new-campaign") {
+                    location.href = "?page=campaigns#new";
+                } else if (kind === "notify") {
+                    toast("You’re all caught up");
+                } else if (kind === "invite-admin") {
+                    toast("Invite flow is ready to connect");
+                } else if (kind === "view") {
+                    toast("Order details view: " + action.dataset.name);
+                } else if (kind === "suspend" || kind === "product-toggle") {
+                    toast("Management actions will connect to your backend");
+                }
+            });
+            document
+                .querySelectorAll(".demo-form")
+                .forEach((form) =>
+                    form.addEventListener("submit", (e) => e.preventDefault()),
+                );
+            document.addEventListener("submit", (e) => {
+                if (e.target.matches(".demo-form")) {
+                    e.preventDefault();
+                    toast("Changes saved in this prototype only");
+                }
+            });
+            document
+                .getElementById("menuToggle")
+                .addEventListener("click", () =>
+                    document.getElementById("sidebar").classList.toggle("open"),
+                );
+        </script>
+    </body>
+</html>

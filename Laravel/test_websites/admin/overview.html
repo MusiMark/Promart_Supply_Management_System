@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vendor Overview | ProMart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #FFC000;
+            --accent1: #C13608;
+            --accent2: #D24C0E;
+            --accent3: #DE681B;
+            --light: #ffffff;
+            --light-bg: #f8f9fa;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e6e8ec;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --card-shadow: rgba(0, 0, 0, 0.08);
+            --green: #138a62;
+            --blue: #4668da;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 0;
+        }
+
+        /* ============ SHELL ============ */
+        .app {
+            min-height: 100vh;
+        }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 252px;
+            background: var(--light);
+            border-right: 1px solid var(--border);
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            z-index: 50;
+        }
+
+        .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.55rem;
+            color: var(--accent1);
+            padding: 4px 12px 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .brand-tag {
+            font-family: 'Poppins', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            color: var(--accent3);
+            background: rgba(222, 104, 27, 0.1);
+            border-radius: 20px;
+            padding: 3px 8px;
+            margin-left: auto;
+            text-transform: uppercase;
+        }
+
+        .section-label {
+            color: #9aa3b2;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            padding: 18px 12px 8px;
+        }
+
+        .nav {
+            display: grid;
+            gap: 3px;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 13px;
+            border-radius: 10px;
+            color: #5b6474;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .nav a i {
+            width: 18px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #8b93a2;
+            transition: color 0.25s ease;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 192, 0, 0.1);
+            color: var(--accent1);
+        }
+
+        .nav a:hover i {
+            color: var(--accent3);
+        }
+
+        .nav a.active {
+            background: linear-gradient(90deg, rgba(255, 192, 0, 0.22), rgba(255, 192, 0, 0.02));
+            color: var(--accent1);
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 var(--primary);
+        }
+
+        .nav a.active i {
+            color: var(--accent1);
+        }
+
+        .nav .badge {
+            margin-left: auto;
+            background: var(--accent1);
+            color: #fff;
+            border-radius: 20px;
+            padding: 1px 8px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .nav .badge.gold {
+            background: var(--primary);
+            color: #3d2f00;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .store-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--light-bg);
+            transition: background 0.25s ease;
+        }
+
+        .store-card:hover {
+            background: rgba(255, 192, 0, 0.14);
+        }
+
+        .store-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .store-card strong {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .store-card small {
+            display: block;
+            color: var(--text-light);
+            font-size: 0.7rem;
+        }
+
+        /* ============ MAIN ============ */
+        .main {
+            margin-left: 252px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 74px;
+            background: var(--light);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .crumb {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .crumb strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .crumb i {
+            margin: 0 8px;
+            font-size: 0.65rem;
+            color: #c3c9d4;
+        }
+
+        .top-search {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 8px 16px;
+            width: 300px;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .top-search:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.15);
+        }
+
+        .top-search i {
+            color: #9aa3b2;
+            font-size: 0.85rem;
+        }
+
+        .top-search input {
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-size: 0.82rem;
+            width: 100%;
+            color: var(--text);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-btn {
+            border: 0;
+            background: transparent;
+            color: #657185;
+            font-size: 1.05rem;
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 192, 0, 0.16);
+            color: var(--accent1);
+        }
+
+        .icon-btn .dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent1);
+            right: 8px;
+            top: 8px;
+            border: 2px solid #fff;
+        }
+
+        .top-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent3), var(--accent1));
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.78rem;
+            display: grid;
+            place-items: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+        }
+
+        /* ============ CONTENT ============ */
+        .content {
+            max-width: 1420px;
+            margin: 0 auto;
+            padding: 28px 32px 60px;
+        }
+
+        .page-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .page-head h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.55rem;
+            margin-bottom: 4px;
+        }
+
+        .page-head p {
+            color: var(--text-light);
+            font-size: 0.86rem;
+        }
+
+        .head-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            border-radius: 9px;
+            padding: 10px 16px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            background: var(--primary);
+            color: #3d2f00;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 12px rgba(255, 192, 0, 0.3);
+        }
+
+        .button:hover {
+            filter: brightness(0.96);
+            transform: translateY(-2px);
+        }
+
+        .button.outline {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--text);
+            box-shadow: none;
+        }
+
+        .button.outline:hover {
+            border-color: var(--primary);
+            color: var(--accent1);
+        }
+
+        .button.dark {
+            background: var(--accent1);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(193, 54, 8, 0.28);
+        }
+
+        .button.small {
+            font-size: 0.72rem;
+            padding: 7px 11px;
+        }
+
+        .button.success {
+            background: #e8f7f1;
+            color: #147554;
+            box-shadow: none;
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        /* ============ STATS ============ */
+        .stats {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 18px;
+        }
+
+        .card {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .stat {
+            padding: 18px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 192, 0, 0.16);
+            color: #a87900;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .stat strong {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: block;
+            margin: 10px 0 3px;
+        }
+
+        .trend {
+            font-size: 0.7rem;
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .trend.down {
+            color: #c84b31;
+        }
+
+        .trend span {
+            color: #a2a9b6;
+            font-weight: 400;
+        }
+
+        /* ============ PANELS ============ */
+        .panel {
+            padding: 20px;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .panel-head h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .panel-head small,
+        .panel-head a {
+            color: var(--text-light);
+            font-size: 0.75rem;
+        }
+
+        .panel-head a:hover {
+            color: var(--accent1);
+        }
+
+        .two-col {
+            grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
+            align-items: start;
+        }
+
+        .stack {
+            display: grid;
+            gap: 18px;
+        }
+
+        /* ============ CHART ============ */
+        .bars {
+            height: 205px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 4px 26px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .bar-group {
+            position: relative;
+            height: 100%;
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .bar {
+            width: 18px;
+            border-radius: 6px 6px 0 0;
+            background: linear-gradient(180deg, #ffd24d, var(--primary));
+            transition: filter 0.25s ease, transform 0.25s ease;
+            animation: growBar 0.7s ease both;
+            transform-origin: bottom;
+        }
+
+        .bar.secondary {
+            background: #e6ebf5;
+        }
+
+        .bar:hover {
+            filter: brightness(0.93);
+        }
+
+        @keyframes growBar {
+            from {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+            to {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .month {
+            position: absolute;
+            bottom: -22px;
+            color: #9aa3b2;
+            font-size: 0.62rem;
+            font-weight: 500;
+        }
+
+        .legend {
+            display: flex;
+            gap: 18px;
+            margin-top: 26px;
+            color: var(--text-light);
+            font-size: 0.72rem;
+        }
+
+        .legend i {
+            color: var(--primary);
+            margin-right: 6px;
+            font-size: 0.6rem;
+        }
+
+        .legend .grey {
+            color: #dfe4ee;
+        }
+
+        /* ============ TABLE ============ */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        .table th {
+            text-align: left;
+            color: #8b93a2;
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            font-weight: 600;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #f1f3f7;
+            font-size: 0.79rem;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 192, 0, 0.06);
+        }
+
+        .person {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .mini-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 192, 0, 0.18);
+            color: #9a7200;
+            font-weight: 700;
+            font-size: 0.68rem;
+            flex-shrink: 0;
+        }
+
+        .subtext {
+            display: block;
+            color: var(--text-light);
+            font-size: 0.68rem;
+            margin-top: 2px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 30px;
+            padding: 4px 10px;
+            font-size: 0.66rem;
+            font-weight: 600;
+            background: #eff2f7;
+            color: #667085;
+        }
+
+        .pill.green {
+            background: #e8f7f1;
+            color: #137b58;
+        }
+
+        .pill.orange {
+            background: #fff4dc;
+            color: #a36c00;
+        }
+
+        .pill.red {
+            background: #fff0ed;
+            color: #bc4124;
+        }
+
+        .pill.blue {
+            background: #edf1ff;
+            color: #4d61bb;
+        }
+
+        .link-btn {
+            border: 0;
+            background: transparent;
+            color: #59667b;
+            font-size: 0.8rem;
+            padding: 5px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .link-btn:hover {
+            color: var(--accent1);
+            background: rgba(255, 192, 0, 0.14);
+        }
+
+        /* ============ SEARCH TOOLBAR ============ */
+        .toolbar {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .search {
+            height: 38px;
+            min-width: 210px;
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 0 13px;
+            outline: none;
+            font-size: 0.8rem;
+            background: #fff;
+        }
+
+        .search:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 192, 0, 0.14);
+        }
+
+        /* ============ LISTS / PROGRESS ============ */
+        .list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .list-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .list-row strong {
+            font-size: 0.79rem;
+            font-weight: 600;
+        }
+
+        .list-row small {
+            color: var(--text-light);
+            display: block;
+            font-size: 0.68rem;
+            margin-top: 2px;
+        }
+
+        .progress {
+            height: 6px;
+            background: #eef1f6;
+            border-radius: 6px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            height: 100%;
+            display: block;
+            background: linear-gradient(90deg, var(--primary), #ffd75e);
+            border-radius: 6px;
+            animation: fillBar 0.9s ease both;
+        }
+
+        .progress.red span {
+            background: linear-gradient(90deg, var(--accent1), var(--accent3));
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0 !important;
+            }
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-thumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fff3d6, #ffe2b8);
+            display: grid;
+            place-items: center;
+            color: var(--accent2);
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .product-row .meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-row .amount {
+            font-weight: 600;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        /* ============ REVIEWS ============ */
+        .reviews {
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            margin-top: 18px;
+        }
+
+        .review {
+            padding: 18px;
+            display: grid;
+            gap: 10px;
+            align-content: start;
+        }
+
+        .review-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stars {
+            color: var(--primary);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .review p {
+            font-size: 0.79rem;
+            color: var(--text-light);
+            line-height: 1.55;
+        }
+
+        .review .meta {
+            font-size: 0.68rem;
+            color: #9aa3b2;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* ============ TOAST ============ */
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            background: var(--text);
+            color: #fff;
+            padding: 13px 20px;
+            border-radius: 12px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+            font-size: 0.8rem;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: 0.28s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ============ OVERLAY ============ */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 25, 35, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s ease;
+            z-index: 45;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1080px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .top-search {
+                width: 220px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.28s ease;
+                width: 260px;
+            }
+
+            .sidebar.open {
+                transform: none;
+                box-shadow: 12px 0 40px rgba(0, 0, 0, 0.14);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .mobile-toggle {
+                display: grid;
+            }
+
+            .topbar {
+                padding: 0 18px;
+                height: 66px;
+            }
+
+            .content {
+                padding: 22px 18px 50px;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .top-search {
+                display: none;
+            }
+
+            .page-head h1 {
+                font-size: 1.3rem;
+            }
+
+            .stats {
+                gap: 12px;
+            }
+
+            .stat {
+                padding: 15px;
+            }
+
+            .stat strong {
+                font-size: 1.2rem;
+            }
+
+            .bar {
+                width: 12px;
+            }
+
+            .bars {
+                gap: 6px;
+            }
+
+            .month {
+                font-size: 0.55rem;
+            }
+
+            .head-actions .button {
+                font-size: 0.74rem;
+                padding: 9px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <!-- ============ SIDEBAR ============ -->
+        <aside class="sidebar" id="sidebar">
+            <a href="#" class="brand">Pro<span>Mart</span><span class="brand-tag">Vendor</span></a>
+
+            <div class="section-label">Workspace</div>
+            <nav class="nav">
+                <a href="#" class="active"><i class="fas fa-chart-pie"></i> Overview</a>
+                <a href="#"><i class="fas fa-box"></i> Products <span class="badge gold">12</span></a>
+                <a href="#"><i class="fas fa-receipt"></i> Orders <span class="badge">5</span></a>
+                <a href="#"><i class="fas fa-truck-fast"></i> Shipping</a>
+                <a href="#"><i class="fas fa-star"></i> Reviews</a>
+                <a href="#"><i class="fas fa-bullhorn"></i> Promotions</a>
+            </nav>
+
+            <div class="section-label">Finance</div>
+            <nav class="nav">
+                <a href="#"><i class="fas fa-sack-dollar"></i> Earnings</a>
+                <a href="#"><i class="fas fa-file-invoice-dollar"></i> Payouts</a>
+            </nav>
+
+            <div class="section-label">Store</div>
+            <nav class="nav">
+                <a href="#"><i class="fas fa-store"></i> Store profile</a>
+                <a href="#"><i class="fas fa-sliders"></i> Settings</a>
+                <a href="#"><i class="fas fa-circle-question"></i> Help center</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="store-card">
+                    <div class="store-avatar">UT</div>
+                    <div>
+                        <strong>Urban Thread Co.</strong>
+                        <small><i class="fas fa-star" style="color: var(--primary);"></i> 4.8 · Verified seller</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="overlay" id="overlay"></div>
+
+        <!-- ============ MAIN ============ -->
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span class="crumb">Vendor <i class="fas fa-chevron-right"></i> <strong>Overview</strong></span>
+                </div>
+
+                <div class="top-actions">
+                    <div class="top-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products, orders..." />
+                    </div>
+                    <button class="icon-btn" data-action="notify" aria-label="Notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="dot"></span>
+                    </button>
+                    <button class="icon-btn" data-action="messages" aria-label="Messages">
+                        <i class="far fa-comment-dots"></i>
+                    </button>
+                    <div class="top-avatar">SN</div>
+                </div>
+            </header>
+
+            <section class="content">
+                <!-- Page head -->
+                <div class="page-head">
+                    <div>
+                        <h1>Welcome back, Sarah 👋</h1>
+                        <p>Here's how your store is performing today · Dec 23, 2026</p>
+                    </div>
+                    <div class="head-actions">
+                        <button class="button outline" data-action="export">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="button" data-action="add-product">
+                            <i class="fas fa-plus"></i> Add product
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid stats">
+                    <article class="card stat">
+                        <div class="stat-top">
+                            Revenue (30 days)
+                            <span class="stat-icon"><i class="fas fa-sack-dollar"></i></span>
+                        </div>
+                        <strong>UGX 12.48M</strong>
+                        <span class="trend"><i class="fas fa-arrow-up"></i> 14.2% <span>vs last month</span></span>
+                    </article>
+
+                    <article class="card stat">
+                        <div class="stat-top">
+                            Orders
+                            <span class="stat-icon"><i class="fas fa-bag-shopping"></i></span>
+                        </div>
+                        <strong>248</strong>
+                        <span class="trend"><i class="fas fa-arrow-up"></i> 8.4% <span>vs last month</span></span>
+                    </article>
+
+                    <article class="card stat">
+                        <div class="stat-top">
+                            Store views
+                            <span class="stat-icon"><i class="fas fa-eye"></i></span>
+                        </div>
+                        <strong>12,340</strong>
+                        <span class="trend"><i class="fas fa-arrow-up"></i> 5.1% <span>vs last month</span></span>
+                    </article>
+
+                    <article class="card stat">
+                        <div class="stat-top">
+                            Pending orders
+                            <span class="stat-icon"><i class="fas fa-clock"></i></span>
+                        </div>
+                        <strong>5</strong>
+                        <span class="trend down"><i class="fas fa-arrow-down"></i> 3 need action <span>today</span></span>
+                    </article>
+                </div>
+
+                <!-- Chart + Store health -->
+                <div class="grid two-col">
+                    <div class="stack">
+                        <section class="card panel">
+                            <div class="panel-head">
+                                <h2>Sales overview</h2>
+                                <small>Last 12 months</small>
+                            </div>
+                            <div class="bars" id="salesChart"></div>
+                            <div class="legend">
+                                <span><i class="fas fa-square"></i> This year</span>
+                                <span><i class="fas fa-square grey"></i> Last year</span>
+                            </div>
+                        </section>
+
+                        <section class="card panel">
+                            <div class="panel-head">
+                                <h2>Recent orders</h2>
+                                <a href="#">View all <i class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="toolbar">
+                                <input class="search table-search" placeholder="Search order or customer..." />
+                            </div>
+
+                            <div class="table-wrap">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>ORD-1042</strong></td>
+                                            <td>
+                                                <div class="person">
+                                                    <span class="mini-avatar">MK</span>
+                                                    <span>Mariam K.<span class="subtext">2 items</span></span>
+                                                </div>
+                                            </td>
+                                            <td>2</td>
+                                            <td>UGX 190,000</td>
+                                            <td><span class="pill orange">Processing</span></td>
+                                            <td><button class="link-btn" data-action="view" aria-label="View order"><i class="fas fa-arrow-up-right-from-square"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ORD-1041</strong></td>
+                                            <td>
+                                                <div class="person">
+                                                    <span class="mini-avatar">JS</span>
+                                                    <span>John S.<span class="subtext">1 item</span></span>
+                                                </div>
+                                            </td>
+                                            <td>1</td>
+                                            <td>UGX 95,000</td>
+                                            <td><span class="pill blue">Shipped</span></td>
+                                            <td><button class="link-btn" data-action="view" aria-label="View order"><i class="fas fa-arrow-up-right-from-square"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ORD-1040</strong></td>
+                                            <td>
+                                                <div class="person">
+                                                    <span class="mini-avatar">AN</span>
+                                                    <span>Aisha N.<span class="subtext">3 items</span></span>
+                                                </div>
+                                            </td>
+                                            <td>3</td>
+                                            <td>UGX 265,000</td>
+                                            <td><span class="pill green">Delivered</span></td>
+                                            <td><button class="link-btn" data-action="view" aria-label="View order"><i class="fas fa-arrow-up-right-from-square"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ORD-1039</strong></td>
+                                            <td>
+                                                <div class="person">
+                                                    <span class="mini-avatar">RO</span>
+                                                    <span>Robert O.<span class="subtext">1 item</span></span>
+                                                </div>
+                                            </td>
+                                            <td>1</td>
+                                            <td>UGX 75,000</td>
+                                            <td><span class="pill orange">Pending</span></td>
+                                            <td><button class="link-btn" data-action="view" aria-label="View order"><i class="fas fa-arrow-up-right-from-square"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ORD-1038</strong></td>
+                                            <td>
+                                                <div class="person">
+                                                    <span class="mini-avatar">LM</span>
+                                                    <span>Lydia M.<span class="subtext">2 items</span></span>
+                                                </div>
+                                            </td>
+                                            <td>2</td>
+                                            <td>UGX 148,000</td>
+                                            <td><span class="pill red">Cancelled</span></td>
+                                            <td><button class="link-btn" data-action="view" aria-label="View order"><i class="fas fa-arrow-up-right-from-square"></i></button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="stack">
+                        <section class="card panel">
+                            <div class="panel-head">
+                                <h2>Store health</h2>
+                                <small>Updated today</small>
+                            </div>
+
+                            <div class="list">
+                                <div>
+                                    <div class="list-row">
+                                        <strong>Order fulfillment</strong>
+                                        <small>96%</small>
+                                    </div>
+                                    <div class="progress"><span style="width: 96%"></span></div>
+                                </div>
+                                <div>
+                                    <div class="list-row">
+                                        <strong>On-time delivery</strong>
+                                        <small>88%</small>
+                                    </div>
+                                    <div class="progress"><span style="width: 88%"></span></div>
+                                </div>
+                                <div>
+                                    <div class="list-row">
+                                        <strong>Response rate</strong>
+                                        <small>92%</small>
+                                    </div>
+                                    <div class="progress"><span style="width: 92%"></span></div>
+                                </div>
+                                <div>
+                                    <div class="list-row">
+                                        <strong>Customer rating</strong>
+                                        <small>4.8 / 5.0</small>
+                                    </div>
+                                    <div class="progress"><span style="width: 96%"></span></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card panel">
+                            <div class="panel-head">
+                                <h2>Top products</h2>
+                                <a href="#">Manage</a>
+                            </div>
+
+                            <div class="list">
+                                <div class="product-row">
+                                    <span class="product-thumb"><i class="fas fa-tshirt"></i></span>
+                                    <span class="meta">
+                                        <strong>Classic Cotton Oxford Shirt</strong>
+                                        <small>84 units sold</small>
+                                    </span>
+                                    <span class="amount">UGX 7.98M</span>
+                                </div>
+                                <div class="product-row">
+                                    <span class="product-thumb"><i class="fas fa-shoe-prints"></i></span>
+                                    <span class="meta">
+                                        <strong>Running Shoes Pro</strong>
+                                        <small>41 units sold</small>
+                                    </span>
+                                    <span class="amount">UGX 11.28M</span>
+                                </div>
+                                <div class="product-row">
+                                    <span class="product-thumb"><i class="fas fa-shopping-bag"></i></span>
+                                    <span class="meta">
+                                        <strong>Canvas Tote Bag</strong>
+                                        <small>67 units sold</small>
+                                    </span>
+                                    <span class="amount">UGX 3.35M</span>
+                                </div>
+                                <div class="product-row">
+                                    <span class="product-thumb"><i class="fas fa-gem"></i></span>
+                                    <span class="meta">
+                                        <strong>Minimalist Silver Watch</strong>
+                                        <small>22 units sold</small>
+                                    </span>
+                                    <span class="amount">UGX 2.64M</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card panel">
+                            <div class="panel-head">
+                                <h2>Low stock alerts</h2>
+                                <small>Restock soon</small>
+                            </div>
+
+                            <div class="list">
+                                <div>
+                                    <div class="list-row">
+                                        <strong>Classic Cotton Oxford Shirt</strong>
+                                        <small>4 left</small>
+                                    </div>
+                                    <div class="progress red"><span style="width: 12%"></span></div>
+                                </div>
+                                <div>
+                                    <div class="list-row">
+                                        <strong>Canvas Tote Bag</strong>
+                                        <small>7 left</small>
+                                    </div>
+                                    <div class="progress red"><span style="width: 20%"></span></div>
+                                </div>
+                                <div>
+                                    <div class="list-row">
+                                        <strong>Minimalist Silver Watch</strong>
+                                        <small>0 left</small>
+                                    </div>
+                                    <div class="progress red"><span style="width: 4%"></span></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="grid reviews">
+                    <article class="card review">
+                        <div class="review-head">
+                            <span class="mini-avatar">MK</span>
+                            <span>
+                                <strong style="font-size: 0.8rem;">Mariam K.</strong>
+                                <span class="subtext">Order ORD-1042</span>
+                            </span>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"The shirt quality is excellent and delivery was faster than expected. Will definitely order again."</p>
+                        <div class="meta">
+                            <span>2 days ago</span>
+                            <span class="pill green">Replied</span>
+                        </div>
+                    </article>
+
+                    <article class="card review">
+                        <div class="review-head">
+                            <span class="mini-avatar">AN</span>
+                            <span>
+                                <strong style="font-size: 0.8rem;">Aisha N.</strong>
+                                <span class="subtext">Order ORD-1040</span>
+                            </span>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <p>"Great product overall. Packaging could be a little better, but I'm happy with my purchase."</p>
+                        <div class="meta">
+                            <span>4 days ago</span>
+                            <span class="pill orange">Needs reply</span>
+                        </div>
+                    </article>
+
+                    <article class="card review">
+                        <div class="review-head">
+                            <span class="mini-avatar">JS</span>
+                            <span>
+                                <strong style="font-size: 0.8rem;">John S.</strong>
+                                <span class="subtext">Order ORD-1041</span>
+                            </span>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Fast shipping and the item matched the description perfectly. Highly recommended seller."</p>
+                        <div class="meta">
+                            <span>5 days ago</span>
+                            <span class="pill green">Replied</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+        /* ============ CHART (demo data) ============ */
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const thisYear = [42, 55, 48, 66, 58, 74, 63, 82, 70, 88, 76, 96];
+        const lastYear = [30, 38, 34, 46, 40, 52, 44, 58, 49, 62, 54, 68];
+
+        const chart = document.getElementById('salesChart');
+        chart.innerHTML = months.map((month, i) => `
+            <div class="bar-group">
+                <div class="bar secondary" style="height:${lastYear[i]}%; animation-delay:${i * 0.03}s" title="${month} (last year): ${lastYear[i]}"></div>
+                <div class="bar" style="height:${thisYear[i]}%; animation-delay:${i * 0.03 + 0.06}s" title="${month} (this year): ${thisYear[i]}"></div>
+                <span class="month">${month}</span>
+            </div>
+        `).join('');
+
+        /* ============ TOAST ============ */
+        const toastEl = document.getElementById('toast');
+        let toastTimer;
+
+        function toast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+        }
+
+        /* ============ SIDEBAR (mobile) ============ */
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const menuToggle = document.getElementById('menuToggle');
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = sidebar.classList.toggle('open');
+            overlay.classList.toggle('show', isOpen);
+        });
+
+        overlay.addEventListener('click', closeSidebar);
+
+        /* ============ SEARCH FILTER (demo) ============ */
+        document.querySelectorAll('.table-search').forEach(input => {
+            input.addEventListener('input', () => {
+                const q = input.value.toLowerCase();
+                input.closest('.panel')
+                    .querySelectorAll('tbody tr')
+                    .forEach(row => {
+                        row.hidden = !row.innerText.toLowerCase().includes(q);
+                    });
+            });
+        });
+
+        /* ============ DEMO ACTIONS ============ */
+        const messages = {
+            export: 'Export prepared (demo)',
+            'add-product': 'Product form would open here (demo)',
+            notify: 'You’re all caught up',
+            messages: '3 unread messages (demo)',
+            view: 'Order details would open here (demo)'
+        };
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+
+            const kind = btn.dataset.action;
+            toast(messages[kind] || 'Demo action');
+
+            // small status feedback for order rows
+            if (kind === 'view') {
+                const row = btn.closest('tr');
+                if (row) {
+                    row.style.background = 'rgba(255, 192, 0, 0.12)';
+                    setTimeout(() => (row.style.background = ''), 600);
+                }
+            }
+        });
+
+        /* ============ NAV (demo) ============ */
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+                toast('Page: ' + link.textContent.trim());
+                if (window.innerWidth <= 900) closeSidebar();
+            });
+        });
+
+        /* Close sidebar when resizing to desktop */
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) closeSidebar();
+        });
+    </script>
+</body>
+</html>

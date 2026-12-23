@@ -21,7 +21,7 @@
     <link rel="manifest" href="{{ asset('site.webmanifest') }}" />
 
     <!--Style-->
-    @vite(['resources/css/app.css', 'resources/css/main.css', 'resources/css/nav.css'])
+    @vite(['resources/css/app.css', 'resources/css/main.css', 'resources/css/customer-nav.css'])
 </head>
 
 <body>
@@ -44,17 +44,26 @@
                 <i id="close-nav-menu" class="fas fa-times"></i>
             </div>
             <ul class="nav-links">
-                <li><a href="{{ route('home') }}" id ="{{ !request()->is('products/Electronics', 'products/Fashion','products/Home & Kitchen', 'products/Beauty','products/Sports') ? 'nav_active' : ''}}">Home</a></li>
-                <li id="item-dropdown"><a>All Categories <i class="fas fa-chevron-down" style="font-size: 0.8rem;" aria-hidden="true"></i></a></li>
-                <li><a href="/products/Electronics" id ="{{ request()->is('products/Electronics') ? 'nav_active' : ''}}">Electronics</a></li>
-                <li><a href="/products/Fashion" id ="{{ request()->is('products/Fashion') ? 'nav_active' : ''}}">Fashion</a></li>
-                <li><a href="/products/Home & Kitchen" id ="{{ request()->is('products/Home & Kitchen') ? 'nav_active' : ''}}">Home & Kitchen</a></li>
-                <li><a href="/products/Beauty" id ="{{ request()->is('products/Beauty') ? 'nav_active' : ''}}">Beauty</a></li>
-                <li><a href="/products/Sports" id ="{{ request()->is('products/Sports') ? 'nav_active' : ''}}">Sports</a></li>
+                <li><a href="{{ route('home') }}"
+                        id="{{ !request()->is('products/Electronics', 'products/Fashion','products/Home & Kitchen', 'products/Beauty','products/Sports') ? 'nav_active' : ''}}">Home</a>
+                </li>
+                <li id="item-dropdown"><a>All Categories <i class="fas fa-chevron-down" style="font-size: 0.8rem;"
+                            aria-hidden="true"></i></a></li>
+                <li><a href="/products/Electronics"
+                        id="{{ request()->is('products/Electronics') ? 'nav_active' : ''}}">Electronics</a></li>
+                <li><a href="/products/Fashion"
+                        id="{{ request()->is('products/Fashion') ? 'nav_active' : ''}}">Fashion</a></li>
+                <li><a href="/products/Home & Kitchen"
+                        id="{{ request()->is('products/Home & Kitchen') ? 'nav_active' : ''}}">Home & Kitchen</a></li>
+                <li><a href="/products/Beauty" id="{{ request()->is('products/Beauty') ? 'nav_active' : ''}}">Beauty</a>
+                </li>
+                <li><a href="/products/Sports" id="{{ request()->is('products/Sports') ? 'nav_active' : ''}}">Sports</a>
+                </li>
                 <li><a href="#">Deals</a></li>
-                <li><a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-tag"></i> Sell Items</a></li>
+                <li><a href="#" style="color: var(--accent1); font-weight: 600;"><i class="fas fa-tag"></i> Sell
+                        Items</a></li>
             </ul>
-        </nav>    
+        </nav>
 
         <!-- FIXED: Moved dropdown-->
         <div class="categories-dropdown">

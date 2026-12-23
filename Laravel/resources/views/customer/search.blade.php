@@ -1,4 +1,4 @@
-@extends('layouts.nav')
+@extends('layouts.customer-nav')
 
 @section('content')
 
@@ -61,7 +61,7 @@
         @foreach($products as $product)
         <div
             class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-            <a href="/products/{{$product->category_id}}/{{$product->subcategory_id}}/{{$product->id}}">
+            <a href="/products/{{$product->subCategory->category_id}}/{{$product->subcategory_id}}/{{$product->id}}">
                 {{-- Image and badges --}}
                 <div class="relative">
                     <img src="{{ $product->image_url ?? asset('storage/logo/placeholder.avif') }}"
@@ -217,65 +217,76 @@
         @endphp
 
         {{-- Pagination --}}
-        @if($totalPages > 1)
-        <div class="mt-12 flex justify-center">
-            <nav class="flex items-center space-x-1" aria-label="Search results pagination">
-                {{-- Previous --}}
-                @if($currentPage > 1)
-                <a href="{{ page_url($currentPage - 1) }}"
-                    class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors">
-                    <i class="fas fa-chevron-left text-sm"></i>
-                </a>
-                @else
-                <span
-                    class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full opacity-50 cursor-not-allowed">
-                    <i class="fas fa-chevron-left text-sm"></i>
-                </span>
-                @endif
+        @if($products->hasPages())
+        @php
+        $currentPage = $products->currentPage();
+        $totalPages = $products->lastPage();
+        $startPage = max(1, $currentPage - 2);
+        $endPage = min($totalPages, $currentPage + 2);
 
-                {{-- First + ellipsis --}}
-                @if($startPage > 1)
-                <a href="{{ page_url(1) }}"
-                    class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">1</a>
-                @if($startPage > 2)
-                <span class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
-                @endif
-                @endif
-
-                {{-- Page Numbers --}}
-                @for($i = $startPage; $i <= $endPage; $i++) @if($i==$currentPage) <span
-                    class="inline-flex items-center justify-center w-10 h-10 text-white bg-[#C13608] rounded-full">{{ $i
-                    }}</span>
+        if ($currentPage <= 2) { $endPage=min(5, $totalPages); } if ($currentPage>= $totalPages - 1) {
+            $startPage = max(1, $totalPages - 4);
+            }
+            @endphp
+            <div class="mt-12 flex justify-center">
+                <nav class="flex items-center space-x-1" aria-label="Search results pagination">
+                    {{-- Previous --}}
+                    @if($currentPage > 1)
+                    <a href="{{ page_url($currentPage - 1) }}"
+                        class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors">
+                        <i class="fas fa-chevron-left text-sm"></i>
+                    </a>
                     @else
-                    <a href="{{ page_url($i) }}"
-                        class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{
-                        $i }}</a>
+                    <span
+                        class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full opacity-50 cursor-not-allowed">
+                        <i class="fas fa-chevron-left text-sm"></i>
+                    </span>
                     @endif
-                    @endfor
 
-                    {{-- Last + ellipsis --}}
-                    @if($endPage < $totalPages) @if($endPage < $totalPages - 1) <span
-                        class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
-                        @endif
-                        <a href="{{ page_url($totalPages) }}"
+                    {{-- First + ellipsis --}}
+                    @if($startPage > 1)
+                    <a href="{{ page_url(1) }}"
+                        class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">1</a>
+                    @if($startPage > 2)
+                    <span class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
+                    @endif
+                    @endif
+
+                    {{-- Page Numbers --}}
+                    @for($i = $startPage; $i <= $endPage; $i++) @if($i==$currentPage) <span
+                        class="inline-flex items-center justify-center w-10 h-10 text-white bg-[#C13608] rounded-full">
+                        {{ $i
+                        }}</span>
+                        @else
+                        <a href="{{ page_url($i) }}"
                             class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{
-                            $totalPages }}</a>
+                            $i }}</a>
                         @endif
+                        @endfor
 
-                        {{-- Next --}}
-                        @if($currentPage < $totalPages) <a href="{{ page_url($currentPage + 1) }}"
-                            class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors">
-                            <i class="fas fa-chevron-right text-sm"></i>
-                            </a>
-                            @else
-                            <span
-                                class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full opacity-50 cursor-not-allowed">
-                                <i class="fas fa-chevron-right text-sm"></i>
-                            </span>
+                        {{-- Last + ellipsis --}}
+                        @if($endPage < $totalPages) @if($endPage < $totalPages - 1) <span
+                            class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
                             @endif
-            </nav>
-        </div>
-        @endif
+                            <a href="{{ page_url($totalPages) }}"
+                                class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{
+                                $totalPages }}</a>
+                            @endif
+
+                            {{-- Next --}}
+                            @if($currentPage < $totalPages) <a href="{{ page_url($currentPage + 1) }}"
+                                class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors">
+                                <i class="fas fa-chevron-right text-sm"></i>
+                                </a>
+                                @else
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full opacity-50 cursor-not-allowed">
+                                    <i class="fas fa-chevron-right text-sm"></i>
+                                </span>
+                                @endif
+                </nav>
+            </div>
+            @endif
 </div>
 @endsection
 

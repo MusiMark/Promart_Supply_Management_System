@@ -1,30 +1,41 @@
 <!-- resources/views/order_confirmation.blade.php -->
-@extends('layouts.nonav')
+@extends('layouts.customer-nonav')
 
 @section('title', "Order:{$order->id} Confirmed")
 
 @section('content')
 <style>
     @keyframes pop {
-            0%   { transform: scale(0); opacity: 0; }
-            60%  { transform: scale(1.15); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
+        0% {
+            transform: scale(0);
+            opacity: 0;
         }
 
-        .success-check {
-            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        60% {
+            transform: scale(1.15);
+            opacity: 1;
         }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .success-check {
+        animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
 </style>
 @php
-    $itemCount     = $items->sum('quantity');
-    $subtotal      = $items->sum(fn ($item) => $item->quantity * $item->price);
-    $shipping      = max(0, $order->amount - $subtotal);
+$itemCount = $items->sum('quantity');
+$subtotal = $items->sum(fn ($item) => $item->quantity * $item->price);
+$shipping = max(0, $order->amount - $subtotal);
 
-    $statusDisplay = ucfirst(strtolower($order->status));
-    $style         = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' => 'bg-gray-500'];
+$statusDisplay = ucfirst(strtolower($order->status));
+$style = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' => 'bg-gray-500'];
 
-    $createdAt     = date('d M Y, h:i A', strtotime($order->created_at));
-    $deliveryAt    = $order->delivery_date ? date('d M Y', strtotime($order->delivery_date)) : 'TBD';
+$createdAt = date('d M Y, h:i A', strtotime($order->created_at));
+$deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_date)) : 'TBD';
 @endphp
 
 <!-- ============================= MAIN ============================= -->
@@ -34,7 +45,8 @@
         <!-- ============ SUCCESS BANNER ============ -->
         <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-8 sm:p-10 text-center mb-6">
 
-            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 success-check">
+            <div
+                class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 success-check">
                 <i class="fas fa-check text-3xl text-green-600"></i>
             </div>
 
@@ -58,7 +70,8 @@
             </p>
 
             <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-xs">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold">
                     <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
                     Pending
                 </span>
@@ -79,34 +92,36 @@
 
             <!-- Items -->
             @if(count($items))
-                <ul class="divide-y divide-gray-100">
-                    @foreach($items as $item)
-                        @php $lineTotal = $item->quantity * $item->price; @endphp
+            <ul class="divide-y divide-gray-100">
+                @foreach($items as $item)
+                @php $lineTotal = $item->quantity * $item->price; @endphp
 
-                        <li class="p-5 flex items-center gap-4">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center">
-                                <img src="{{ asset($item->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $item->product_name }}" class="w-full h-full object-cover" loading="lazy">
-                            </div>
+                <li class="p-5 flex items-center gap-4">
+                    <div
+                        class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center">
+                        <img src="{{ asset($item->product->image_url ?? 'storage/logo/placeholder.avif') }}"
+                            alt="{{ $item->product_name }}" class="w-full h-full object-cover" loading="lazy">
+                    </div>
 
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-medium text-gray-900 truncate">
-                                    {{ $item->product_name }}
-                                </p>
-                                <p class="text-xs text-gray-500 mt-0.5">
-                                    Qty {{ $item->quantity }} × UGX {{ number_format($item->price, 2) }}
-                                </p>
-                            </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900 truncate">
+                            {{ $item->product->product_name }}
+                        </p>
+                        <p class="text-xs text-gray-500 mt-0.5">
+                            Qty {{ $item->quantity }} × UGX {{ number_format($item->price, 2) }}
+                        </p>
+                    </div>
 
-                            <p class="text-sm font-semibold text-gray-900 whitespace-nowrap">
-                                UGX {{ number_format($lineTotal, 2) }}
-                            </p>
-                        </li>
-                    @endforeach
-                </ul>
+                    <p class="text-sm font-semibold text-gray-900 whitespace-nowrap">
+                        UGX {{ number_format($lineTotal, 2) }}
+                    </p>
+                </li>
+                @endforeach
+            </ul>
             @else
-                <div class="p-10 text-center text-sm text-gray-500">
-                    No items recorded for this order.
-                </div>
+            <div class="p-10 text-center text-sm text-gray-500">
+                No items recorded for this order.
+            </div>
             @endif
 
             <!-- Totals -->
@@ -120,12 +135,12 @@
                     </div>
 
                     @if($shipping > 0)
-                        <div class="flex items-center justify-between">
-                            <dt class="text-gray-500">Shipping &amp; handling</dt>
-                            <dd class="text-gray-900 whitespace-nowrap">
-                                UGX {{ number_format($shipping, 2) }}
-                            </dd>
-                        </div>
+                    <div class="flex items-center justify-between">
+                        <dt class="text-gray-500">Shipping &amp; handling</dt>
+                        <dd class="text-gray-900 whitespace-nowrap">
+                            UGX {{ number_format($shipping, 2) }}
+                        </dd>
+                    </div>
                     @endif
 
                     <div class="flex items-center justify-between pt-3 mt-3 border-t border-gray-200">
@@ -150,7 +165,8 @@
 
                 <div>
                     <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Payment Method</p>
-                    <p class="text-gray-900 font-medium mt-1">{{ $order->payment_method ? ucwords(str_replace('_', ' ', $order->payment_method)) : '—' }}</p>
+                    <p class="text-gray-900 font-medium mt-1">{{ $order->payment_method ? ucwords(str_replace('_', ' ',
+                        $order->payment_method)) : '—' }}</p>
                 </div>
 
                 <div class="sm:col-span-2">
@@ -166,13 +182,13 @@
         <!-- ============ ACTIONS ============ -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a href="{{ route('home') }}"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg text-white bg-[#C13608] hover:bg-[#D24C0E] transition-colors">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg text-white bg-[#C13608] hover:bg-[#D24C0E] transition-colors">
                 <i class="fas fa-shopping-bag text-xs"></i>
                 Continue Shopping
             </a>
 
             <a href="{{ route('orders.show', $order->id) }}"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 transition">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 transition">
                 <i class="far fa-eye text-xs"></i>
                 View Order Details
             </a>
@@ -183,8 +199,8 @@
             <p>
                 Need help with your order?
                 <a href="#" class="text-orange-600 hover:text-orange-700 font-medium">Contact Support</a>
-                <span class="mx-2 text-gray-300">·</span>
-                <a href="#" class="text-orange-600 hover:text-orange-700 font-medium">Track Order</a>
+                {{-- <span class="mx-2 text-gray-300">·</span>
+                <a href="#" class="text-orange-600 hover:text-orange-700 font-medium">Track Order</a> --}}
             </p>
         </div>
 

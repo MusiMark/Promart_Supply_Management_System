@@ -12,11 +12,6 @@
     --card-shadow: rgba(0, 0, 0, 0.08);
 }
 
-::selection {
-    background-color: #FFC000;
-    color: #111111;
-}
-
 body {
     background-color: var(--light-bg);
     color: var(--text);

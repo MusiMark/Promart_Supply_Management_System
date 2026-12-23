@@ -1,4 +1,4 @@
-@extends('layouts.nav')
+@extends('layouts.customer-nav')
 
 @section('title', $sub_category ?? $category)
 
@@ -20,7 +20,7 @@
         <h1 class="text-3xl font-bold text-gray-800 mb-2">Shop For {{ $category }}</h1>
         <div class="flex items-center text-gray-600">
             <a href="{{ route('home') }}" class="hover:text-[#C13608] transition-colors">Home</a>
-           <span class="mx-2">></span>
+            <span class="mx-2">></span>
             <span class="text-[#C13608]">{{ $category }}</span>
         </div>
         @endif
@@ -32,7 +32,8 @@
         <div class="flex items-center mb-4 md:mb-0">
             <span class="mr-3 text-gray-700">Filter:</span>
             <div class="relative">
-                <select class="appearance-none bg-white border border-gray-300 rounded-md py-2 px-4 pr-8 leading-tight focus:outline-none focus:ring-2 focus:ring-[#FFC000] transition-shadow">
+                <select
+                    class="appearance-none bg-white border border-gray-300 rounded-md py-2 px-4 pr-8 leading-tight focus:outline-none focus:ring-2 focus:ring-[#FFC000] transition-shadow">
                     <option>All Categories</option>
                     <option>Electronics</option>
                     <option>Fashion</option>
@@ -49,7 +50,8 @@
         <div class="flex items-center">
             <span class="mr-3 text-gray-700">Sort by:</span>
             <div class="relative">
-                <select class="appearance-none bg-white border border-gray-300 rounded-md py-2 px-4 pr-8 leading-tight focus:outline-none focus:ring-2 focus:ring-[#FFC000] transition-shadow">
+                <select
+                    class="appearance-none bg-white border border-gray-300 rounded-md py-2 px-4 pr-8 leading-tight focus:outline-none focus:ring-2 focus:ring-[#FFC000] transition-shadow">
                     <option>Featured</option>
                     <option>Price: Low to High</option>
                     <option>Price: High to Low</option>
@@ -63,93 +65,103 @@
         </div>
     </div>
 
-   
+
 
     {{-- Products Grid --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         @foreach($products as $product)
-        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-            <a href="{{ route('products.show', ['category' => $product->subCategory->category_id,'sub_category' => $product->subcategory_id,'product_id' => $product->id]) }}">
-            {{-- Image and badges --}}
-            <div class="relative">
-                <img src="{{ asset($product->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $product->product_name }}" class="w-full h-56 object-cover" />
-                <div class="absolute top-3 left-3 flex flex-col space-y-2">
-                    @if(isset($product->badge))
+        <div
+            class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+            <a
+                href="{{ route('products.show', ['category' => $product->subCategory->category_id,'sub_category' => $product->subcategory_id,'product' => $product->id]) }}">
+                {{-- Image and badges --}}
+                <div class="relative">
+                    <img src="{{ asset($product->image_url ?? 'storage/logo/placeholder.avif') }}"
+                        alt="{{ $product->product_name }}" class="w-full h-56 object-cover" />
+                    <div class="absolute top-3 left-3 flex flex-col space-y-2">
+                        @if(isset($product->badge))
                         <span class="bg-[#C13608] text-white text-xs font-semibold px-3 py-1 rounded-full">
                             {{ $product->badge }}
                         </span>
-                    @endif
-                    @if(isset($product->discount))
+                        @endif
+                        @if(isset($product->discount))
                         <span class="bg-[#FFC000] text-gray-900 text-xs font-semibold px-3 py-1 rounded-full">
                             {{ $product->discount }}
                         </span>
-                    @endif
-                </div>
-            </div>
-            {{-- Product Info --}}
-            <div class="p-4 flex flex-col flex-grow">
-                {{-- Ratings --}}
-                <div class="flex items-center mb-2">
-                    <div class="flex text-yellow-400">
-                        @for($i = 1; $i <= 5; $i++)
-                            @if($i <= floor($product->ratings))
-                                <i class="fas fa-star text-sm"></i>
-                            @elseif($i == ceil($product->ratings) && !is_int($product->ratings))
-                                <i class="fas fa-star-half-alt text-sm"></i>
-                            @else
-                                <i class="far fa-star text-sm"></i>
-                            @endif
-                        @endfor
-                    </div>
-                    <span class="text-gray-500 text-xs ml-2">({{ $product->previews }})</span>
-                </div>
-                {{-- Name & Description --}}
-                <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ $product->product_name }}</h3>
-                <p class="text-gray-600 text-sm mb-3 flex-grow">{{ $product->description }}</p>
-
-                {{-- Price --}}
-                <div class="flex items-center justify-between mt-auto">
-                    <div>
-                        <div class="text-lg font-bold text-[#C13608]">UGX {{ $product->price }}</div>
-                    </div>
-                    {{-- Cart Controls --}}
-                    <div class="product-cart-controls" data-product-id="{{ $product->id }}">
-                        @if (session()->has('cart') && isset(session('cart')[$product->id]))
-                        {{-- Add Button --}}
-                        <button class="add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-medium py-2 px-4 rounded-full transition flex items-center hidden" data-loading="false" data-quantity="0">
-                            <i class="fas fa-shopping-cart mr-2 text-sm"></i> Add
-                        </button>
-                        {{-- Quantity Controls (hidden initially) --}}
-                        <div class="quantity-controls flex items-center space-x-2" data-quantity="0">
-                            <button class="decrease-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-                                <i class="fas fa-minus text-xs"></i>
-                            </button>
-                            <span class="qty w-6 text-center">{{ session('cart')[$product->id]['quantity']}}</span>
-                            <button class="increase-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-                                <i class="fas fa-plus text-xs"></i>
-                            </button>
-                            <span class="added-text ml-2 text-sm text-gray-700 hidden md:inline">Added</span>
-                        </div>
-                        @else
-                        {{-- Add Button --}}
-                        <button class="add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-medium py-2 px-4 rounded-full transition flex items-center unset-all" data-loading="false" data-quantity="0">
-                            <i class="fas fa-shopping-cart mr-2 text-sm"></i> Add
-                        </button>
-                        {{-- Quantity Controls (hidden initially) --}}
-                        <div class="quantity-controls flex items-center space-x-2 hidden" data-quantity="0">
-                            <button class="decrease-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-                                <i class="fas fa-minus text-xs"></i>
-                            </button>
-                            <span class="qty w-6 text-center">0</span>
-                            <button class="increase-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-                                <i class="fas fa-plus text-xs"></i>
-                            </button>
-                            <span class="added-text ml-2 text-sm text-gray-700 hidden md:inline">Added</span>
-                        </div>
                         @endif
                     </div>
                 </div>
-            </div>
+                {{-- Product Info --}}
+                <div class="p-4 flex flex-col flex-grow">
+                    {{-- Ratings --}}
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            @for($i = 1; $i <= 5; $i++) @if($i <=floor($product->ratings))
+                                <i class="fas fa-star text-sm"></i>
+                                @elseif($i == ceil($product->ratings) && !is_int($product->ratings))
+                                <i class="fas fa-star-half-alt text-sm"></i>
+                                @else
+                                <i class="far fa-star text-sm"></i>
+                                @endif
+                                @endfor
+                        </div>
+                        <span class="text-gray-500 text-xs ml-2">({{ $product->previews }})</span>
+                    </div>
+                    {{-- Name & Description --}}
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ $product->product_name }}</h3>
+                    <p class="text-gray-600 text-sm mb-3 flex-grow">{{ $product->description }}</p>
+
+                    {{-- Price --}}
+                    <div class="flex items-center justify-between mt-auto">
+                        <div>
+                            <div class="text-lg font-bold text-[#C13608]">UGX {{ $product->price }}</div>
+                        </div>
+                        {{-- Cart Controls --}}
+                        <div class="product-cart-controls" data-product-id="{{ $product->id }}">
+                            @if (session()->has('cart') && isset(session('cart')[$product->id]))
+                            {{-- Add Button --}}
+                            <button
+                                class="add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-medium py-2 px-4 rounded-full transition flex items-center hidden"
+                                data-loading="false" data-quantity="0">
+                                <i class="fas fa-shopping-cart mr-2 text-sm"></i> Add
+                            </button>
+                            {{-- Quantity Controls (hidden initially) --}}
+                            <div class="quantity-controls flex items-center space-x-2" data-quantity="0">
+                                <button
+                                    class="decrease-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="qty w-6 text-center">{{ session('cart')[$product->id]['quantity']}}</span>
+                                <button
+                                    class="increase-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                                <span class="added-text ml-2 text-sm text-gray-700 hidden md:inline">Added</span>
+                            </div>
+                            @else
+                            {{-- Add Button --}}
+                            <button
+                                class="add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-medium py-2 px-4 rounded-full transition flex items-center unset-all"
+                                data-loading="false" data-quantity="0">
+                                <i class="fas fa-shopping-cart mr-2 text-sm"></i> Add
+                            </button>
+                            {{-- Quantity Controls (hidden initially) --}}
+                            <div class="quantity-controls flex items-center space-x-2 hidden" data-quantity="0">
+                                <button
+                                    class="decrease-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="qty w-6 text-center">0</span>
+                                <button
+                                    class="increase-qty bg-gray-200 hover:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                                <span class="added-text ml-2 text-sm text-gray-700 hidden md:inline">Added</span>
+                            </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
             </a>
         </div>
         @endforeach
@@ -158,61 +170,64 @@
     {{-- Pagination --}}
     @if($products->hasPages())
     @php
-        $currentPage = $products->currentPage();
-        $totalPages  = $products->lastPage();
-        $startPage   = max(1, $currentPage - 2);
-        $endPage     = min($totalPages, $currentPage + 2);
+    $currentPage = $products->currentPage();
+    $totalPages = $products->lastPage();
+    $startPage = max(1, $currentPage - 2);
+    $endPage = min($totalPages, $currentPage + 2);
 
-        if ($currentPage <= 2) {
-            $endPage = min(5, $totalPages);
+    if ($currentPage <= 2) { $endPage=min(5, $totalPages); } if ($currentPage>= $totalPages - 1) {
+        $startPage = max(1, $totalPages - 4);
         }
-        if ($currentPage >= $totalPages - 1) {
-            $startPage = max(1, $totalPages - 4);
-        }
-    @endphp
-    <div class="mt-12 flex justify-center">
-        <nav class="flex items-center space-x-1">
-            {{-- Previous --}}
-            <a href="{{ $currentPage > 1 ? '?page=' . ($currentPage -1) : '#' }}" class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors {{ $currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : '' }}">
-                <i class="fas fa-chevron-left text-sm"></i>
-            </a>
-            
-            {{-- Page Numbers --}}
-            @if($startPage > 1)
-                <a href="?page=1" class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">1</a>
+        @endphp
+        <div class="mt-12 flex justify-center">
+            <nav class="flex items-center space-x-1">
+                {{-- Previous --}}
+                <a href="{{ $currentPage > 1 ? '?page=' . ($currentPage -1) : '#' }}"
+                    class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors {{ $currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : '' }}">
+                    <i class="fas fa-chevron-left text-sm"></i>
+                </a>
+
+                {{-- Page Numbers --}}
+                @if($startPage > 1)
+                <a href="?page=1"
+                    class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">1</a>
                 @if($startPage > 2)
                 <span class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
                 @endif
-            @endif
-            
-            @for($i = $startPage; $i <= $endPage; $i++)
-                @if($i == $currentPage)
-                <span class="inline-flex items-center justify-center w-10 h-10 text-white bg-[#C13608] rounded-full">{{ $i }}</span>
-                @else
-                <a href="?page={{ $i }}" class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{ $i }}</a>
                 @endif
-            @endfor
-            
-            @if($endPage < $totalPages)
-                @if($endPage < $totalPages -1)
-                <span class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
-                @endif
-                <a href="?page={{ $totalPages }}" class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{ $totalPages }}</a>
-            @endif
-            
-            {{-- Next --}}
-            <a href="{{ $currentPage < $totalPages ? '?page=' . ($currentPage+1) : '#' }}" class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors {{ $currentPage >= $totalPages ? 'opacity-50 cursor-not-allowed' : '' }}">
-                <i class="fas fa-chevron-right text-sm"></i>
-            </a>
-        </nav>
-    </div>
-    @endif
+
+                @for($i = $startPage; $i <= $endPage; $i++) @if($i==$currentPage) <span
+                    class="inline-flex items-center justify-center w-10 h-10 text-white bg-[#C13608] rounded-full">{{ $i
+                    }}</span>
+                    @else
+                    <a href="?page={{ $i }}"
+                        class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{
+                        $i }}</a>
+                    @endif
+                    @endfor
+
+                    @if($endPage < $totalPages) @if($endPage < $totalPages -1) <span
+                        class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
+                        @endif
+                        <a href="?page={{ $totalPages }}"
+                            class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{
+                            $totalPages }}</a>
+                        @endif
+
+                        {{-- Next --}}
+                        <a href="{{ $currentPage < $totalPages ? '?page=' . ($currentPage+1) : '#' }}"
+                            class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors {{ $currentPage >= $totalPages ? 'opacity-50 cursor-not-allowed' : '' }}">
+                            <i class="fas fa-chevron-right text-sm"></i>
+                        </a>
+            </nav>
+        </div>
+        @endif
 </div>
 @endsection
 
 @section('script')
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
     // Define routes and CSRF token
     const cartAddUrl = "{{ route('cart.add') }}";
     const cartUpdateUrl = "{{ route('cart.update') }}";

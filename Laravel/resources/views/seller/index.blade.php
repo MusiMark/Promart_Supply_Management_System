@@ -1,4 +1,4 @@
-@extends('layouts.nonav')
+@extends('layouts.seller')
 
 @section('title', 'Vendor')
 

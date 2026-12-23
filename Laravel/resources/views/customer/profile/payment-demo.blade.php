@@ -1,16 +1,16 @@
-@extends('layouts.nonav')
+@extends('layouts.customer-nonav')
 
 @section('title', 'Payment Methods- Demo')
 
 @section('content')
 @php
-    /* ---------- Transaction rows for the table ---------- */
-    $statusMeta = [
-        'succeeded' => ['label' => 'Paid',     'class' => 'bg-green-50 text-green-600'],
-        'pending'   => ['label' => 'Pending',  'class' => 'bg-amber-50 text-amber-700'],
-        'failed'    => ['label' => 'Failed',   'class' => 'bg-red-50 text-red-600'],
-        'refunded'  => ['label' => 'Refunded', 'class' => 'bg-amber-50 text-amber-700'],
-    ];
+/* ---------- Transaction rows for the table ---------- */
+$statusMeta = [
+'succeeded' => ['label' => 'Paid', 'class' => 'bg-green-50 text-green-600'],
+'pending' => ['label' => 'Pending', 'class' => 'bg-amber-50 text-amber-700'],
+'failed' => ['label' => 'Failed', 'class' => 'bg-red-50 text-red-600'],
+'refunded' => ['label' => 'Refunded', 'class' => 'bg-amber-50 text-amber-700'],
+];
 
 @endphp
 
@@ -52,7 +52,8 @@
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-gray-600">Default method</span>
-                            <span class="font-semibold text-gray-900 text-right" id="summaryDefaultLabel">{{ $defaultLabel }}</span>
+                            <span class="font-semibold text-gray-900 text-right" id="summaryDefaultLabel">{{
+                                $defaultLabel }}</span>
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-gray-600">Wallet balance</span>
@@ -68,7 +69,8 @@
                     </div>
                     <div class="p-5 text-sm text-gray-600 space-y-3">
                         <p>Having trouble with mobile money or cash on delivery? Our support team is available 24/7.</p>
-                        <a href="#" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition w-full">
+                        <a href="#"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition w-full">
                             <i class="fas fa-life-ring"></i> Contact Support
                         </a>
                     </div>
@@ -79,29 +81,39 @@
             <div class="w-full lg:w-3/4">
 
                 @if(session('status'))
-                    <div class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-                        <i class="fas fa-check-circle"></i>
-                        <span>{{ session('status') }}</span>
-                    </div>
+                <div
+                    class="mb-4 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                    <i class="fas fa-check-circle"></i>
+                    <span>{{ session('status') }}</span>
+                </div>
                 @endif
 
                 <!-- Wallet -->
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-gradient-to-br from-gray-800 to-gray-700 p-6 text-white relative overflow-hidden">
-                    <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-yellow-400/20 blur-2xl pointer-events-none"></div>
+                <div
+                    class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-gradient-to-br from-gray-800 to-gray-700 p-6 text-white relative overflow-hidden">
+                    <div
+                        class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-yellow-400/20 blur-2xl pointer-events-none">
+                    </div>
                     <div class="relative z-10">
                         <div class="text-xs font-medium uppercase tracking-wider text-white/70">Wallet Balance</div>
                         <div class="mt-1 flex items-baseline gap-1 text-3xl font-bold">
-                            UGX {{ number_format($walletBalance) }} <small class="text-sm font-normal text-white/60">UGX</small>
+                            UGX {{ number_format($walletBalance) }} <small
+                                class="text-sm font-normal text-white/60">UGX</small>
                         </div>
-                        <div class="mt-2 inline-flex items-center gap-1 rounded-full bg-yellow-400/15 px-3 py-1 text-xs font-semibold text-yellow-300">
+                        <div
+                            class="mt-2 inline-flex items-center gap-1 rounded-full bg-yellow-400/15 px-3 py-1 text-xs font-semibold text-yellow-300">
                             <i class="fas fa-star"></i> {{ number_format($rewardPoints) }} reward points · Gold Member
                         </div>
                     </div>
                     <div class="relative z-10 flex flex-wrap gap-2">
-                        <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm hover:bg-white/20 transition" id="topUpBtn">
+                        <button type="button"
+                            class="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm hover:bg-white/20 transition"
+                            id="topUpBtn">
                             <i class="fas fa-plus"></i> Top Up
                         </button>
-                        <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-yellow-300 transition" id="useWalletBtn">
+                        <button type="button"
+                            class="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-yellow-300 transition"
+                            id="useWalletBtn">
                             <i class="fas fa-bolt"></i> Auto-apply at Checkout
                         </button>
                     </div>
@@ -113,7 +125,8 @@
                         <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
                             <i class="fas fa-mobile-alt text-orange-700"></i> Mobile Money
                         </h2>
-                        <span class="text-xs text-gray-500" id="momoCountLabel">{{ $momoCount }} account{{ $momoCount === 1 ? '' : 's' }} on file</span>
+                        <span class="text-xs text-gray-500" id="momoCountLabel">{{ $momoCount }} account{{ $momoCount
+                            === 1 ? '' : 's' }} on file</span>
                     </div>
                     <div class="p-6">
                         <div id="momoEmpty" class="hidden flex-col items-center justify-center py-10 text-center">
@@ -121,8 +134,11 @@
                                 <i class="fas fa-mobile-alt text-2xl text-gray-400"></i>
                             </div>
                             <p class="text-sm font-medium text-gray-700">No mobile money accounts yet</p>
-                            <p class="text-xs text-gray-500 mt-1">Add an MTN MoMo or Airtel Money number to get started.</p>
-                            <button type="button" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600 transition" onclick="openMomoModal()">
+                            <p class="text-xs text-gray-500 mt-1">Add an MTN MoMo or Airtel Money number to get started.
+                            </p>
+                            <button type="button"
+                                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600 transition"
+                                onclick="openMomoModal()">
                                 <i class="fas fa-plus"></i> Add Mobile Money
                             </button>
                         </div>
@@ -131,11 +147,13 @@
                             <!-- JS-populated from window.PAYMENT_PAGE_DATA -->
                         </div>
 
-                        <div class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
+                        <div
+                            class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
                             <i class="fas fa-lock mt-0.5 shrink-0 text-base"></i>
                             <div>
                                 <strong>Your payment information is secure.</strong>
-                                We use industry-standard encryption and never store your full mobile money number on our servers.
+                                We use industry-standard encryption and never store your full mobile money number on our
+                                servers.
                             </div>
                         </div>
                     </div>
@@ -147,7 +165,8 @@
                         <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
                             <i class="fas fa-credit-card text-orange-700"></i> Cards
                         </h2>
-                        <span class="text-xs text-gray-500" id="cardCountLabel">{{ $cardCount }} card{{ $cardCount === 1 ? '' : 's' }} on file</span>
+                        <span class="text-xs text-gray-500" id="cardCountLabel">{{ $cardCount }} card{{ $cardCount === 1
+                            ? '' : 's' }} on file</span>
                     </div>
                     <div class="p-6">
                         <div id="cardEmpty" class="hidden flex-col items-center justify-center py-10 text-center">
@@ -155,8 +174,11 @@
                                 <i class="fas fa-credit-card text-2xl text-gray-400"></i>
                             </div>
                             <p class="text-sm font-medium text-gray-700">No cards saved yet</p>
-                            <p class="text-xs text-gray-500 mt-1">Add a Visa, Mastercard or Amex card to pay by card.</p>
-                            <button type="button" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600 transition" onclick="openCardModal()">
+                            <p class="text-xs text-gray-500 mt-1">Add a Visa, Mastercard or Amex card to pay by card.
+                            </p>
+                            <button type="button"
+                                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-orange-600 transition"
+                                onclick="openCardModal()">
                                 <i class="fas fa-plus"></i> Add Card
                             </button>
                         </div>
@@ -165,11 +187,13 @@
                             <!-- JS-populated from window.PAYMENT_PAGE_DATA -->
                         </div>
 
-                        <div class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
+                        <div
+                            class="mt-5 flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
                             <i class="fas fa-lock mt-0.5 shrink-0 text-base"></i>
                             <div>
                                 <strong>Your card details are secure.</strong>
-                                We use 256-bit encryption and PCI-DSS compliant processing. Your full card number is never stored.
+                                We use 256-bit encryption and PCI-DSS compliant processing. Your full card number is
+                                never stored.
                             </div>
                         </div>
                     </div>
@@ -183,26 +207,36 @@
                         </h2>
                     </div>
                     <div class="p-6">
-                        <div id="codRow" class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-gray-200 p-4 transition {{ $codEnabled ? '' : 'opacity-50' }}" data-payment-id="cod" data-payment-label="Cash on Delivery" data-type="cod">
+                        <div id="codRow"
+                            class="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-gray-200 p-4 transition {{ $codEnabled ? '' : 'opacity-50' }}"
+                            data-payment-id="cod" data-payment-label="Cash on Delivery" data-type="cod">
                             <div class="flex items-center gap-3">
-                                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
+                                <div
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
                                     <i class="fas fa-truck text-lg"></i>
                                 </div>
                                 <div>
                                     <h4 class="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-900">
                                         Cash on Delivery
-                                        <span class="inline-flex items-center gap-1 rounded-full {{ $codEnabled ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-500' }} px-2.5 py-0.5 text-[0.72rem] font-semibold" id="codBadge"><i class="fas fa-circle text-[0.55rem]"></i> {{ $codEnabled ? 'Enabled' : 'Disabled' }}</span>
+                                        <span
+                                            class="inline-flex items-center gap-1 rounded-full {{ $codEnabled ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-500' }} px-2.5 py-0.5 text-[0.72rem] font-semibold"
+                                            id="codBadge"><i class="fas fa-circle text-[0.55rem]"></i> {{ $codEnabled ?
+                                            'Enabled' : 'Disabled' }}</span>
                                     </h4>
                                     <p class="mt-0.5 text-xs text-gray-500">Pay in cash when your order arrives</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
-                                <button type="button" id="codDefaultBtn" class="set-default-btn inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-500 transition disabled:cursor-not-allowed [&:not(.active):hover]:border-yellow-400 [&:not(.active):hover]:text-orange-700 [&.active]:border-green-600 [&.active]:bg-green-50 [&.active]:text-green-600" {{ $codEnabled ? '' : 'disabled' }}>
+                                <button type="button" id="codDefaultBtn"
+                                    class="set-default-btn inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-500 transition disabled:cursor-not-allowed [&:not(.active):hover]:border-yellow-400 [&:not(.active):hover]:text-orange-700 [&.active]:border-green-600 [&.active]:bg-green-50 [&.active]:text-green-600"
+                                    {{ $codEnabled ? '' : 'disabled' }}>
                                     <i class="fas fa-star"></i> Set Default
                                 </button>
                                 <label class="relative inline-flex h-[26px] w-[46px] cursor-pointer items-center">
-                                    <input type="checkbox" id="codToggle" class="peer sr-only" {{ $codEnabled ? 'checked' : '' }}>
-                                    <span class="absolute inset-0 rounded-full bg-gray-300 transition peer-checked:bg-orange-700 peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-400/40 after:absolute after:bottom-[3px] after:left-[3px] after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition after:content-[''] peer-checked:after:translate-x-5"></span>
+                                    <input type="checkbox" id="codToggle" class="peer sr-only" {{ $codEnabled
+                                        ? 'checked' : '' }}>
+                                    <span
+                                        class="absolute inset-0 rounded-full bg-gray-300 transition peer-checked:bg-orange-700 peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-400/40 after:absolute after:bottom-[3px] after:left-[3px] after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition after:content-[''] peer-checked:after:translate-x-5"></span>
                                 </label>
                             </div>
                         </div>
@@ -215,7 +249,9 @@
                         <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
                             <i class="fas fa-building-columns text-orange-700"></i> Bank Transfer
                         </h2>
-                        <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-gray-500">Coming Soon</span>
+                        <span
+                            class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-gray-500">Coming
+                            Soon</span>
                     </div>
                     <div class="p-6">
                         <div class="flex flex-col items-center justify-center py-8 text-center">
@@ -224,7 +260,8 @@
                             </div>
                             <p class="text-sm font-medium text-gray-700">Coming Soon</p>
                             <p class="text-xs text-gray-500 mt-1 max-w-sm">
-                                We're working on adding bank transfer support for Stanbic, Centenary, DFCU, Standard Chartered and more.
+                                We're working on adding bank transfer support for Stanbic, Centenary, DFCU, Standard
+                                Chartered and more.
                             </p>
                         </div>
                     </div>
@@ -236,7 +273,9 @@
                         <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
                             <i class="fas fa-globe text-orange-700"></i> International Payments
                         </h2>
-                        <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-gray-500">Coming Soon</span>
+                        <span
+                            class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-[0.72rem] font-semibold text-gray-500">Coming
+                            Soon</span>
                     </div>
                     <div class="p-6">
                         <div class="flex flex-col items-center justify-center py-8 text-center">
@@ -257,32 +296,44 @@
                         <h2 class="flex items-center gap-2 text-base font-semibold text-gray-800">
                             <i class="fas fa-map-location-dot text-orange-700"></i> Billing Address
                         </h2>
-                        <button type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition" id="addBillingBtn">
+                        <button type="button"
+                            class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
+                            id="addBillingBtn">
                             <i class="fas fa-plus"></i> Add Address
                         </button>
                     </div>
                     <div class="p-6" id="billingList">
-                        <div class="group mb-3 flex cursor-pointer items-center gap-4 rounded-lg border border-gray-200 p-4 transition last:mb-0 hover:border-yellow-400/50 [&.selected]:border-orange-700 [&.selected]:bg-yellow-400/5" data-address="home">
-                            <div class="relative h-5 w-5 shrink-0 rounded-full border-2 border-gray-200 transition [.selected_&]:border-orange-700">
-                                <div class="absolute inset-[3px] hidden rounded-full bg-orange-700 [.selected_&]:block"></div>
+                        <div class="group mb-3 flex cursor-pointer items-center gap-4 rounded-lg border border-gray-200 p-4 transition last:mb-0 hover:border-yellow-400/50 [&.selected]:border-orange-700 [&.selected]:bg-yellow-400/5"
+                            data-address="home">
+                            <div
+                                class="relative h-5 w-5 shrink-0 rounded-full border-2 border-gray-200 transition [.selected_&]:border-orange-700">
+                                <div class="absolute inset-[3px] hidden rounded-full bg-orange-700 [.selected_&]:block">
+                                </div>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <h4 class="text-sm font-semibold text-gray-900">Home <span class="ml-1 inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-blue-600"><i class="fas fa-circle text-[0.55rem]"></i> Default</span></h4>
+                                <h4 class="text-sm font-semibold text-gray-900">Home <span
+                                        class="ml-1 inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[0.72rem] font-semibold text-blue-600"><i
+                                            class="fas fa-circle text-[0.55rem]"></i> Default</span></h4>
                                 <p class="mt-0.5 text-xs text-gray-500">Plot 12, Ntinda Road, Kampala, Uganda</p>
                             </div>
-                            <button type="button" class="edit-billing inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                            <button type="button"
+                                class="edit-billing inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
                                 <i class="fas fa-pen"></i> Edit
                             </button>
                         </div>
-                        <div class="group mb-3 flex cursor-pointer items-center gap-4 rounded-lg border border-gray-200 p-4 transition last:mb-0 hover:border-yellow-400/50 [&.selected]:border-orange-700 [&.selected]:bg-yellow-400/5" data-address="work">
-                            <div class="relative h-5 w-5 shrink-0 rounded-full border-2 border-gray-200 transition [.selected_&]:border-orange-700">
-                                <div class="absolute inset-[3px] hidden rounded-full bg-orange-700 [.selected_&]:block"></div>
+                        <div class="group mb-3 flex cursor-pointer items-center gap-4 rounded-lg border border-gray-200 p-4 transition last:mb-0 hover:border-yellow-400/50 [&.selected]:border-orange-700 [&.selected]:bg-yellow-400/5"
+                            data-address="work">
+                            <div
+                                class="relative h-5 w-5 shrink-0 rounded-full border-2 border-gray-200 transition [.selected_&]:border-orange-700">
+                                <div class="absolute inset-[3px] hidden rounded-full bg-orange-700 [.selected_&]:block">
+                                </div>
                             </div>
                             <div class="min-w-0 flex-1">
                                 <h4 class="text-sm font-semibold text-gray-900">Work</h4>
                                 <p class="mt-0.5 text-xs text-gray-500">Innovation Village, Ntinda, Kampala, Uganda</p>
                             </div>
-                            <button type="button" class="edit-billing inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                            <button type="button"
+                                class="edit-billing inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
                                 <i class="fas fa-pen"></i> Edit
                             </button>
                         </div>
@@ -301,7 +352,8 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                                    <tr
+                                        class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
                                         <th class="px-4 py-3">Date</th>
                                         <th class="px-4 py-3">Description</th>
                                         <th class="px-4 py-3">Method</th>
@@ -311,22 +363,25 @@
                                 </thead>
                                 <tbody class="divide-y divide-gray-200">
                                     @forelse ($transactionRows as $tr)
-                                        @php $sm = $statusMeta[$tr['status']] ?? ['label' => ucfirst($tr['status']), 'class' => 'bg-gray-100 text-gray-600']; @endphp
-                                        <tr class="hover:bg-gray-50">
-                                            <td class="px-4 py-3">{{ $tr['date'] }}</td>
-                                            <td class="px-4 py-3">{{ $tr['description'] }}</td>
-                                            <td class="px-4 py-3">{{ $tr['method'] }}</td>
-                                            <td class="px-4 py-3">{{ $tr['amount'] }}</td>
-                                            <td class="px-4 py-3">
-                                                <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $sm['class'] }}">
-                                                    <i class="fas fa-circle text-[0.55rem]"></i> {{ $sm['label'] }}
-                                                </span>
-                                            </td>
-                                        </tr>
+                                    @php $sm = $statusMeta[$tr['status']] ?? ['label' => ucfirst($tr['status']), 'class'
+                                    => 'bg-gray-100 text-gray-600']; @endphp
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-4 py-3">{{ $tr['date'] }}</td>
+                                        <td class="px-4 py-3">{{ $tr['description'] }}</td>
+                                        <td class="px-4 py-3">{{ $tr['method'] }}</td>
+                                        <td class="px-4 py-3">{{ $tr['amount'] }}</td>
+                                        <td class="px-4 py-3">
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $sm['class'] }}">
+                                                <i class="fas fa-circle text-[0.55rem]"></i> {{ $sm['label'] }}
+                                            </span>
+                                        </td>
+                                    </tr>
                                     @empty
-                                        <tr>
-                                            <td colspan="5" class="px-4 py-8 text-center text-sm text-gray-500">No transactions yet.</td>
-                                        </tr>
+                                    <tr>
+                                        <td colspan="5" class="px-4 py-8 text-center text-sm text-gray-500">No
+                                            transactions yet.</td>
+                                    </tr>
                                     @endforelse
                                 </tbody>
                             </table>
@@ -340,7 +395,8 @@
 </div>
 
 <!-- ============ Mobile Money Modal ============ -->
-<div class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/50 p-4" id="momoModal" role="dialog" aria-modal="true" aria-labelledby="momoModalTitle">
+<div class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/50 p-4" id="momoModal" role="dialog"
+    aria-modal="true" aria-labelledby="momoModalTitle">
     <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
         <div class="flex items-center justify-between mb-4">
             <h3 id="momoModalTitle" class="text-lg font-semibold text-gray-900">Add Mobile Money</h3>
@@ -351,33 +407,50 @@
         <form id="momoForm" novalidate>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoProvider">Provider <span class="text-orange-700">*</span></label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoProvider">Provider <span
+                            class="text-orange-700">*</span></label>
                     <div class="relative">
-                        <select id="momoProvider" class="w-full appearance-none rounded-lg border border-gray-200 bg-white px-4 py-2.5 pr-10 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" required>
+                        <select id="momoProvider"
+                            class="w-full appearance-none rounded-lg border border-gray-200 bg-white px-4 py-2.5 pr-10 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                            required>
                             <option value="mtn_momo_ug">MTN MoMo</option>
                             <option value="airtel_money_ug">Airtel Money</option>
                         </select>
-                        <i class="fas fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
+                        <i
+                            class="fas fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400"></i>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNumberInput">Phone Number <span class="text-orange-700">*</span></label>
-                    <div class="flex rounded-lg border border-gray-200 bg-white transition focus-within:border-yellow-400 focus-within:ring-2 focus-within:ring-yellow-400/20">
+                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNumberInput">Phone Number
+                        <span class="text-orange-700">*</span></label>
+                    <div
+                        class="flex rounded-lg border border-gray-200 bg-white transition focus-within:border-yellow-400 focus-within:ring-2 focus-within:ring-yellow-400/20">
                         <span class="flex items-center border-r border-gray-200 px-4 text-sm text-gray-500">+256</span>
-                        <input type="tel" id="momoNumberInput" class="min-w-0 flex-1 rounded-r-lg bg-transparent px-4 py-2.5 text-sm text-gray-700 focus:outline-none" placeholder="712345678" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" autocomplete="tel-national" required>
-                    </div>                    
-                    <p class="text-xs text-gray-500 mt-1.5">Ugandan number starting with 077/078/076/039 (MTN) or 070/075/074 (Airtel).</p>
+                        <input type="tel" id="momoNumberInput"
+                            class="min-w-0 flex-1 rounded-r-lg bg-transparent px-4 py-2.5 text-sm text-gray-700 focus:outline-none"
+                            placeholder="712345678" inputmode="numeric" maxlength="9" pattern="[0-9]{9}"
+                            autocomplete="tel-national" required>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1.5">Ugandan number starting with 077/078/076/039 (MTN) or
+                        070/075/074 (Airtel).</p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNameInput">Account Name <span class="text-orange-700">*</span></label>
-                    <input type="text" id="momoNameInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="As registered with the provider" required>
+                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNameInput">Account Name <span
+                            class="text-orange-700">*</span></label>
+                    <input type="text" id="momoNameInput"
+                        class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                        placeholder="As registered with the provider" required>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="momoNicknameInput">Nickname</label>
-                    <input type="text" id="momoNicknameInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="e.g. Personal, Work">
+                    <label class="block text-sm font-medium text-gray-700 mb-1.5"
+                        for="momoNicknameInput">Nickname</label>
+                    <input type="text" id="momoNicknameInput"
+                        class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                        placeholder="e.g. Personal, Work">
                 </div>
                 <label class="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" id="momoSetDefault" class="mt-1 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                    <input type="checkbox" id="momoSetDefault"
+                        class="mt-1 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
                     <span class="text-sm text-gray-700">
                         <strong>Set as default payment method</strong><br>
                         <span class="text-gray-500">This account will be pre-selected at checkout.</span>
@@ -385,8 +458,11 @@
                 </label>
             </div>
             <div class="mt-6 flex justify-end gap-3">
-                <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:border-yellow-400 hover:text-orange-700" id="momoModalCancel">Cancel</button>
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-orange-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-orange-700/25 transition hover:bg-orange-600 hover:-translate-y-px hover:shadow-xl hover:shadow-orange-700/30">
+                <button type="button"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:border-yellow-400 hover:text-orange-700"
+                    id="momoModalCancel">Cancel</button>
+                <button type="submit"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-orange-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-orange-700/25 transition hover:bg-orange-600 hover:-translate-y-px hover:shadow-xl hover:shadow-orange-700/30">
                     <i class="fas fa-lock"></i> Save
                 </button>
             </div>
@@ -395,7 +471,8 @@
 </div>
 
 <!-- ============ Card Modal ============ -->
-<div class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/50 p-4" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+<div class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/50 p-4" id="cardModal" role="dialog"
+    aria-modal="true" aria-labelledby="cardModalTitle">
     <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
         <div class="flex items-center justify-between mb-4">
             <h3 id="cardModalTitle" class="text-lg font-semibold text-gray-900">Add Card</h3>
@@ -406,30 +483,47 @@
         <form id="cardForm" novalidate>
             <div class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardNumberInput">Card Number <span class="text-orange-700">*</span></label>
-                    <input type="text" id="cardNumberInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19" autocomplete="cc-number" required>
+                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardNumberInput">Card Number
+                        <span class="text-orange-700">*</span></label>
+                    <input type="text" id="cardNumberInput"
+                        class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                        placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19" autocomplete="cc-number"
+                        required>
                     <p class="text-xs text-gray-500 mt-1.5" id="cardBrandHint">Enter your 16-digit card number.</p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardHolderInput">Cardholder Name <span class="text-orange-700">*</span></label>
-                    <input type="text" id="cardHolderInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="As printed on card" autocomplete="cc-name" required>
+                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardHolderInput">Cardholder Name
+                        <span class="text-orange-700">*</span></label>
+                    <input type="text" id="cardHolderInput"
+                        class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                        placeholder="As printed on card" autocomplete="cc-name" required>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardExpiryInput">Expiry <span class="text-orange-700">*</span></label>
-                        <input type="text" id="cardExpiryInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="cc-exp" required>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardExpiryInput">Expiry <span
+                                class="text-orange-700">*</span></label>
+                        <input type="text" id="cardExpiryInput"
+                            class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                            placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="cc-exp" required>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardCvvInput">CVV <span class="text-orange-700">*</span></label>
-                        <input type="password" id="cardCvvInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="•••" maxlength="4" inputmode="numeric" autocomplete="cc-csc" required>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardCvvInput">CVV <span
+                                class="text-orange-700">*</span></label>
+                        <input type="password" id="cardCvvInput"
+                            class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                            placeholder="•••" maxlength="4" inputmode="numeric" autocomplete="cc-csc" required>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1.5" for="cardNicknameInput">Nickname</label>
-                    <input type="text" id="cardNicknameInput" class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20" placeholder="e.g. Personal, Business">
+                    <label class="block text-sm font-medium text-gray-700 mb-1.5"
+                        for="cardNicknameInput">Nickname</label>
+                    <input type="text" id="cardNicknameInput"
+                        class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 transition focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400/20"
+                        placeholder="e.g. Personal, Business">
                 </div>
                 <label class="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" id="cardSetDefault" class="mt-1 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                    <input type="checkbox" id="cardSetDefault"
+                        class="mt-1 h-4 w-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
                     <span class="text-sm text-gray-700">
                         <strong>Set as default payment method</strong><br>
                         <span class="text-gray-500">This card will be pre-selected at checkout.</span>
@@ -437,8 +531,11 @@
                 </label>
             </div>
             <div class="mt-6 flex justify-end gap-3">
-                <button type="button" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:border-yellow-400 hover:text-orange-700" id="cardModalCancel">Cancel</button>
-                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-orange-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-orange-700/25 transition hover:bg-orange-600 hover:-translate-y-px hover:shadow-xl hover:shadow-orange-700/30">
+                <button type="button"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:border-yellow-400 hover:text-orange-700"
+                    id="cardModalCancel">Cancel</button>
+                <button type="submit"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-orange-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-orange-700/25 transition hover:bg-orange-600 hover:-translate-y-px hover:shadow-xl hover:shadow-orange-700/30">
                     <i class="fas fa-lock"></i> Save Card
                 </button>
             </div>
@@ -447,7 +544,8 @@
 </div>
 
 <!-- ============ Confirm modal ============ -->
-<div class="fixed inset-0 z-[2100] hidden items-center justify-center bg-black/50 p-4" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+<div class="fixed inset-0 z-[2100] hidden items-center justify-center bg-black/50 p-4" id="confirmModal" role="dialog"
+    aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
         <div class="flex items-start gap-4">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-orange-100">
@@ -461,8 +559,12 @@
             </div>
         </div>
         <div class="mt-5 flex justify-end gap-3">
-            <button type="button" class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50" id="confirmCancel">Cancel</button>
-            <button type="button" class="inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-red-700" id="confirmOk">Confirm</button>
+            <button type="button"
+                class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                id="confirmCancel">Cancel</button>
+            <button type="button"
+                class="inline-flex items-center justify-center rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-red-700"
+                id="confirmOk">Confirm</button>
         </div>
     </div>
 </div>

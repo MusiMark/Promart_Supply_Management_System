@@ -1,4 +1,4 @@
-@extends('layouts.nonav')
+@extends('layouts.customer-nonav')
 
 @section('title', 'About Us')
 
@@ -108,7 +108,7 @@
 
 @section('script')
 <script>
-/* ===== Contact form validation ===== */
+    /* ===== Contact form validation ===== */
     const form = document.getElementById("contactForm");
     const successBox = document.getElementById("formSuccess");
     const submitBtn = document.getElementById("submitBtn");

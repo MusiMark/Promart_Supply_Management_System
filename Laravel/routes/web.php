@@ -71,8 +71,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->prefix('orders')->name('orders')->controller(OrderController::class)
     ->group(function () {
         Route::get('/', 'index')->name('.index');
-        Route::get('/{orderId}', 'show')->name('.show');
-        Route::get('/{orderId}/confirmation', 'confirmation')->name('.confirm');
+        Route::get('/{order}', 'show')->name('.show');
+        Route::get('/{order}/confirmation', 'confirmation')->name('.confirm');
         Route::patch('/{orderId}/cancel', 'cancelOrder')->name('.cancel');
         Route::post('/{orderId}/reorder', 'reOrder')->name('.reorder');
     }
@@ -131,11 +131,11 @@ Route::post('/wishlist/{productId}', [WishlistController::class, 'toggle'])
 ;
 
 /* ============================================================
-                    VENDOR INTERFACE
+                    SELLER INTERFACE
 ============================================================ */
-Route::prefix('vendor')->name('vendor')->group(function () {
+Route::prefix('seller')->name('seller')->group(function () {
     Route::get('/', function () {
-        return view('vendor.index');
+        return view('seller.index');
     })->name('');
 });
 

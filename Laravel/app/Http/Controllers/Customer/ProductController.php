@@ -84,72 +84,26 @@ class ProductController extends Controller
     public function search(Request $request)
     {
         $term = trim($request->input('q', ''));
-        $perPage = 8;
-        $currentPage = (int) $request->input('page', 1);
-        $offset = ($currentPage - 1) * $perPage;
 
-        $categoryId = DB::table('categories')
-            ->whereRaw('LOWER(category) = ?', [Str::lower($term)])
-            ->value('id');
-
-        $subCategoryId = DB::table('sub_categories')
-            ->whereRaw('LOWER(sub_category) = ?', [Str::lower($term)])
-            ->value('id');
-
-        $base = DB::table('products as p')
-            ->join('sub_categories as s', 'p.subcategory_id', '=', 's.id')
-            ->join('categories as c', 's.category_id', '=', 'c.id')
-            ->select(
-                'p.id',
-                'p.subcategory_id',
-                's.category_id',
-                'p.product_name',
-                'p.description',
-                'p.price',
-                'p.stock_quantity',
-                'p.image_url',
-                'p.ratings',
-                'p.previews'
-            );
-
-        if (!empty($categoryId)) {
-            $base->where('s.category_id', $categoryId);
-        } elseif (!empty($subCategoryId)) {
-            $base->where('p.subcategory_id', $subCategoryId);
-        } elseif ($term !== '') {
-            $base->where('p.product_name', 'LIKE', "%{$term}%");
-        } else {
-            $base->whereRaw('1 = 0');
-        }
-
-        // IMPORTANT: count BEFORE applying skip/take
-        $totalProducts = (clone $base)->count();
-        $totalPages = max(1, (int) ceil($totalProducts / $perPage));
-
-        // get only the page items
-        $products = (clone $base)->orderBy('p.product_name')->skip($offset)->take($perPage)->get();
-
-        // Pagination range logic (same as before)
-        $startPage = max(1, $currentPage - 2);
-        $endPage = min($totalPages, $currentPage + 2);
-
-        if ($currentPage <= 2) {
-            $endPage = min(5, $totalPages);
-        }
-        if ($currentPage >= $totalPages - 1) {
-            $startPage = max(1, $totalPages - 4);
-        }
+        $products = Product::with('subCategory')
+            ->when($term === '', fn($q) => $q->whereRaw('1 = 0'))
+            ->when($term !== '', function ($query) use ($term) {
+                $query->where(function ($q) use ($term) {
+                    $q->whereHas('subCategory.category', fn($c) => $c->where('category', 'LIKE', $term))
+                    ->orWhereHas('subCategory', fn($s) => $s->where('sub_category', 'LIKE', $term))
+                    ->orWhere('product_name', 'LIKE', "%{$term}%");
+                });
+            })
+            ->orderBy('product_name')
+            ->paginate(8)
+            ->withQueryString()
+        ;
 
         return view('customer.search', [
-            'products' => $products,
-            'currentPage' => $currentPage,
-            'totalPages' => $totalPages,
-            'startPage' => $startPage,
-            'endPage' => $endPage,
+            'products'   => $products,
             'searchTerm' => $term,
         ]);
     }
-
 
     public function autocomplete(Request $request)
     {

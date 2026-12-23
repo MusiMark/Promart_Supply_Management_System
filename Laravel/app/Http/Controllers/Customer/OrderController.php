@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
 use App\Functions\Randomizer;
+use App\Models\Order;
+use App\Models\OrderItems;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
@@ -11,52 +13,19 @@ class OrderController extends Controller
 {
     public function index()
     {
-        $orders = DB::table('order as o')
-            ->where('o.user_id', Auth::user()->id)
-            ->select(
-                'o.id',
-                'o.status',
-                'o.amount',
-                'o.delivery_date',
-                'o.payment_method',
-                'o.shipping_address',
-                'o.created_at',
-                'o.updated_at'
-            )
-            ->selectSub(
-                DB::table('order_details as od')
-                    ->selectRaw('COALESCE(SUM(od.quantity), 0)')
-                    ->whereColumn('od.order_id', 'o.id'),
-                'items_count'
-            )
-            ->orderByDesc('o.created_at')
+        $orders = Auth::user()->orders()
+            ->withSum('items as items_count', 'quantity')
+            ->latest()
             ->paginate(10);
 
         return view('customer.orders.index', compact('orders'));
     }
 
-    public function show(string $orderId)
+    public function show(Order $order)
     {
-        $order = DB::table('order')
-            ->where('id', $orderId)
-            ->where('user_id', Auth::user()->id)
-            ->firstOrFail();
+        abort_if($order->user_id !== Auth::id(), 404);
 
-        $items = DB::table('order_details as od')
-            ->join('products as p', 'p.id', '=', 'od.product_id')
-            ->join('sub_categories as s', 'p.subcategory_id', '=', 's.id')
-            ->where('od.order_id', $order->id)
-            ->select(
-                'p.id',
-                'p.product_name',
-                'p.subcategory_id',
-                's.category_id',
-                'p.image_url',
-                'od.product_id',
-                'od.quantity',
-                'od.price'
-            )
-            ->get();
+        $items = $order->items()->with('product.subCategory')->get();
 
         return view('customer.orders.show', compact('order', 'items'));
     }
@@ -118,29 +87,11 @@ class OrderController extends Controller
 
     }
 
-
-    public function confirmation(string $orderId)
+    public function confirmation(Order $order)
     {
-        $order = DB::table('order')
-            ->where('id', $orderId)
-            ->where('user_id', Auth::user()->id)
-            ->firstOrFail();
+        abort_if($order->user_id !== Auth::id(), 404);
 
-        $items = DB::table('order_details as od')
-            ->join('products as p', 'p.id', '=', 'od.product_id')
-            ->join('sub_categories as s', 'p.subcategory_id', '=', 's.id')
-            ->where('od.order_id', $order->id)
-            ->select(
-                'p.id',
-                'p.product_name',
-                'p.subcategory_id',
-                's.category_id',
-                'p.image_url',
-                'od.product_id',
-                'od.quantity',
-                'od.price'
-            )
-            ->get();
+        $items = $order->items()->with('product.subCategory')->get();
 
         return view('customer.orders.confirmation', compact('order', 'items'));
     }

@@ -1,36 +1,36 @@
-@extends('layouts.nonav')
+@extends('layouts.customer-nonav')
 
 @section('title', 'My Orders')
 
 @section('content')
 @php
-    /* Status → badge + dot colour (Tailwind) */
-    $statusStyles = [
-        'Pending'    => ['badge' => 'bg-yellow-100 text-yellow-800', 'dot' => 'bg-yellow-500'],
-        'Processing' => ['badge' => 'bg-blue-100 text-blue-800',     'dot' => 'bg-blue-500'],
-        'Shipped'    => ['badge' => 'bg-indigo-100 text-indigo-800', 'dot' => 'bg-indigo-500'],
-        'Delivered'  => ['badge' => 'bg-green-100 text-green-800',   'dot' => 'bg-green-500'],
-        'Cancelled'  => ['badge' => 'bg-red-100 text-red-800',       'dot' => 'bg-red-500'],
-        'Refunded'   => ['badge' => 'bg-gray-100 text-gray-800',     'dot' => 'bg-gray-500'],
-    ];
+/* Status → badge + dot colour (Tailwind) */
+$statusStyles = [
+'Pending' => ['badge' => 'bg-yellow-100 text-yellow-800', 'dot' => 'bg-yellow-500'],
+'Processing' => ['badge' => 'bg-blue-100 text-blue-800', 'dot' => 'bg-blue-500'],
+'Shipped' => ['badge' => 'bg-indigo-100 text-indigo-800', 'dot' => 'bg-indigo-500'],
+'Delivered' => ['badge' => 'bg-green-100 text-green-800', 'dot' => 'bg-green-500'],
+'Cancelled' => ['badge' => 'bg-red-100 text-red-800', 'dot' => 'bg-red-500'],
+'Refunded' => ['badge' => 'bg-gray-100 text-gray-800', 'dot' => 'bg-gray-500'],
+];
 
-    $collection = $orders->getCollection();
+$collection = $orders->getCollection();
 
-    $statusCounts = $collection->countBy(fn ($o) => strtolower($o->status));
+$statusCounts = $collection->countBy(fn ($o) => strtolower($o->status));
 
-    $totalOrders  = $orders->total(); 
-    $activeOrders = ($statusCounts['pending'] ?? 0) + ($statusCounts['processing'] ?? 0) + ($statusCounts['shipped'] ?? 0);
-    $totalSpent   = $collection->sum('amount');
+$totalOrders = $orders->total();
+$activeOrders = ($statusCounts['pending'] ?? 0) + ($statusCounts['processing'] ?? 0) + ($statusCounts['shipped'] ?? 0);
+$totalSpent = $collection->sum('amount');
 
 
-    $tabs = [
-        'all'        => 'All Orders',
-        'pending'    => 'Pending',
-        'processing' => 'Processing',
-        'shipped'    => 'Shipped',
-        'delivered'  => 'Delivered',
-        'cancelled'  => 'Cancelled',
-    ];
+$tabs = [
+'all' => 'All Orders',
+'pending' => 'Pending',
+'processing' => 'Processing',
+'shipped' => 'Shipped',
+'delivered' => 'Delivered',
+'cancelled' => 'Cancelled',
+];
 @endphp
 
 <!-- ============================= PAGE HEADER ============================= -->
@@ -75,55 +75,47 @@
                         </h3>
                         <div id="filterTabs" class="space-y-1">
                             @foreach($tabs as $key => $label)
-                                @php
-                                    $count   = $key === 'all' ? $totalOrders : ($statusCounts[$key] ?? 0);
-                                    $isFirst = $loop->first;
-                                @endphp
-                                <button
-                                    type="button"
-                                    data-filter="{{ $key }}"
-                                    class="filter-tab w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors
+                            @php
+                            $count = $key === 'all' ? $totalOrders : ($statusCounts[$key] ?? 0);
+                            $isFirst = $loop->first;
+                            @endphp
+                            <button type="button" data-filter="{{ $key }}" class="filter-tab w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors
                                         {{ $isFirst
                                             ? 'bg-[#C13608] text-white'
-                                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}"
-                                >
-                                    <span>{{ $label }}</span>
-                                    <span class="tab-count inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[0.72rem] font-semibold
+                                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                                <span>{{ $label }}</span>
+                                <span class="tab-count inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[0.72rem] font-semibold
                                         {{ $isFirst ? 'bg-white/25 text-white' : 'bg-black/5 text-gray-600' }}">
-                                        {{ $count }}
-                                    </span>
-                                </button>
+                                    {{ $count }}
+                                </span>
+                            </button>
                             @endforeach
                         </div>
                     </div>
 
                     <!-- Search -->
                     <div class="bg-white rounded-xl border border-gray-200 p-4">
-                        <label for="orderSearch" class="block text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-2">
+                        <label for="orderSearch"
+                            class="block text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-2">
                             Search
                         </label>
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
                                 <i class="fas fa-search text-xs"></i>
                             </span>
-                            <input
-                                type="text"
-                                id="orderSearch"
-                                placeholder="Order, status, address..."
-                                class="w-full pl-8 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition"
-                            >
+                            <input type="text" id="orderSearch" placeholder="Order, status, address..."
+                                class="w-full pl-8 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
                         </div>
                     </div>
 
                     <!-- Sort -->
                     <div class="bg-white rounded-xl border border-gray-200 p-4">
-                        <label for="orderSort" class="block text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-2">
+                        <label for="orderSort"
+                            class="block text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-2">
                             Sort by
                         </label>
-                        <select
-                            id="orderSort"
-                            class="w-full py-2 px-3 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition"
-                        >
+                        <select id="orderSort"
+                            class="w-full py-2 px-3 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
                             <option value="newest">Newest first</option>
                             <option value="oldest">Oldest first</option>
                             <option value="high">Amount: High → Low</option>
@@ -145,7 +137,7 @@
                         of {{ $totalOrders }} orders
                     </p>
                     <a href="#"
-                       class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
                         <i class="fas fa-file-download text-xs"></i> Export
                     </a>
                 </div>
@@ -154,128 +146,138 @@
                 <div id="ordersList" class="space-y-4">
 
                     @foreach($orders as $order)
-                        @php
-                            $statusKey     = strtolower($order->status);
-                            $statusDisplay = ucfirst($statusKey);
-                            $style         = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' => 'bg-gray-500'];
+                    @php
+                    $statusKey = strtolower($order->status);
+                    $statusDisplay = ucfirst($statusKey);
+                    $style = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' =>
+                    'bg-gray-500'];
 
-                            $createdAt  = date('d M Y, h:i A', strtotime($order->created_at));
-                            $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_date)) : 'TBD';
-                        @endphp
+                    $createdAt = date('d M Y, h:i A', strtotime($order->created_at));
+                    $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_date)) : 'TBD';
+                    @endphp
 
-                        <article
-                            class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-0.5 hover:border-gray-300 transition-all overflow-hidden"
-                            data-status="{{ $statusKey }}"
-                            data-total="{{ $order->amount }}"
-                            data-date="{{ $order->created_at }}"
-                        >
-                            {{-- Card head --}}
-                            <div class="p-5 flex flex-row items-start justify-between gap-3 border-b border-gray-100">
+                    <article
+                        class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-0.5 hover:border-gray-300 transition-all overflow-hidden"
+                        data-status="{{ $statusKey }}" data-total="{{ $order->amount }}"
+                        data-date="{{ $order->created_at }}">
+                        {{-- Card head --}}
+                        <div class="p-5 flex flex-row items-start justify-between gap-3 border-b border-gray-100">
+                            <div>
+                                <p class="font-semibold tracking-wide text-gray-900 text-sm sm:text-base">
+                                    {{ $order->id }}
+                                </p>
+                                <p class="text-xs text-gray-500 mt-0.5">
+                                    Placed {{ $createdAt }}
+                                </p>
+                            </div>
+
+                            {{-- Status + (for cancelled only) date underneath --}}
+                            <div class="flex flex-col items-start sm:items-end gap-1 self-start sm:self-start">
+                                <span
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold {{ $style['badge'] }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $style['dot'] }}"></span>
+                                    {{ $statusDisplay }}
+                                </span>
+
+                                @if($statusDisplay === 'Cancelled')
+                                <span class="text-[11px] text-gray-400 pr-1">
+                                    Cancelled on {{ date('d M Y', strtotime($order->updated_at)) }}
+                                </span>
+                                @endif
+                            </div>
+                        </div>
+
+                        {{-- Card body --}}
+                        <div class="p-5">
+
+                            <div class="grid grid-cols-2 gap-2 sm:flex sm:justify-between">
                                 <div>
-                                    <p class="font-semibold tracking-wide text-gray-900 text-sm sm:text-base">
-                                        {{ $order->id }}
+                                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Quantity
                                     </p>
-                                    <p class="text-xs text-gray-500 mt-0.5">
-                                        Placed {{ $createdAt }}
+                                    <p class="text-sm font-semibold text-gray-900 mt-1 whitespace-nowrap">
+                                        {{$order->items_count}}
                                     </p>
                                 </div>
-
-                                {{-- Status + (for cancelled only) date underneath --}}
-                                <div class="flex flex-col items-start sm:items-end gap-1 self-start sm:self-start">
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold {{ $style['badge'] }}">
-                                        <span class="w-1.5 h-1.5 rounded-full {{ $style['dot'] }}"></span>
-                                        {{ $statusDisplay }}
-                                    </span>
-
-                                    @if($statusDisplay === 'Cancelled')
-                                        <span class="text-[11px] text-gray-400 pr-1">
-                                            Cancelled on {{ date('d M Y', strtotime($order->updated_at)) }}
-                                        </span>
-                                    @endif
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Amount
+                                    </p>
+                                    <p class="text-sm font-semibold text-gray-900 mt-1 whitespace-nowrap">
+                                        UGX {{ number_format($order->amount, 2) }}
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Delivery
+                                        Date</p>
+                                    <p class="text-sm font-semibold text-gray-900 mt-1">{{ $deliveryAt }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Payment
+                                    </p>
+                                    <p class="text-sm font-semibold text-gray-900 mt-1">
+                                        {{ $order->payment_method ? ucwords(str_replace('_', ' ',
+                                        $order->payment_method)) : '—' }}
+                                    </p>
+                                </div>
+                                <div class="col-span-2 sm:max-w-xs / sm:flex-1">
+                                    <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Shipping
+                                        Address</p>
+                                    <p class="text-sm text-gray-700 mt-1 flex items-start gap-2">
+                                        <i class="fas fa-map-marker-alt text-orange-500 mt-1 shrink-0"></i>
+                                        <span class="truncate flex-1 min-w-0">{{ $order->shipping_address ?? '—'
+                                            }}</span>
+                                    </p>
                                 </div>
                             </div>
 
-                            {{-- Card body --}}
-                            <div class="p-5">
+                            {{-- Actions --}}
+                            <div class="mt-5 flex flex-wrap flex-col items-center gap-2 sm:flex-row sm:justify-end">
+                                <a href="{{ route('orders.show', $order->id) }}"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 transition sm:w-fit">
+                                    <i class="far fa-eye text-xs"></i> View Details
+                                </a>
 
-                                <div class="grid grid-cols-2 gap-2 sm:flex sm:justify-between">
-                                    <div>
-                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Quantity</p>
-                                        <p class="text-sm font-semibold text-gray-900 mt-1 whitespace-nowrap">
-                                            {{$order->items_count}}
-                                        </p>
-                                    </div>
-                                    <div>
-                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Amount</p>
-                                        <p class="text-sm font-semibold text-gray-900 mt-1 whitespace-nowrap">
-                                            UGX {{ number_format($order->amount, 2) }}
-                                        </p>
-                                    </div>
-                                    <div>
-                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Delivery Date</p>
-                                        <p class="text-sm font-semibold text-gray-900 mt-1">{{ $deliveryAt }}</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Payment</p>
-                                        <p class="text-sm font-semibold text-gray-900 mt-1">
-                                            {{ $order->payment_method ? ucwords(str_replace('_', ' ', $order->payment_method)) : '—' }}
-                                        </p>
-                                    </div>
-                                    <div class="col-span-2 sm:max-w-xs / sm:flex-1">
-                                        <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Shipping Address</p>
-                                        <p class="text-sm text-gray-700 mt-1 flex items-start gap-2">
-                                            <i class="fas fa-map-marker-alt text-orange-500 mt-1 shrink-0"></i>
-                                            <span class="truncate flex-1 min-w-0">{{ $order->shipping_address ?? '—' }}</span>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {{-- Actions --}}
-                                <div class="mt-5 flex flex-wrap flex-col items-center gap-2 sm:flex-row sm:justify-end">
-                                    <a href="{{ route('orders.show', $order->id) }}"
-                                       class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 transition sm:w-fit">
-                                        <i class="far fa-eye text-xs"></i> View Details
-                                    </a>
-
-                                    @if(in_array($statusDisplay, ['Pending', 'Processing']))
-                                        <form action=" {{ route('orders.cancel', $order->id) }} " method="post" class="w-full">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition sm:w-fit">
-                                                <i class="fas fa-times-circle text-xs"></i> Cancel Order
-                                        </button>                        
-                                        </form>
-                                    @else
-                                        <form action=" {{ route('orders.reorder', $order->id) }} " method="POST" class="w-full">
-                                            @csrf
-                                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition sm:w-fit">
-                                                @if(in_array($statusDisplay, ['Delivered', 'Shipped']))
-                                                <i class="fas fa-redo text-xs"></i> Reorder
-                                                @else
-                                                <i class="fas fa-cart-plus text-xs"></i> Buy Again
-                                                @endif
-                                        </button>                        
-                                        </form>
-                                    @endif
-                                </div>
+                                @if(in_array($statusDisplay, ['Pending', 'Processing']))
+                                <form action=" {{ route('orders.cancel', $order->id) }} " method="post"
+                                    class="w-full sm:w-auto">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit"
+                                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition sm:w-fit">
+                                        <i class="fas fa-times-circle text-xs"></i> Cancel Order
+                                    </button>
+                                </form>
+                                @else
+                                <form action=" {{ route('orders.reorder', $order->id) }} " method="POST" class="w-full">
+                                    @csrf
+                                    <button type="submit"
+                                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition sm:w-fit">
+                                        @if(in_array($statusDisplay, ['Delivered', 'Shipped']))
+                                        <i class="fas fa-redo text-xs"></i> Reorder
+                                        @else
+                                        <i class="fas fa-cart-plus text-xs"></i> Buy Again
+                                        @endif
+                                    </button>
+                                </form>
+                                @endif
                             </div>
-                        </article>
+                        </div>
+                    </article>
                     @endforeach
                 </div>
 
                 <!-- ============== EMPTY STATE ============== -->
                 <div id="emptyState" class="hidden">
                     <div class="bg-white rounded-xl border border-dashed border-gray-300 p-12 text-center">
-                        <div class="mx-auto w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 text-xl mb-4">
+                        <div
+                            class="mx-auto w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 text-xl mb-4">
                             <i class="fas fa-box-open"></i>
                         </div>
                         <h3 class="text-base font-semibold text-gray-900">No orders found</h3>
                         <p class="text-sm text-gray-500 mt-1 max-w-sm mx-auto">
-                            We couldn't find any orders matching your filters. Try a different status or clear your search.
+                            We couldn't find any orders matching your filters. Try a different status or clear your
+                            search.
                         </p>
-                        <button
-                            type="button"
-                            id="clearFilters"
+                        <button type="button" id="clearFilters"
                             class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
                             <i class="fas fa-undo text-xs"></i> Clear Filters
                         </button>
@@ -289,11 +291,15 @@
                         <span class="font-semibold text-gray-900">1</span>
                     </p>
                     <nav class="flex items-center gap-1" aria-label="Pagination">
-                        <button class="px-3 py-2 text-sm rounded-lg border border-gray-300 text-gray-400 bg-white cursor-not-allowed" disabled>
+                        <button
+                            class="px-3 py-2 text-sm rounded-lg border border-gray-300 text-gray-400 bg-white cursor-not-allowed"
+                            disabled>
                             <i class="fas fa-chevron-left text-xs"></i>
                         </button>
                         <button class="px-3.5 py-2 text-sm font-medium rounded-lg bg-orange-600 text-white">1</button>
-                        <button class="px-3 py-2 text-sm rounded-lg border border-gray-300 text-gray-400 bg-white cursor-not-allowed" disabled>
+                        <button
+                            class="px-3 py-2 text-sm rounded-lg border border-gray-300 text-gray-400 bg-white cursor-not-allowed"
+                            disabled>
                             <i class="fas fa-chevron-right text-xs"></i>
                         </button>
                     </nav>

@@ -1,4 +1,4 @@
-@extends('layouts.nonav')
+@extends('layouts.customer-nonav')
 
 @section('title', $product->product_name)
 
