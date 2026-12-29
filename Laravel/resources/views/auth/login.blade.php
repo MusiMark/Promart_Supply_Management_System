@@ -75,9 +75,9 @@
                 
                 <form method="POST" action="{{ route('login') }}" class="space-y-6">
                     @csrf
-                    @if ($errors->has('email'))
-                    <p class="mt-2 font-medium text-red-500 bg-red-100 p-3 rounded-md">{{ $errors->first('email') }}</p>
-                    @endif
+                    @error('loginError')
+                    <p class="mt-2 font-medium text-red-500 bg-red-100 p-3 rounded-md">{{ $message }}</p>
+                    @enderror
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2" for="email">Email Address</label>
                         <div class="relative">

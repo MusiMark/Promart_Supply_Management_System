@@ -363,6 +363,7 @@ nav {
     font-size: 1.5rem;
     margin-bottom: 0.8rem;
     color: var(--text);
+    font-family: unset;
 }
 
 .categories-menu-title {

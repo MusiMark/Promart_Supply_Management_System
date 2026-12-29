@@ -20,8 +20,8 @@ $shipping = max(0, $order->amount - $subtotal);
 $statusDisplay = ucfirst(strtolower($order->status));
 $style = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' => 'bg-gray-500'];
 
-$createdAt = date('d M Y, h:i A', strtotime($order->created_at));
-$deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_date)) : 'TBD';
+$createdAt = $order->created_at?->format('d M Y, h:i A');
+$deliveryAt = $order->delivery_date?->format('d M Y') ?? 'TBD';
 @endphp
 
 <!-- ============================= PAGE HEADER ============================= -->
@@ -51,7 +51,7 @@ $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_d
 
                 @if($statusDisplay === 'Cancelled')
                 <p class="text-xs text-gray-400 mt-1">
-                    Cancelled on {{ date('d M Y', strtotime($order->updated_at)) }}
+                    Cancelled on {{ $order->updated_at->format('d M Y') }}
                 </p>
                 @endif
             </div>
@@ -74,9 +74,8 @@ $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_d
                 @else
                 <form action=" {{ route('orders.reorder', $order->id) }} " method="post">
                     @csrf
-                    @method('PATCH')
                     <button type="submit"
-                        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-[#D24C0E] hover:bg-[#C13608] transition">
                         @if(in_array($statusDisplay, ['Delivered', 'Shipped']))
                         <i class="fas fa-redo text-xs"></i> Reorder
                         @else
@@ -130,7 +129,7 @@ $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_d
                                 {{-- Product info --}}
                                 <div class="flex-1 min-w-0">
                                     <p
-                                        class="text-sm font-medium text-gray-900 group-hover:text-orange-600 transition-colors truncate">
+                                        class="text-sm font-medium text-gray-900 group-hover:text-[#D24C0E] transition-colors truncate">
                                         {{ $item->product->product_name }}
                                     </p>
                                     <p class="text-xs text-gray-500 mt-0.5">
@@ -145,7 +144,7 @@ $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_d
 
                                 {{-- Chevron --}}
                                 <i
-                                    class="fas fa-chevron-right text-xs text-gray-300 group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all"></i>
+                                    class="fas fa-chevron-right text-xs text-gray-300 group-hover:text-[#C13608] group-hover:translate-x-0.5 transition-all"></i>
                             </a>
                         </li>
                         @endforeach
@@ -229,7 +228,7 @@ $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_d
                                 <dt class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Shipping
                                     Address</dt>
                                 <dd class="mt-1 text-gray-700 flex items-start gap-2">
-                                    <i class="fas fa-map-marker-alt text-orange-500 mt-1 shrink-0"></i>
+                                    <i class="fas fa-map-marker-alt text-[#D24C0E] mt-1 shrink-0"></i>
                                     <span>{{ $order->shipping_address ?? '—' }}</span>
                                 </dd>
                             </div>

@@ -104,9 +104,8 @@
                                 class="mr-5 inline-flex items-center gap-1 text-[0.78rem] font-semibold leading-none text-[#C13608] whitespace-nowrap flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1">
                                 Edit <i class="fas fa-chevron-right text-[0.6rem]"></i>
                             </span>
-                            <input type="hidden" name="payment_method" value="cash_on_delivery" form="checkout-form">
                         </div>
-                        @elseif($paymentRef?->type == 'card')
+                        @elseif($paymentRef?->type == 'credit_card')
                         <!-- Credit / Debit Card -->
                         <div
                             class="group relative flex items-center gap-3 border border-gray-200 rounded-lg p-4 transition-all duration-300 hover:border-[#FFC000] hover:bg-[#FFC000]/[0.04]">
@@ -137,7 +136,6 @@
                                 class="mr-5 inline-flex items-center gap-1 text-[0.78rem] font-semibold leading-none text-[#C13608] whitespace-nowrap flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1">
                                 Edit <i class="fas fa-chevron-right text-[0.6rem]"></i>
                             </span>
-                            <input type="hidden" name="payment_method" value="cash_on_delivery" form="checkout-form">
                         </div>
                         @else
                         <!-- Cash on Delivery -->
@@ -156,7 +154,6 @@
                                 class="mr-5 inline-flex items-center gap-1 text-[0.78rem] font-semibold leading-none text-[#C13608] whitespace-nowrap flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1">
                                 Edit <i class="fas fa-chevron-right text-[0.6rem]"></i>
                             </span>
-                            <input type="hidden" name="payment_method" value="cash_on_delivery" form="checkout-form">
                         </div>
                         @endif
                     </div>

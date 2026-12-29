@@ -17,7 +17,7 @@ return new class extends Migration
             $table->char('user_id', 20);
             $table->char('payment_method_id', 20)->nullable();
 
-            $table->string('provider', 50);
+            $table->string('provider', 50)->nullable();
             $table->string('provider_reference', 255)->nullable();
             $table->string('method_type', 30);
             $table->decimal('amount', 12, 2);

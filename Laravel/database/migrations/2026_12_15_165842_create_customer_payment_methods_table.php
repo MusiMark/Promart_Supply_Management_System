@@ -15,7 +15,7 @@ return new class extends Migration
             $table->char('id', 20)->primary();
             $table->char('user_id', 20);
         
-            $table->enum('type', ['mobile_money', 'card']);
+            $table->enum('type', ['mobile_money', 'credit_card']);
             $table->string('provider', 50);
             $table->string('provider_method_ref', 255)->nullable();
         

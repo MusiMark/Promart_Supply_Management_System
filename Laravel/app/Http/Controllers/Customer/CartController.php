@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Product;
 use App\Functions\Randomizer;
+use App\Models\PaymentTransaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -238,6 +239,7 @@ class CartController extends Controller
      */
     public function checkoutProcess(Request $request)
     {
+        // Validation
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
@@ -247,17 +249,9 @@ class CartController extends Controller
             'state' => ['nullable', 'string', 'max:100'],
             'zip' => ['nullable', 'string', 'max:20'],
             'country' => ['required', 'string', 'max:100'],
-            'payment_method' => ['required', Rule::in(['cash_on_delivery'])],
         ]);
 
         $user = $request->user();
-        $preference = $user->paymentPreference;
-
-        if ($preference && ! $preference->cash_on_delivery_enabled) {
-            throw ValidationException::withMessages([
-                'payment_method' => 'Cash on delivery is not available.',
-            ]);
-        }
 
         $cart = session('cart', []);
         $summary = $this->buildCartSummary($cart);
@@ -275,18 +269,38 @@ class CartController extends Controller
             $summary,
             $shippingAddress,
         ) {
+            $method = $user->paymentPreference?->defaultPaymentMethod;
+            $methodType = $method?->type ?? 'cash_on_delivery';
+
+            // First create order
             $order = Order::create([
                 'id' => Randomizer::generateID('ORD'),
                 'user_id' => $user->id,
                 'status' => 'pending',
                 'amount' => $summary['total'],
-                'payment_method' => 'cash_on_delivery',
+                'payment_method' => $methodType,
                 'shipping_address' => $shippingAddress,
             ]);
 
             foreach ($summary['orderItems'] as $item) {
                 $order->items()->create($item);
             }
+
+            // Create Transaction
+            $metadata = $method ? [ ($method->type == 'credit_card' ? 'card_brand' : 'network') => $method->brand] : null;
+
+            PaymentTransaction::create([
+                'order_id' => $order->id,
+                'user_id' => $user->id,
+                'payment_method_id' => $method?->id,
+                'provider' => $method?->provider,
+                'method_type' => $methodType,
+                'amount' => $summary['total'],
+                'currency' => 'UGX',
+                'status' => 'pending',
+                'paid_at' => null,
+                'metadata' => $metadata,
+            ]);
 
             return $order;
         });

@@ -81,7 +81,7 @@
                         </div>
                         <div class="flex justify-end">
                             <button type="submit"
-                                class="rounded-md bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Update
+                                class="rounded-md px-4 py-2 text-sm font-semibold text-white bg-[#D24C0E] hover:bg-[#C13608] focus:outline-none focus:ring-2 focus:ring-[#DE681B] focus:ring-offset-2">Update
                                 Password</button>
                         </div>
                     </form>
@@ -117,7 +117,7 @@
                             <p class="mt-1 text-sm text-gray-500">Your account email is {{ auth()->user()->email }}.
                                 Keep it current so you can recover access to your account.</p>
                             <a href="{{ route('profile.edit') }}"
-                                class="mt-3 inline-flex text-sm font-semibold text-orange-600 hover:text-orange-700">Review
+                                class="mt-3 inline-flex text-sm font-semibold text-[#D24C0E] hover:text-[#DE681B]">Review
                                 account information</a>
                         </div>
                     </div>

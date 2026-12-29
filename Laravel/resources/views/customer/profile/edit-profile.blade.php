@@ -17,7 +17,7 @@
                 </div>
                 <div class="mt-4 md:mt-0">
                     <a href=" {{ route('profile') }}"
-                        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
+                        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#DE681B]">
                         <i class="fas fa-arrow-left mr-2"></i>
                         Back to Profile
                     </a>
@@ -41,10 +41,10 @@
                     <div class="p-6">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm text-gray-600">Progress</span>
-                            <span class="text-sm font-semibold text-orange-600" id="profilePercent">75%</span>
+                            <span class="text-sm font-semibold text-[#D24C0E]" id="profilePercent">75%</span>
                         </div>
                         <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                            <div id="profileBar" class="bg-orange-600 h-2 rounded-full transition-all"
+                            <div id="profileBar" class="bg-[#D24C0E] h-2 rounded-full transition-all"
                                 style="width:75%"></div>
                         </div>
                         <p class="text-xs text-gray-500 mt-3">
@@ -71,7 +71,7 @@
                                 <div id="avatarFallBack" class="h-full w-full" {{ Auth::user()->profile ? 'hidden' :
                                     ''}}>
                                     <div
-                                        class="h-full w-full rounded-full bg-gradient-to-br from-orange-500 to-red-700 flex items-center justify-center text-white text-4xl font-bold">
+                                        class="h-full w-full rounded-full bg-gradient-to-br from-[#C13608] to-[#D24C0E] flex items-center justify-center text-white text-4xl font-bold">
                                         {{ Auth::user()->initials }}
                                     </div>
                                 </div>

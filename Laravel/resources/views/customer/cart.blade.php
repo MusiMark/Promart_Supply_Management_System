@@ -162,7 +162,7 @@
                 <h3 class="text-lg font-semibold text-gray-800 mb-4">Apply Coupon Code</h3>
                 <div class="flex">
                     <input type="text" placeholder="Enter coupon code"
-                        class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#FFC000]">
+                        class="flex-1 w-full px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#FFC000]">
                     <button
                         class="px-6 bg-[#C13608] text-white font-medium rounded-r-lg hover:bg-[#D24C0E] transition-colors">
                         Apply
@@ -182,7 +182,7 @@
                         products!
                     </p>
                     <a href="{{ route('home') }}"
-                        class="inline-flex items-center px-6 py-3 bg-[var(--primary)] text-gray-900 font-bold rounded-lg hover:bg-[#D24C0E] transition-colors">
+                        class="inline-flex items-center px-6 py-3 bg-[var(--primary)] text-gray-900 font-bold rounded-lg hover:bg-[var(--primary-hover)] transition-colors">
                         <i class="fas fa-arrow-left mr-2"></i>
                         Start Shopping
                     </a>
@@ -265,14 +265,26 @@
     <div class="mt-16">
         <h2 class="text-2xl font-bold text-gray-800 mb-6">Recently Viewed</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            @forelse ($recentlyViewed as $item)
-            <a class="bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow" href="{{ route('products.show', ['category' => $item->category_id,
-                'sub_category' => $item->subcategory_id,'product' => $item->id,]) }}">
-                <img src="{{ asset($item->image_url ?? 'storage/logo/placeholder.avif') }}"
-                    alt="{{ $item->product_name }}" class="w-full h-40 object-contain mb-4">
-                <h3 class="font-medium text-gray-800 mb-1">{{ $item->product_name }}</h3>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-[#C13608]">UGX {{ number_format($item->price, 1) }}</span>
+            @forelse ($recentlyViewed as $product)
+            <a href="{{ route('products.show', ['category' => $product->category_id, 'sub_category' => $product->subcategory_id, 'product' => $product->id]) }}">
+                <div class="group relative rounded-2xl overflow-hidden h-48 sm:h-96 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="absolute inset-0">
+                        <img src="{{ asset($product->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $product->product_name }}" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+                    </div>
+                    <div class="absolute top-3 left-3 flex flex-col items-start gap-2 pointer-events-none z-10">
+                        @if(isset($product->badge))
+                            <span class="bg-[#C13608] text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">{{ $product->badge }}</span>
+                        @endif
+                        @if(isset($product->discount))
+                            <span class="bg-[#FFC000] text-gray-900 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">{{ $product->discount }}</span>
+                        @endif
+                    </div>
+                    <div class="absolute inset-x-3 bottom-3 rounded-xl bg-white/80 backdrop-blur-md border border-white/70 p-4 shadow-lg z-10">
+                        <h3 class="text-[#333333] font-bold line-clamp-1">{{ $product->product_name }}</h3>
+                        <div class="flex items-center justify-between flex-wrap gap-y-2">
+                            <div class="text-[#C13608] font-bold">UGX {{ number_format($product->price) }}</div>
+                        </div>
+                    </div>
                 </div>
             </a>
             @empty

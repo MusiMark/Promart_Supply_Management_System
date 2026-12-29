@@ -19,7 +19,7 @@
                     <h2 class="font-semibold text-gray-900">Notifications Inbox</h2>
                     <p class="mt-2 text-sm text-gray-600">Review your latest account updates and alerts.</p>
                     <a href="{{ route('notifications') }}"
-                        class="mt-3 inline-flex text-sm font-semibold text-orange-600 hover:text-orange-700">Open
+                        class="mt-3 inline-flex text-sm font-semibold text-[#D24C0E] hover:text-[#DE681B]">Open
                         inbox</a>
                 </div>
             </aside>
@@ -128,7 +128,7 @@
                         <div class="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                             <p id="notificationSaveStatus" class="text-sm text-gray-500" aria-live="polite"></p>
                             <button type="submit"
-                                class="rounded-md bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Save
+                                class="rounded-md px-4 py-2 text-sm font-semibold text-white bg-[#D24C0E] hover:bg-[#C13608] focus:outline-none focus:ring-2 focus:ring-[#DE681B] focus:ring-offset-2">Save
                                 Preferences</button>
                         </div>
                     </form>

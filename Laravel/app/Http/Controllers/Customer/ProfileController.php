@@ -20,22 +20,19 @@ class ProfileController extends Controller
 {
     public function index(){
         // Orders
-        $userOrders = DB::table('order as o')->where('user_id',Auth::id());
-        $totalOrders = (clone $userOrders)->count();
+        $user = Auth::user();
 
-        $totalSpent = Auth::user()->orders()->where('status', 'delivered')->sum('amount');
-
-        $recentOrders = $userOrders
-            ->leftJoin('order_details as od', 'o.id', '=', 'od.order_id')
-            ->select(
-                'o.id', 'o.created_at',
-                'o.amount', 'o.status',
-                DB::raw('COALESCE(SUM(od.quantity), 0) as items_count')
-            )
-            ->orderBy('delivery_date')->limit(3)
-            ->groupBy('o.id', 'o.created_at', 'o.amount', 'o.status')
+        $recentOrders = $user->orders()
+            ->select('id', 'created_at', 'amount', 'status')
+            ->withSum('items as items_count', 'quantity')
+            ->orderBy('delivery_date')
+            ->limit(3)
             ->get();
-        
+
+        $totalOrders = $user->orders()->count();
+
+        $totalSpent = $user->orders()->where('status', 'delivered')->sum('amount');
+
         // Addresses
         $addresses = Auth::user()->addresses;
         $primaryAddress = Auth::user()?->customer?->primaryAddress?->id;
@@ -369,12 +366,17 @@ class ProfileController extends Controller
         $methodsById   = $activeMethods->keyBy('id');
 
         $momoMethods = $activeMethods->where('type', 'mobile_money')->values();
-        $cardMethods = $activeMethods->where('type', 'card')->values();
+        $cardMethods = $activeMethods->where('type', 'credit_card')->values();
 
         // Resolve default payment settings
-        $defaultMethodId = $paymentPreferences?->default_payment_method_id ?? null;
+        $defaultMethodId = $paymentPreferences?->default_payment_method_id;
         $defaultIsCod    = ($paymentPreferences?->default_method_type ?? 'cash_on_delivery') === 'cash_on_delivery';
         $codEnabled      = (bool) ($paymentPreferences?->cash_on_delivery_enabled ?? false);
+
+        if ($activeMethods->isEmpty()) {
+            $defaultIsCod = true;
+            $codEnabled = true;
+        }
 
         $defaultPaymentKey = $defaultIsCod
             ? ($codEnabled ? 'cod' : null)
@@ -467,7 +469,7 @@ class ProfileController extends Controller
         $user = Auth::user();
 
         $validated = $request->validate([
-            'type'         => 'required|in:mobile_money,card',
+            'type'         => 'required|in:mobile_money,credit_card',
             'provider'     => 'required|string|max:50',
             'number'       => 'nullable|string|max:20',
             'name'         => 'required|string|max:255',
@@ -562,7 +564,7 @@ class ProfileController extends Controller
         }
 
         // Card: parse "MM/YY" expiry
-        if ($method->type === 'card' && $request->filled('expiry')) {
+        if ($method->type === 'credit_card' && $request->filled('expiry')) {
             if (!preg_match('/^(\d{2})\/(\d{2})$/', $validated['expiry'], $m)) {
                 return response()->json(['message' => 'Enter a valid expiry date (MM/YY).'], 422);
             }
@@ -636,10 +638,12 @@ class ProfileController extends Controller
             $first = $user->paymentMethods()->where('status', 'active')->first();
             if ($first) {
                 $this->setDefaultPreference($user, $first->id, 'saved_method');
-            } elseif ($user->paymentPreference?->cash_on_delivery_enabled) {
-                $this->setDefaultPreference($user, null, 'cash_on_delivery');
             } else {
-                $this->setDefaultPreference($user, null, 'saved_method');
+                $user->paymentPreference?->update([
+                    'default_method_type'      => 'cash_on_delivery',
+                    'cash_on_delivery_enabled' => true,
+                    'default_payment_method_id' => null
+                ]);
             }
         }
 
@@ -671,20 +675,29 @@ class ProfileController extends Controller
             ]
         );
 
-        $pref->update(['cash_on_delivery_enabled' => $validated['enabled']]);
-
-        // If COD was default and just got disabled, promote something else
-        if (!$validated['enabled'] && $pref->default_method_type === 'cash_on_delivery') {
-            $first = $user->paymentMethods()->where('status', 'active')->first();
-            if ($first) {
-                $this->setDefaultPreference($user, $first->id, 'saved_method');
-            } else {
-                $pref->update([
-                    'default_method_type'       => 'saved_method',
-                    'default_payment_method_id' => null,
-                ]);
+        $firstActiveMethod = $user->paymentMethods()->where('status', 'active')->first();
+        
+        if (! $firstActiveMethod) {
+            // With no saved methods, COD is the only available payment option.
+            $pref->update([
+                'default_method_type' => 'cash_on_delivery',
+                'default_payment_method_id' => null,
+                'cash_on_delivery_enabled' => true,
+            ]);
+        
+            if (! $validated['enabled']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No saved payment methods are available inorder to disable Cash On Delivey',
+                    'enabled' => true,
+                    'defaultKey' => 'cod',
+                ], 422);
             }
+        } elseif (! $validated['enabled'] && $pref->default_method_type === 'cash_on_delivery') {
+            $this->setDefaultPreference($user, $firstActiveMethod->id, 'saved_method');
         }
+        
+        $pref->update(['cash_on_delivery_enabled' => $validated['enabled']]);
 
         return response()->json([
             'success'    => true,

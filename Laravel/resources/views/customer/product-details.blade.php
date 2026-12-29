@@ -357,23 +357,27 @@
     <!-- Related Products -->
     <div class="mt-16">
         <h2 class="text-2xl font-bold text-gray-800 mb-6">You May Also Like</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            @forelse ($relatedProducts as $item)
-            <a class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
-                href="{{ route('products.show', ['category' => $item->subCategory->category_id,
-                'sub_category' => $item->subcategory_id,'product' => $item->id,]) }}">
-
-                <div class="relative">
-                    <img class="w-full h-56 object-cover"
-                        src="{{ asset($item->image_url ?? 'storage/logo/placeholder.avif') }}"
-                        alt="{{ $item->product_name }}">
-                </div>
-
-                <div class="p-4">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ $item->product_name }}</h3>
-                    <div class="flex justify-between items-center">
-                        <span class="text-base font-semibold text-[#C13608]">UGX {{ number_format($item->price, 1)
-                            }}</span>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            @forelse ($relatedProducts as $product)
+            <a href="{{ route('products.show', ['category' => $product->subCategory->category_id, 'sub_category' => $product->subcategory_id, 'product' => $product->id]) }}">
+                <div class="group relative rounded-2xl overflow-hidden h-48 sm:h-96 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="absolute inset-0">
+                        <img src="{{ asset($product->image_url ?? 'storage/logo/placeholder.avif') }}" alt="{{ $product->product_name }}" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+                    </div>
+                    <div class="absolute top-3 left-3 flex flex-col items-start gap-2 pointer-events-none z-10">
+                        @if(isset($product->badge))
+                            <span class="bg-[#C13608] text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">{{ $product->badge }}</span>
+                        @endif
+                        @if(isset($product->discount))
+                            <span class="bg-[#FFC000] text-gray-900 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">{{ $product->discount }}</span>
+                        @endif
+                    </div>
+                    <div class="absolute inset-x-3 bottom-3 rounded-xl bg-white/80 backdrop-blur-md border border-white/70 p-4 shadow-lg z-10">
+                        <h3 class="text-[#333333] font-bold line-clamp-1">{{ $product->product_name }}</h3>
+                        <p class="text-[#666666] text-xs line-clamp-1 mb-2.5">{{ $product->description }}</p>
+                        <div class="flex items-center justify-between flex-wrap gap-y-2">
+                            <div class="text-[#C13608] font-bold">UGX {{ number_format($product->price) }}</div>
+                        </div>
                     </div>
                 </div>
             </a>

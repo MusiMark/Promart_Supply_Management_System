@@ -22,6 +22,10 @@ class Order extends Model{
         'shipping_address'
     ];
 
+    protected $casts = [
+        'delivery_date' => 'datetime',
+    ];
+
     public function items()
     {
         return $this->hasMany(OrderItems::class, 'order_id', 'id');

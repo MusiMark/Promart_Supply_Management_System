@@ -53,7 +53,7 @@
                                 <span class="mt-1 block text-sm text-gray-500">Update your name, email, phone number and
                                     profile photo.</span>
                             </span>
-                            <span class="text-sm font-semibold text-orange-600">Edit</span>
+                            <span class="text-sm font-semibold text-[#D24C0E]">Edit</span>
                         </a>
                         <a href="{{ route('profile.security') }}"
                             class="flex items-center justify-between gap-4 p-5 hover:bg-gray-50">
@@ -62,7 +62,7 @@
                                 <span class="mt-1 block text-sm text-gray-500">Change your password and review available
                                     account protection.</span>
                             </span>
-                            <span class="text-sm font-semibold text-orange-600">Manage</span>
+                            <span class="text-sm font-semibold text-[#D24C0E]">Manage</span>
                         </a>
                         <a href="{{ route('profile.notifications') }}"
                             class="flex items-center justify-between gap-4 p-5 hover:bg-gray-50">
@@ -71,7 +71,7 @@
                                 <span class="mt-1 block text-sm text-gray-500">Choose which notification types you want
                                     to receive.</span>
                             </span>
-                            <span class="text-sm font-semibold text-orange-600">Manage</span>
+                            <span class="text-sm font-semibold text-[#D24C0E]">Manage</span>
                         </a>
                     </div>
                 </section>
@@ -144,7 +144,7 @@
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <p id="accountPreferencesStatus" class="text-sm text-gray-500" aria-live="polite"></p>
                             <button type="submit"
-                                class="rounded-md bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">Save
+                                class="rounded-md px-4 py-2 text-sm font-semibold text-white bg-[#D24C0E] hover:bg-[#C13608] focus:outline-none focus:ring-2 focus:ring-[#DE681B] focus:ring-offset-2">Save
                                 Preferences</button>
                         </div>
                     </form>

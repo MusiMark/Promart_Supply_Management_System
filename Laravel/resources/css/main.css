@@ -10,6 +10,7 @@
     --border: #e0e0e0;
     --shadow: rgba(0, 0, 0, 0.05);
     --card-shadow: rgba(0, 0, 0, 0.08);
+    --primary-hover: #E6AC00;
 }
 
 body {
@@ -22,7 +23,7 @@ body {
 
 }
 
-h1, h2 {
+h1, h2, h3, h4, h5 {
     font-family: 'Montserrat', sans-serif;
 }
 
@@ -81,7 +82,7 @@ header {
 }
 
 .search-bar button:hover {
-    background: #e6ac00;
+    background: var(--primary-hover);
 }
 
 #search-form {
@@ -463,7 +464,6 @@ footer {
 
 .contact-info i {
     color: var(--accent1);
-    width: 20px;
 }
 
 .footer-bottom {
@@ -518,5 +518,9 @@ footer {
     .dropdown-content {
         min-width: 250px;
         right: -90px;
+    }
+
+    .user-avatar {
+        font-size: 1rem;
     }
 }

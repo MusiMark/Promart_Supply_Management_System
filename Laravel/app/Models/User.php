@@ -73,6 +73,19 @@ class User extends Authenticatable
         ->implode('');
     }
 
+    public function dashboardRoute(): string
+    {
+        return match ($this->role) {
+            'admin' => route('admin'),
+            'seller' => route('seller'),
+            default => route('home'),
+        };
+    }
+
+    /**
+     * Customer helper functions
+     *
+     */
     public function customer()
     {
         return $this->hasOne(Customer::class, 'id', 'id');

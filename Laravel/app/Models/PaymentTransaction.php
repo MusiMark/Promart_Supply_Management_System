@@ -14,6 +14,9 @@ class PaymentTransaction extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
+        'order_id',
+        'user_id',
+        'payment_method_id',
         'provider',
         'provider_reference',
         'method_type',

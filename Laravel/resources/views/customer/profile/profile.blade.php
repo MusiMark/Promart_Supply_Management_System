@@ -16,7 +16,7 @@
                     </div>
                     @else
                     <div
-                        class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-500 to-red-700 flex items-center justify-center text-white text-4xl font-bold">
+                        class="w-24 h-24 rounded-full bg-gradient-to-br from-[#C13608] to-[#DE681B] flex items-center justify-center text-white text-4xl font-bold">
                         {{ Auth::user()->initials }}
                     </div>
                     @endif
@@ -33,7 +33,7 @@
                 </div>
                 <div class="mt-4 md:mt-0">
                     <a href=" {{ route('profile.edit') }}"
-                        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
+                        class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#DE681B]">
                         <svg class="-ml-1 mr-2 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 20 20" fill="currentColor">
                             <path
@@ -90,12 +90,12 @@
                     </div>
                     <div class="p-6">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div class="bg-orange-50 rounded-lg p-4">
+                            <div class="bg-[#FFC000]/10 rounded-lg p-4">
                                 <div class="flex items-center">
                                     <div class="flex-shrink-0">
                                         <div
-                                            class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
-                                            <svg class="w-6 h-6 text-orange-600" xmlns="http://www.w3.org/2000/svg"
+                                            class="w-12 h-12 rounded-full bg-[#DE681B]/10 flex items-center justify-center">
+                                            <svg class="w-6 h-6 text-[#DE681B]" xmlns="http://www.w3.org/2000/svg"
                                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -108,12 +108,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="bg-orange-50 rounded-lg p-4">
+                            <div class="bg-[#FFC000]/10 rounded-lg p-4">
                                 <div class="flex items-center">
                                     <div class="flex-shrink-0">
                                         <div
-                                            class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
-                                            <svg class="w-6 h-6 text-orange-600" xmlns="http://www.w3.org/2000/svg"
+                                            class="w-12 h-12 rounded-full bg-[#DE681B]/10 flex items-center justify-center">
+                                            <svg class="w-6 h-6 text-[#DE681B]" xmlns="http://www.w3.org/2000/svg"
                                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -126,12 +126,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="bg-orange-50 rounded-lg p-4">
+                            <div class="bg-[#FFC000]/10 rounded-lg p-4">
                                 <div class="flex items-center">
                                     <div class="flex-shrink-0">
                                         <div
-                                            class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center">
-                                            <svg class="w-6 h-6 text-orange-600" xmlns="http://www.w3.org/2000/svg"
+                                            class="w-12 h-12 rounded-full bg-[#DE681B]/10 flex items-center justify-center">
+                                            <svg class="w-6 h-6 text-[#DE681B]" xmlns="http://www.w3.org/2000/svg"
                                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
@@ -154,7 +154,7 @@
                     <div class="p-4 border-b border-gray-200 flex items-center justify-between">
                         <h2 class="text-lg font-medium text-gray-900">Recent Orders</h2>
                         <a href="{{ route('orders.index') }}"
-                            class="text-sm font-medium text-orange-600 hover:text-orange-500">View all orders</a>
+                            class="text-sm font-medium text-[#D24C0E] hover:text-[#DE681B]">View all orders</a>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
@@ -188,8 +188,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-sm text-gray-900">
-                                            {{ $order->created_at ? \Carbon\Carbon::parse($order->created_at)->format('M
-                                            d, Y') : '' }}
+                                            {{ $order->created_at?->format('M d, Y') ?? '' }}
                                         </div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
@@ -209,7 +208,7 @@
                                             {{ ucfirst($order->status) }}
                                         </span>
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-orange-600">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-[#D24C0E]">
                                         <a href=" {{ route('orders.show', $order->id) }} " class="hover:underline">View
                                             Details</a>
                                     </td>
@@ -231,7 +230,7 @@
                     <div class="p-4 border-b border-gray-200 flex items-center justify-between">
                         <h2 class="text-lg font-medium text-gray-900">Saved Addresses</h2>
                         <button id="addAddressBtn"
-                            class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
+                            class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-[#D24C0E] hover:bg-[#C13608] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#DE681B]">
                             Add New Address
                         </button>
                     </div>
@@ -240,7 +239,7 @@
                             @forelse ($addresses as $address)
                             <div class="border border-gray-200 rounded-lg p-5 relative">
                                 <div class="absolute top-4 right-4 flex space-x-1">
-                                    <button class="edit-address-btn w-5 h-5 text-gray-400 hover:text-orange-600"
+                                    <button class="edit-address-btn w-5 h-5 text-gray-400 hover:text-[#D24C0E]"
                                         data-id="{{ $address->id }}">
                                         <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
                                             fill="currentColor">
@@ -253,7 +252,7 @@
                                         <input type="hidden" name="address_id"
                                             value="{{ old('address_id', $address->id ?? '') }}">
                                         <button type="submit"
-                                            class="delete-address-btn text-gray-400 hover:text-red-600">
+                                            class="delete-address-btn text-gray-400 hover:text-red-700">
                                             <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
                                                 fill="currentColor">
                                                 <path fill-rule="evenodd"
@@ -266,7 +265,7 @@
                                 <div class="flex items-start">
                                     <div class="flex-shrink-0">
                                         @if ($address->label == 'Home')
-                                        <svg class="w-6 h-6 text-orange-500" xmlns="http://www.w3.org/2000/svg"
+                                        <svg class="w-6 h-6 text-[#DE681B]" xmlns="http://www.w3.org/2000/svg"
                                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -291,7 +290,7 @@
                                 @if($primaryAddress == $address->id)
                                 <div class="mt-4">
                                     <span
-                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-[#C13608]">
                                         Primary Address
                                     </span>
                                 </div>
@@ -302,7 +301,7 @@
                                 class="col-span-1 md:col-span-2 text-center text-gray-500 py-10 border border-dashed border-gray-300 rounded-lg">
                                 <p class="text-sm">You have no saved addresses yet.</p>
                                 <button id="emptyAddBtn"
-                                    class="mt-3 inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-md text-white bg-orange-600 hover:bg-orange-700 transition-colors">
+                                    class="mt-3 inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-md text-white bg-[#D24C0E] hover:bg-[#C13608] transition-colors">
                                     Add your first address
                                 </button>
                             </div>
@@ -342,14 +341,14 @@
                     <label for="label" class="block text-sm font-medium text-gray-700 mb-1">Label (e.g., Home,
                         Work)</label>
                     <input type="text" id="label" name="label" value="{{ old('label') }}"
-                        class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500">
+                        class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-[#DE681B] focus:outline-none focus:ring-1 focus:ring-[#DE681B]">
                     @error('label') <p class="text-red-500 text-xs mt-1 ml-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Street Address</label>
                     <input type="text" id="address" name="address" value="{{ old('address') }}"
-                        class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500">
+                        class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-[#DE681B] focus:outline-none focus:ring-1 focus:ring-[#DE681B]">
                     @error('address') <p class="text-red-500 text-xs mt-1 ml-1">{{ $message }}</p> @enderror
                 </div>
 
@@ -357,13 +356,13 @@
                     <div>
                         <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
                         <input type="text" id="city" name="city" value="{{ old('city') }}"
-                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500">
+                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-[#DE681B] focus:outline-none focus:ring-1 focus:ring-[#DE681B]">
                         @error('city') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="region" class="block text-sm font-medium text-gray-700 mb-1">Region</label>
                         <input type="text" id="region" name="region" value="{{ old('region') }}"
-                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500">
+                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-[#DE681B] focus:outline-none focus:ring-1 focus:ring-[#DE681B]">
                         @error('region') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                 </div>
@@ -372,20 +371,20 @@
                     <div>
                         <label for="zip" class="block text-sm font-medium text-gray-700 mb-1">ZIP Code</label>
                         <input type="text" id="zip" name="zip" value="{{ old('zip') }}"
-                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500">
+                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-[#DE681B] focus:outline-none focus:ring-1 focus:ring-[#DE681B]">
                         @error('zip') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="country" class="block text-sm font-medium text-gray-700 mb-1">Country</label>
                         <input type="text" id="country" name="country" value="{{ old('country') }}"
-                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500">
+                            class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-[#DE681B] focus:outline-none focus:ring-1 focus:ring-[#DE681B]">
                         @error('country') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
                 <label class="flex items-center gap-2 cursor-pointer select-none">
                     <input type="checkbox" id="isPrimary" name="is_primary" value="1" {{ old('is_primary') ? 'checked'
-                        : '' }} class="h-4 w-4 text-orange-600 border-gray-300 rounded focus:ring-orange-500">
+                        : '' }} class="h-4 w-4 text-orange-600 border-gray-300 rounded focus:ring-[#DE681B]">
                     <span class="text-sm text-gray-700">Set as primary address</span>
                 </label>
             </div>
@@ -397,7 +396,7 @@
                     Cancel
                 </button>
                 <button type="submit"
-                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-orange-600 hover:bg-orange-700 transition-colors">
+                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#D24C0E] hover:bg-[#C13608] transition-colors">
                     Save Address
                 </button>
             </div>

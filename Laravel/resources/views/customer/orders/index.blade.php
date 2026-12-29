@@ -40,15 +40,15 @@ $tabs = [
             <h1 class="text-3xl font-bold text-gray-900 text-center">My Orders</h1>
             <!-- Quick stats -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-                <div class="bg-orange-50 rounded-xl px-4 py-3 text-center">
+                <div class="bg-[#FFC000]/10 rounded-xl px-4 py-3 text-center">
                     <p class="text-2xl font-bold text-gray-900">{{ $totalOrders }}</p>
                     <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-500 mt-0.5">Orders</p>
                 </div>
-                <div class="bg-orange-50 rounded-xl px-4 py-3 text-center">
+                <div class="bg-[#FFC000]/10 rounded-xl px-4 py-3 text-center">
                     <p class="text-2xl font-bold text-gray-900">{{ $activeOrders }}</p>
                     <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-500 mt-0.5">Active</p>
                 </div>
-                <div class="bg-orange-50 rounded-xl px-4 py-3 text-center col-span-2 sm:col-span-1">
+                <div class="bg-[#FFC000]/10 rounded-xl px-4 py-3 text-center col-span-2 sm:col-span-1">
                     <p class="text-lg font-bold text-gray-900 whitespace-nowrap">
                         UGX {{ number_format($totalSpent) }}
                     </p>
@@ -104,7 +104,7 @@ $tabs = [
                                 <i class="fas fa-search text-xs"></i>
                             </span>
                             <input type="text" id="orderSearch" placeholder="Order, status, address..."
-                                class="w-full pl-8 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                                class="w-full pl-8 pr-3 py-2 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DE681B] focus:border-[#DE681B] transition">
                         </div>
                     </div>
 
@@ -115,7 +115,7 @@ $tabs = [
                             Sort by
                         </label>
                         <select id="orderSort"
-                            class="w-full py-2 px-3 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                            class="w-full py-2 px-3 text-sm border border-gray-300 rounded-lg bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DE681B] focus:border-[#DE681B] transition">
                             <option value="newest">Newest first</option>
                             <option value="oldest">Oldest first</option>
                             <option value="high">Amount: High → Low</option>
@@ -137,7 +137,7 @@ $tabs = [
                         of {{ $totalOrders }} orders
                     </p>
                     <a href="#"
-                        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-[#D24C0E] hover:bg-[#C13608] transition">
                         <i class="fas fa-file-download text-xs"></i> Export
                     </a>
                 </div>
@@ -152,8 +152,8 @@ $tabs = [
                     $style = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' =>
                     'bg-gray-500'];
 
-                    $createdAt = date('d M Y, h:i A', strtotime($order->created_at));
-                    $deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_date)) : 'TBD';
+                    $createdAt = $order->created_at->format('d M Y, h:i A');
+                    $deliveryAt = $order->delivery_date?->format('d M Y') ?? 'TBD';
                     @endphp
 
                     <article
@@ -181,7 +181,7 @@ $tabs = [
 
                                 @if($statusDisplay === 'Cancelled')
                                 <span class="text-[11px] text-gray-400 pr-1">
-                                    Cancelled on {{ date('d M Y', strtotime($order->updated_at)) }}
+                                    Cancelled on {{ $order->updated_at->format('d M Y') }}
                                 </span>
                                 @endif
                             </div>
@@ -222,7 +222,7 @@ $tabs = [
                                     <p class="text-[11px] uppercase tracking-wider font-semibold text-gray-400">Shipping
                                         Address</p>
                                     <p class="text-sm text-gray-700 mt-1 flex items-start gap-2">
-                                        <i class="fas fa-map-marker-alt text-orange-500 mt-1 shrink-0"></i>
+                                        <i class="fas fa-map-marker-alt text-[#DE681B] mt-1 shrink-0"></i>
                                         <span class="truncate flex-1 min-w-0">{{ $order->shipping_address ?? '—'
                                             }}</span>
                                     </p>
@@ -237,8 +237,7 @@ $tabs = [
                                 </a>
 
                                 @if(in_array($statusDisplay, ['Pending', 'Processing']))
-                                <form action=" {{ route('orders.cancel', $order->id) }} " method="post"
-                                    class="w-full sm:w-auto">
+                                <form action=" {{ route('orders.cancel', $order->id) }} " method="post" class="w-full sm:w-auto">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit"
@@ -247,10 +246,10 @@ $tabs = [
                                     </button>
                                 </form>
                                 @else
-                                <form action=" {{ route('orders.reorder', $order->id) }} " method="POST" class="w-full">
+                                <form action=" {{ route('orders.reorder', $order->id) }} " method="POST" class="w-full sm:w-auto">
                                     @csrf
                                     <button type="submit"
-                                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition sm:w-fit">
+                                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white bg-[#D24C0E] hover:bg-[#C13608] transition sm:w-fit">
                                         @if(in_array($statusDisplay, ['Delivered', 'Shipped']))
                                         <i class="fas fa-redo text-xs"></i> Reorder
                                         @else
@@ -269,7 +268,7 @@ $tabs = [
                 <div id="emptyState" class="hidden">
                     <div class="bg-white rounded-xl border border-dashed border-gray-300 p-12 text-center">
                         <div
-                            class="mx-auto w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 text-xl mb-4">
+                            class="mx-auto w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-[#D24C0E] text-xl mb-4">
                             <i class="fas fa-box-open"></i>
                         </div>
                         <h3 class="text-base font-semibold text-gray-900">No orders found</h3>
@@ -278,7 +277,7 @@ $tabs = [
                             search.
                         </p>
                         <button type="button" id="clearFilters"
-                            class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg text-white bg-orange-600 hover:bg-orange-700 transition">
+                            class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg text-white bg-[#D24C0E] hover:bg-[#C13608] transition">
                             <i class="fas fa-undo text-xs"></i> Clear Filters
                         </button>
                     </div>
@@ -296,7 +295,7 @@ $tabs = [
                             disabled>
                             <i class="fas fa-chevron-left text-xs"></i>
                         </button>
-                        <button class="px-3.5 py-2 text-sm font-medium rounded-lg bg-orange-600 text-white">1</button>
+                        <button class="px-3.5 py-2 text-sm font-medium rounded-lg bg-[#D24C0E] text-white">1</button>
                         <button
                             class="px-3 py-2 text-sm rounded-lg border border-gray-300 text-gray-400 bg-white cursor-not-allowed"
                             disabled>

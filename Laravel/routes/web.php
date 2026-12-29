@@ -22,7 +22,7 @@ Route::post('/logout', [LoginController::class , 'logout' ] )->name('logout');
                     ADIM INTERFACE
 ============================================================ */
 
-Route::prefix('admin')->name('admin')->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin')->group(function () {
     Route::get('/', function () {
         return view('admin.dashboard');
     })->name('');
@@ -58,82 +58,79 @@ Route::post('/cart/update', [CartController::class, 'update'])->name('cart.updat
 Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::get('/cart/count', [CartController::class, 'cartCount'])->name('cart.count');
 
-//Checkout
-Route::middleware('auth')->group(function () {
-    Route::get('/cart/checkout', [CartController::class, 'checkoutIndex'])
-        ->name('checkout');
-
-    Route::post('/cart/checkout/process', [CartController::class, 'checkoutProcess'])
-        ->name('checkout.process');
-});
-
-// Order
-Route::middleware('auth')->prefix('orders')->name('orders')->controller(OrderController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('.index');
-        Route::get('/{order}', 'show')->name('.show');
-        Route::get('/{order}/confirmation', 'confirmation')->name('.confirm');
-        Route::patch('/{orderId}/cancel', 'cancelOrder')->name('.cancel');
-        Route::post('/{orderId}/reorder', 'reOrder')->name('.reorder');
-    }
-);
-
-//Profile
-Route::prefix('profile')->name('profile')->middleware('auth')->controller(ProfileController::class)->group(function () {
-    Route::get('/', 'index');
-    Route::get('/edit', 'editProfile')->name('.edit');
-    Route::post('/edit/save', 'saveProfile')->name('.save');
-
-    Route::prefix('address')->name('.address.')->group(function () {
-        Route::post('/get', 'getAddress')->name('get');
-        Route::post('/add', 'addAddress')->name('add');
-        Route::post('/update', 'updateAddress')->name('update');
-        Route::post('/delete', 'deleteAddress')->name('delete');
-    });
-
-    Route::get('/payment-methods', 'paymentsView')->name('.payments');
-    Route::patch(
-        '/payment-methods/{methodId}/default',
-        'setDefaultPaymentMethod'
-    )->name('.payments.methods.default');
-
-    Route::patch(
-        '/payment-preferences/default-cod',
-        'setDefaultCashOnDelivery'
-    )->name('.payments.default-cod');
-
-    // Demo Payment Page
-    Route::prefix('/payment-methods/demo')->name('.payments.demo')->group(function () {
-        Route::get('', 'paymentsDemoView')->name('');
-        Route::post('/add', 'paymentsDemoAdd')->name('.add');
-        Route::post('/{id}/edit', 'paymentsDemoEdit')->name('.edit');
-        Route::post ('/default', 'paymentsDemoDefault')->name('.default');
-        Route::post ('/cod/toggle', 'paymentsDemoCodToggle')->name('.cod.toggle');
-        Route::post ('/{id}/remove', 'paymentsDemoRemove')->name('.remove');
-    });
-
-    Route::get('/account-settings', 'settingsView')->name('.settings');
-    Route::get('/security', 'securityView')->name('.security');
-    Route::put('/security/password', 'updatePassword')->name('.security.password');
-    Route::get('/notifications', 'notificationsView')->name('.notifications');
-});
-
-Route::get('/notifications', [ProfileController::class, 'notificationsInboxView'])
-    ->middleware('auth')
-    ->name('notifications')
-;
-
 //Wishlist
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
-Route::post('/wishlist/{productId}', [WishlistController::class, 'toggle'])
-    ->whereNumber('productId')
-    ->name('wishlist.toggle')
-;
+Route::post('/wishlist/{productId}', [WishlistController::class, 'toggle'])->whereNumber('productId')->name('wishlist.toggle');
+
+
+Route::middleware(['auth', 'role:customer'])->group(function () {
+    //Checkout
+    Route::get('/cart/checkout', [CartController::class, 'checkoutIndex'])->name('checkout');
+    Route::post('/cart/checkout/process', [CartController::class, 'checkoutProcess'])->name('checkout.process');
+    
+    // Order
+    Route::prefix('orders')->name('orders')->controller(OrderController::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('.index');
+            Route::get('/{order}', 'show')->name('.show');
+            Route::get('/{order}/confirmation', 'confirmation')->name('.confirm');
+            Route::patch('/{orderId}/cancel', 'cancelOrder')->name('.cancel');
+            Route::post('/{orderId}/reorder', 'reOrder')->name('.reorder');
+        }
+    );    
+
+    //Profile
+    Route::prefix('profile')->name('profile')->controller(ProfileController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/edit', 'editProfile')->name('.edit');
+        Route::post('/edit/save', 'saveProfile')->name('.save');
+
+        Route::prefix('address')->name('.address.')->group(function () {
+            Route::post('/get', 'getAddress')->name('get');
+            Route::post('/add', 'addAddress')->name('add');
+            Route::post('/update', 'updateAddress')->name('update');
+            Route::post('/delete', 'deleteAddress')->name('delete');
+        });
+
+        Route::get('/payment-methods', 'paymentsView')->name('.payments');
+        Route::patch(
+            '/payment-methods/{methodId}/default',
+            'setDefaultPaymentMethod'
+        )->name('.payments.methods.default');
+
+        Route::patch(
+            '/payment-preferences/default-cod',
+            'setDefaultCashOnDelivery'
+        )->name('.payments.default-cod');
+
+        // Demo Payment Page
+        Route::prefix('/payment-methods/demo')->name('.payments.demo')->group(function () {
+            Route::get('', 'paymentsDemoView')->name('');
+            Route::post('/add', 'paymentsDemoAdd')->name('.add');
+            Route::post('/{id}/edit', 'paymentsDemoEdit')->name('.edit');
+            Route::post ('/default', 'paymentsDemoDefault')->name('.default');
+            Route::post ('/cod/toggle', 'paymentsDemoCodToggle')->name('.cod.toggle');
+            Route::delete ('/{id}/remove', 'paymentsDemoRemove')->name('.remove');
+        });
+
+        Route::get('/account-settings', 'settingsView')->name('.settings');
+        Route::get('/security', 'securityView')->name('.security');
+        Route::put('/security/password', 'updatePassword')->name('.security.password');
+        Route::get('/notifications', 'notificationsView')->name('.notifications');
+    });
+
+    // Notifications
+    Route::get('/notifications', [ProfileController::class, 'notificationsInboxView'])
+        ->middleware('auth')
+        ->name('notifications')
+    ;    
+});
+
 
 /* ============================================================
                     SELLER INTERFACE
 ============================================================ */
-Route::prefix('seller')->name('seller')->group(function () {
+Route::middleware(['auth', 'role:seller'])->prefix('seller')->name('seller')->group(function () {
     Route::get('/', function () {
         return view('seller.index');
     })->name('');

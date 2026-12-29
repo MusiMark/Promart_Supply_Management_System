@@ -29,7 +29,7 @@ class LoginController extends Controller
             ]);
         } catch (ValidationException) {
             return back()->withErrors([
-                'email' => 'Missing or invalid login details.',
+                'loginError' => 'Missing or invalid login details.',
             ])->onlyInput('email');
         }
         
@@ -37,11 +37,11 @@ class LoginController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('home'));
+            return redirect()->intended(Auth::user()->dashboardRoute());
         }
 
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
+            'loginError' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');
     }
 

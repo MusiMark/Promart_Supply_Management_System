@@ -764,6 +764,17 @@ $statusMeta = [
         document.getElementById('cardCountLabel').textContent = `${cardCount} card${cardCount === 1 ? '' : 's'} on file`;
         document.getElementById('summaryMomoCount').textContent = momoCount;
         document.getElementById('summaryCardCount').textContent = cardCount;
+
+
+        //Make COD default if cards left
+        if (momoCount === 0 && cardCount === 0) {
+            setDefaultInternal('cod')
+            document.getElementById('codToggle').checked = true;
+            document.getElementById('codRow').classList.remove('opacity-50');
+            document.getElementById('codBadge').className = BADGE_ENABLED;
+            document.getElementById('codBadge').innerHTML = '<i class="fas fa-circle text-[0.55rem]"></i> Enabled';
+            document.getElementById('codDefaultBtn').disabled = false;
+        }
     }
 
     /* ============================================================
@@ -879,6 +890,8 @@ $statusMeta = [
 
         if (!name) { showToast('Enter the account name.', 'error'); return; }
 
+        const brand = provider === 'mtn_momo_ug' ? 'MTN' : 'Airtel';
+
         const url = editingMomoId ? ROUTES.edit(editingMomoId) : ROUTES.add;
 
         const submitBtn = e.target.querySelector('button[type="submit"]');
@@ -889,6 +902,7 @@ $statusMeta = [
                 type: 'mobile_money',
                 provider,
                 number,
+                brand,
                 name,
                 nickname,
                 set_default: setDef,
@@ -1074,7 +1088,7 @@ $statusMeta = [
             const [mm, yy] = expiry.split('/');
 
             payload = {
-                type: 'card',
+                type: 'credit_card',
                 provider: brand,
                 brand,
                 last4,
@@ -1163,7 +1177,7 @@ $statusMeta = [
                 `You're about to remove ${label}. This cannot be undone.`,
                 async () => {
                     try {
-                        const data = await apiFetch(ROUTES.remove(item.dataset.paymentId), { method: 'DELETE' });
+                        const data = await apiDelete(ROUTES.remove(item.dataset.paymentId));
 
                         item.style.transition = 'opacity 0.25s, transform 0.25s';
                         item.style.opacity = '0';

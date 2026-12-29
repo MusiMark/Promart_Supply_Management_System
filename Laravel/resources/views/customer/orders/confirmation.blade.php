@@ -34,8 +34,8 @@ $shipping = max(0, $order->amount - $subtotal);
 $statusDisplay = ucfirst(strtolower($order->status));
 $style = $statusStyles[$statusDisplay] ?? ['badge' => 'bg-gray-100 text-gray-800', 'dot' => 'bg-gray-500'];
 
-$createdAt = date('d M Y, h:i A', strtotime($order->created_at));
-$deliveryAt = $order->delivery_date ? date('d M Y', strtotime($order->delivery_date)) : 'TBD';
+$createdAt = $order->created_at->format('d M Y, h:i A');
+$deliveryAt = $order->delivery_date?->format('d M Y') ?? 'TBD';
 @endphp
 
 <!-- ============================= MAIN ============================= -->

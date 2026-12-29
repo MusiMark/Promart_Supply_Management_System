@@ -24,13 +24,36 @@ class DatabaseSeeder extends Seeder
 
         DB::unprepared($sql);
 
+        // Create a test user(admin);
+        User::create([
+            'name' => 'Administrator',
+            'email' => 'admin@promart.com',
+            'role' => 'admin',
+            'email_verified_at' => now(),
+            'password' => 'admin123',
+            'profile' => 'storage/profiles/admin.jpg',
+            'remember_token' => \Illuminate\Support\Str::random(10),
+        ]);
+
+        // Create a test user(seller);
+        User::create([
+            'name' => 'ProMart Enterprises',
+            'email' => 'seller@promart.com',
+            'role' => 'seller',
+            'email_verified_at' => now(),
+            'password' => 'password123',
+            'profile' => 'storage/profiles/vendor.jpg',
+            'remember_token' => \Illuminate\Support\Str::random(10),
+        ]);
+
         // Create a test user(customer);
         $user = User::create([
             'name' => 'Test User',
             'email' => 'user@promart.com',
             'role' => 'customer',
             'email_verified_at' => now(),
-            'password' => Hash::make('password123'), // set your password here
+            'password' => 'password123',
+            // 'password' => Hash::make('password123'),
             'profile' => 'storage/profiles/test_profile.jpg',
             'remember_token' => \Illuminate\Support\Str::random(10),
         ]);
