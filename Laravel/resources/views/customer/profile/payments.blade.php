@@ -171,7 +171,7 @@ default => 'None',
                         @endforelse
                     </div>
                     <p class="mx-6 mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4 text-xs text-blue-800">
-                        Card details are not collected on this page. Card payments will be added through a provider’s
+                        Card details are not collected on this page. Card payments will be added through a provider's
                         secure payment flow.
                     </p>
                 </section>

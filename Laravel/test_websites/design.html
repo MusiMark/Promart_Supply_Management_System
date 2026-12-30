@@ -1,1632 +1,1113 @@
-<!-- ============================================================================
-  ProMart · Card Lab — single-file design gallery
-  10 live product-card designs · fullscreen desktop/mobile demos · copy-ready
-  Laravel Blade + Tailwind snippets · brand palette + cart hooks preserved
-============================================================================ -->
+<!-- promart-tailwind-panels.html — ProMart · Visual Panel Studio (fixed exports, centered centerpieces) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ProMart Card Lab — 10 Blade-ready product card designs</title>
-<meta name="description" content="A design lab for the ProMart Laravel storefront: ten live product cards, desktop & mobile previews, and copy-ready Blade snippets." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFC000'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' text-anchor='middle' fill='%23221610'%3EP%3C/text%3E%3C/svg%3E" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProMart — Tailwind Visual Panel Studio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          pm: {
-            primary: '#FFC000', a1: '#C13608', a2: '#D24C0E', a3: '#DE681B',
-            ink: '#333333', muted: '#666666', line: '#e0e0e0',
-            bg: '#f8f9fa', dark: '#221610', dark2: '#2A1B12'
-          }
-        },
-        fontFamily: {
-          disp: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-          body: ['Inter', 'system-ui', 'sans-serif'],
-          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
-        }
-      }
-    }
-  };
-</script>
+<!-- ============================================================
+     PANEL CSS — powers the studio preview 1:1 with the export.
+     Centerpieces sit in a full-size layer so % widths resolve
+     against the panel and every centerpiece is truly centered.
+     ============================================================ -->
+<style id="pm-css">
+:root{
+  --primary:#FFC000;--accent1:#C13608;--accent2:#D24C0E;--accent3:#DE681B;
+  --text:#111827;--muted:#6B7280;--faint:#9CA3AF;--line:#E5E7EB;--bg:#FFFFFF;
+}
+.pm-panel{
+  position:relative;display:grid;place-items:center;width:100%;
+  aspect-ratio:3/4;min-height:280px;
+  border-radius:var(--pm-radius);border:1px solid var(--line);overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 70% at 15% 10%, rgba(255,192,0,calc(0.20 * var(--pm-glow))), transparent 65%),
+    radial-gradient(ellipse 70% 70% at 100% 100%, rgba(193,54,8,calc(0.14 * var(--pm-glow))), transparent 65%),
+    linear-gradient(160deg, var(--pm-stop-a) 0%, var(--pm-stop-b) 55%, var(--pm-stop-c) 100%);
+  box-shadow:0 30px 60px -35px rgba(17,24,39,.28), inset 0 1px 0 rgba(255,255,255,.6);
+  font-family:'Poppins',system-ui,sans-serif;color:var(--text);text-align:left;
+}
+.pm-v-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right, rgba(17,24,39,var(--pm-grid-alpha)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17,24,39,var(--pm-grid-alpha)) 1px, transparent 1px);
+  background-size:var(--pm-grid-inner) var(--pm-grid-inner);
+  -webkit-mask-image:radial-gradient(ellipse at center, transparent 30%, #000 90%);
+          mask-image:radial-gradient(ellipse at center, transparent 30%, #000 90%);
+}
+.pm-v-logo{
+  position:absolute;width:62%;height:auto;top:-6%;left:-12%;
+  transform:rotate(-10deg);opacity:var(--pm-wm-logo);
+  filter:saturate(.95);pointer-events:none;user-select:none;-webkit-user-drag:none;display:block;
+}
+.pm-v-fav{
+  position:absolute;width:26%;height:auto;bottom:4%;right:6%;
+  transform:rotate(10deg);opacity:var(--pm-wm-fav);
+  filter:saturate(.95);pointer-events:none;user-select:none;-webkit-user-drag:none;display:block;
+}
+.pm-v-icon{
+  position:absolute;width:var(--pm-tile);height:var(--pm-tile);
+  display:grid;place-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 12px 24px -14px rgba(17,24,39,.35);
+  transform:rotate(var(--r,0deg));transition:transform .25s ease,box-shadow .25s ease;
+}
+.pm-v-icon--accent{background:rgba(255,192,0,.14);border-color:rgba(255,192,0,.5)}
+.pm-v-icon:hover{transform:translateY(-3px) rotate(var(--r,0deg));box-shadow:0 18px 30px -14px rgba(17,24,39,.4)}
+.pm-v-icon svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pm-v-icon--1{top:10%;left:8%}
+.pm-v-icon--2{top:14%;right:9%}
+.pm-v-icon--3{bottom:12%;left:11%}
+.pm-v-icon--4{bottom:9%;right:11%}
 
-<style>
-  :root{
-    --primary:#FFC000; --accent1:#C13608; --accent2:#D24C0E; --accent3:#DE681B;
-    --light:#ffffff; --light-bg:#f8f9fa; --text:#333333; --text-light:#666666;
-    --border:#e0e0e0; --shadow:rgba(0,0,0,0.05); --card-shadow:rgba(0,0,0,0.08);
-    --dark:#221610;
-  }
-  html{ scroll-behavior:smooth; }
-  body{ font-family:Inter,system-ui,sans-serif; color:var(--text); background:var(--light-bg); overflow-x:hidden; }
-  ::selection{ background:rgba(255,192,0,.35); }
-  :focus-visible{ outline:2px solid var(--accent3); outline-offset:2px; border-radius:4px; }
+/* ---------- Centerpiece layer + wrapper ---------- */
+.pm-v-center{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.pm-center{
+  position:relative;
+  transform:rotate(var(--pm-c-tilt,0deg)) scale(var(--pm-center-scale,1));
+  transition:transform .25s ease;
+}
+.pm-center:hover{transform:translateY(-3px) rotate(calc(var(--pm-c-tilt,0deg) * .5)) scale(var(--pm-center-scale,1))}
+.pm-center::before{
+  content:"";position:absolute;inset:-18px;z-index:-1;border-radius:36px;
+  background:radial-gradient(ellipse at center, rgba(255,192,0,calc(0.35 * var(--pm-glow))), transparent 70%);
+  filter:blur(10px);
+}
+.pm-center--gauge{width:clamp(180px,20vw,225px);aspect-ratio:1;filter:drop-shadow(0 24px 40px rgba(17,24,39,.28))}
+.pm-center--seal{width:clamp(190px,21vw,240px);aspect-ratio:1;filter:drop-shadow(0 22px 36px rgba(17,24,39,.28))}
+.pm-center--thread{width:min(300px,84%)}
+.pm-center--timeline{width:min(300px,84%)}
+.pm-center--receipt{width:min(252px,74%)}
 
-  /* ---- FA v5 name fallbacks (snippets keep your original icon names) ---- */
-  .fa-star-half-alt::before{ content:"\f5c0"; }
-  .fa-shopping-cart::before{ content:"\f07a"; }
+/* Gauge */
+.pm-gauge-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pm-gauge__core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:0 22%}
+.pm-gauge__value{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:clamp(1.7rem,3vw,2.15rem);letter-spacing:-.03em;line-height:1;color:var(--text)}
+.pm-gauge__label{font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pm-gauge__status{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 9px;border-radius:999px;background:rgba(255,192,0,.14);border:1px solid rgba(255,192,0,.45);font-size:.6rem;font-weight:500;color:var(--accent1);white-space:nowrap}
+.pm-gauge__status i{width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(255,192,0,.25)}
 
-  /* ---- Scrollbars in the lab's own palette ---- */
-  *{ scrollbar-width:thin; scrollbar-color:#DE681B #f1ece4; }
-  ::-webkit-scrollbar{ width:10px; height:10px; }
-  ::-webkit-scrollbar-track{ background:#f1ece4; }
-  ::-webkit-scrollbar-thumb{ background:linear-gradient(180deg,#FFC000,#DE681B); border-radius:8px; border:2px solid #f1ece4; }
-  ::-webkit-scrollbar-thumb:hover{ background:linear-gradient(180deg,#DE681B,#C13608); }
-  .dark-scroll{ scrollbar-color:#FFC000 #2A1B12; }
-  .dark-scroll::-webkit-scrollbar-track{ background:#2A1B12; }
-  .dark-scroll::-webkit-scrollbar-thumb{ border-color:#2A1B12; }
-  .thin-scroll{ scrollbar-width:thin; }
-  .thin-scroll::-webkit-scrollbar{ width:6px; height:6px; }
-  .chip-scroll::-webkit-scrollbar{ height:4px; }
+/* Receipt */
+.pm-receipt{
+  width:100%;background:#fff;padding:19px 17px 16px;font-size:.72rem;color:var(--text);
+  filter:drop-shadow(0 22px 34px rgba(17,24,39,.30));
+  clip-path:polygon(0% 7px,5% 0,10% 7px,15% 0,20% 7px,25% 0,30% 7px,35% 0,40% 7px,45% 0,50% 7px,55% 0,60% 7px,65% 0,70% 7px,75% 0,80% 7px,85% 0,90% 7px,95% 0,100% 7px,100% calc(100% - 7px),95% 100%,90% calc(100% - 7px),85% 100%,80% calc(100% - 7px),75% 100%,70% calc(100% - 7px),65% 100%,60% calc(100% - 7px),55% 100%,50% calc(100% - 7px),45% 100%,40% calc(100% - 7px),35% 100%,30% calc(100% - 7px),25% 100%,20% calc(100% - 7px),15% 100%,10% calc(100% - 7px),5% 100%,0% calc(100% - 7px));
+}
+.pm-receipt__head{display:flex;align-items:center;gap:7px}
+.pm-receipt__mark{flex:none;width:20px;height:20px;border-radius:6px;background:var(--primary);display:grid;place-items:center}
+.pm-receipt__mark svg{width:12px;height:12px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm-receipt__head b{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.06em}
+.pm-receipt__no{margin-left:auto;font-size:.62rem;font-weight:400;color:var(--faint)}
+.pm-receipt__title{display:block;margin:7px 0 8px;font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent1)}
+.pm-receipt__row{display:flex;justify-content:space-between;gap:10px;padding:3.5px 0}
+.pm-receipt__row span{font-weight:300;color:var(--muted)}
+.pm-receipt__row b{font-weight:500;color:var(--text);white-space:nowrap}
+.pm-receipt__dash{border-top:1.5px dashed var(--line);margin:8px 0}
+.pm-receipt__total{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pm-receipt__total span{font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.pm-receipt__total strong{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--accent1);white-space:nowrap}
+.pm-receipt__barcode{display:block;width:100%;height:22px;margin-top:11px}
+.pm-receipt__note{display:block;margin-top:6px;text-align:center;font-size:.55rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 
-  /* ---- Layered atmosphere ---- */
-  .grain{ position:absolute; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E"); }
-  .blob{ position:absolute; border-radius:9999px; filter:blur(70px); pointer-events:none; }
-  @keyframes drift{ 0%,100%{ translate:0 0; } 50%{ translate:24px -18px; } }
-  .blob-a{ animation:drift 14s ease-in-out infinite; }
-  .blob-b{ animation:drift 18s ease-in-out infinite reverse; }
-  .outline-num{ color:transparent; -webkit-text-stroke:1.5px rgba(193,54,8,.14); }
+/* Thread — block centered, status pill centered for optical balance */
+.pm-thread{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.pm-thread__msg{padding:10px 13px;border-radius:14px;font-size:.78rem;line-height:1.55;font-weight:300;box-shadow:0 12px 24px -16px rgba(17,24,39,.35)}
+.pm-thread__msg--in{align-self:flex-start;max-width:88%;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--muted)}
+.pm-thread__msg--out{align-self:flex-end;max-width:94%;display:flex;gap:8px;align-items:flex-start;background:rgba(255,192,0,.16);border:1px solid rgba(255,192,0,.5);border-bottom-right-radius:4px;color:var(--text)}
+.pm-thread__ava{flex:none;width:22px;height:22px;margin-top:1px;border-radius:6px;background:var(--primary);display:grid;place-items:center}
+.pm-thread__ava svg{width:12px;height:12px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm-thread__meta{align-self:center;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.6rem;font-weight:500;color:var(--accent1)}
+.pm-thread__meta svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-  /* ---- Entrances & reveals (translate property keeps transforms free) ---- */
-  @keyframes rise{ from{ opacity:0; translate:0 26px; } to{ opacity:1; translate:0 0; } }
-  .rise{ animation:rise .8s cubic-bezier(.2,.7,.2,1) both; }
-  .reveal{ opacity:0; translate:0 26px; }
-  .reveal.on{ opacity:1; translate:0 0; transition:opacity .7s cubic-bezier(.2,.7,.2,1), translate .7s cubic-bezier(.2,.7,.2,1); }
-  @keyframes floaty{ 0%,100%{ translate:0 0; } 50%{ translate:0 -10px; } }
-  .floaty{ animation:floaty 5.5s ease-in-out infinite; }
-  @keyframes pop{ 0%{ scale:1; } 40%{ scale:1.35; } 100%{ scale:1; } }
-  .pop{ animation:pop .3s ease; }
-  @keyframes pulse-dot{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
-  .pulse-dot{ animation:pulse-dot 1.8s ease-in-out infinite; }
+/* Seal */
+.pm-seal-svg{width:100%;height:100%;display:block}
 
-  /* ---- Ticker ---- */
-  @keyframes ticker{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
-  .ticker-track{ display:flex; width:max-content; animation:ticker 32s linear infinite; }
-  .ticker-track:hover{ animation-play-state:paused; }
+/* Timeline — per-row spine segments, always aligned to the dots */
+.pm-timeline{display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.pm-timeline__head{
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;
+  padding:4px 11px;border-radius:999px;background:rgba(255,192,0,.16);border:1px solid rgba(255,192,0,.45);
+  font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent1);
+}
+.pm-timeline__head svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm-timeline__rows{width:100%}
+.pm-timeline__row{position:relative;display:flex;align-items:center;gap:10px;padding:6px 0 6px 34px}
+.pm-timeline__seg{position:absolute;left:11px;width:0;border-left:2px dashed rgba(193,54,8,.32)}
+.pm-timeline__seg--up{top:0;height:50%}
+.pm-timeline__seg--down{top:50%;bottom:0}
+.pm-timeline__dot{
+  position:absolute;left:5.5px;top:50%;transform:translateY(-50%);
+  width:13px;height:13px;border-radius:50%;background:var(--primary);border:2.5px solid var(--accent1);
+  box-shadow:0 0 0 4px rgba(255,192,0,.18);
+}
+.pm-timeline__row--now .pm-timeline__dot{box-shadow:0 0 0 4px rgba(255,192,0,.28),0 0 0 8px rgba(255,192,0,.12)}
+.pm-timeline__year{
+  flex:none;padding:4px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);
+  font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:.76rem;letter-spacing:-.01em;color:var(--text);
+  box-shadow:0 10px 18px -12px rgba(17,24,39,.35);
+}
+.pm-timeline__row--now .pm-timeline__year{border-color:rgba(255,192,0,.6);background:rgba(255,192,0,.14);color:var(--accent1)}
+.pm-timeline__label{font-size:.7rem;font-weight:300;line-height:1.4;color:var(--muted)}
+.pm-timeline__row--now .pm-timeline__label{font-weight:500;color:var(--text)}
+.pm-timeline__foot{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);font-size:.6rem;font-weight:500;letter-spacing:.06em;color:var(--muted);
+}
+.pm-timeline__foot svg{width:11px;height:11px;fill:none;stroke:var(--accent2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  /* ---- Stages ---- */
-  .stage{ background-size:22px 22px; transition:background-color .4s ease; }
-  .stage-light{ background-color:#ffffff; background-image:radial-gradient(circle at 1px 1px, rgba(193,54,8,.12) 1px, transparent 1.6px); }
-  .stage-soft{ background-color:#f8f9fa; background-image:radial-gradient(circle at 1px 1px, rgba(193,54,8,.14) 1px, transparent 1.6px); }
-  .stage-dark{ background-color:#221610; background-image:radial-gradient(circle at 1px 1px, rgba(255,192,0,.16) 1px, transparent 1.6px); }
-  .stage-dark .stage-cap{ color:rgba(255,255,255,.45); }
+/* Compact = stacked below copy (mirrors exported max-sm: classes) */
+.pm-panel--compact{aspect-ratio:16/10;min-height:220px;border-radius:calc(var(--pm-radius) * .84)}
+.pm-panel--compact .pm-v-icon{display:none}
+.pm-panel--compact .pm-v-logo{width:80%;top:-10%;left:-20%}
+.pm-panel--compact .pm-v-fav{width:34%}
+.pm-panel--compact .pm-center{transform:rotate(var(--pm-c-tilt,0deg)) scale(calc(var(--pm-center-scale,1) * .85))}
+.pm-panel--compact .pm-center:hover{transform:rotate(var(--pm-c-tilt,0deg)) scale(calc(var(--pm-center-scale,1) * .85))}
+.pm-panel--compact .pm-center--gauge{width:clamp(140px,40vw,170px)}
+.pm-panel--compact .pm-center--seal{width:clamp(150px,42vw,180px)}
+.pm-panel--compact .pm-center--thread,
+.pm-panel--compact .pm-center--timeline{width:94%}
+.pm-panel--compact .pm-center--receipt{width:min(225px,86%)}
+.pm-panel--compact .pm-timeline__row{padding-top:4px;padding-bottom:4px}
+@media (prefers-reduced-motion: reduce){.pm-v-icon,.pm-center{transition:none}}
+</style>
 
-  /* ---- Segmented / chip active states ---- */
-  .seg-btn[aria-pressed="true"]{ background:#221610; color:#FFC000; border-color:#221610; }
-  .chip-btn[aria-pressed="true"]{ background:#221610; color:#FFC000; border-color:#221610; }
-  .stage-btn[aria-pressed="true"]{ background:#FFC000; color:#221610; border-color:#FFC000; }
-  .code-tab[aria-selected="true"]{ background:#FFC000; color:#221610; }
+<style id="pm-vars">
+:root{--pm-grid-inner:40px;--pm-grid-alpha:0.05;--pm-glow:1;--pm-wm-logo:0.14;--pm-wm-fav:0.161;--pm-tile:60px;--pm-radius:24px;--pm-center-scale:1;--pm-stop-a:#FFFEFA;--pm-stop-b:#FFF9EC;--pm-stop-c:#FFF4F1;}
+</style>
 
-  /* ---- Buttons ---- */
-  .btn-gold{ background:#FFC000; color:#1f1300; box-shadow:0 6px 18px rgba(255,192,0,.35); }
-  .btn-gold:hover{ background:#e6ac00; }
-  .btn-gold:active{ translate:0 1px; }
-  .btn-outline{ border:1.5px solid #C13608; color:#C13608; }
-  .btn-outline:hover{ background:#C13608; color:#fff; }
-  .btn-outline:active{ translate:0 1px; }
+<!-- ============================================================
+     STUDIO CHROME — never exported
+     ============================================================ -->
+<style id="studio-css">
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--primary) #FFF6DE;scrollbar-width:thin}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:40px}
+::selection{background:var(--primary);color:var(--text)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#FFF6DE}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--primary),var(--accent3));border-radius:8px;border:2px solid #FFF6DE}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--accent3),var(--accent1))}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--accent1);outline-offset:3px;border-radius:4px}
 
-  /* ---- Nav ---- */
-  .nav-link{ position:relative; }
-  .nav-link::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; height:2.5px; border-radius:2px;
-    background:linear-gradient(90deg,#FFC000,#C13608); transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
-  .nav-link.active{ color:#C13608; }
-  .nav-link.active::after, .nav-link:hover::after{ transform:scaleX(1); }
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:200;background:linear-gradient(90deg,var(--primary),var(--accent1))}
+header{position:fixed;top:0;left:0;right:0;height:60px;z-index:100;display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 26px -18px rgba(17,24,39,.3)}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand .mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--primary)}
+.brand .mark svg{width:17px;height:17px;fill:none;stroke:var(--text);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand b{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brand small{display:block;font:600 8.5px/1 'Poppins';letter-spacing:.24em;color:var(--accent2);text-transform:uppercase;margin-top:2px}
+nav{display:flex;gap:2px;margin-left:6px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{position:relative;flex:none;padding:8px 11px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--text);background:rgba(255,192,0,.12)}
+nav a.active{color:var(--accent1)}
+nav a.active::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--primary),var(--accent1))}
+.head-cta{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px;background:var(--accent1);color:#fff;
+  font-weight:500;font-size:13px;padding:9px 16px;border-radius:8px;transition:.2s}
+.head-cta:hover{background:#A52D06;transform:translateY(-1px)}
 
-  /* ---- Code viewer ---- */
-  .code-shell{ background:#1b110b; color:#f3e9dd; }
-  .code-line{ display:flex; white-space:pre; font-family:"JetBrains Mono",monospace; font-size:12.5px; line-height:1.75; }
-  .code-line:hover{ background:rgba(255,192,0,.05); }
-  .code-line .ln{ position:sticky; left:0; flex:0 0 3.2em; text-align:right; padding-right:1em; color:#6b5a4b;
-    background:#1b110b; user-select:none; border-right:1px solid rgba(255,192,0,.12); margin-right:1em; }
-  .tok-com{ color:#8a7663; font-style:italic; }
-  .tok-dir{ color:#FFC000; font-weight:600; }
-  .tok-echo{ color:#7cc4ff; }
-  .tok-str{ color:#9fd39f; }
-  .tok-tag{ color:#ff9a62; }
-  .tok-attr{ color:#ffd27d; }
+main{padding-top:60px}
+.intro{max-width:1140px;margin:0 auto;padding:56px 28px 28px}
+.intro .eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:999px;
+  background:rgba(255,192,0,.16);border:1px solid rgba(255,192,0,.45);color:var(--accent1);
+  font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.intro h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:18px 0 14px;max-width:820px}
+.intro h1 span{color:var(--accent1)}
+.intro .lede{max-width:680px;color:var(--muted);font-size:.98rem;line-height:1.75;font-weight:300}
+.export-note{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.export-note span{display:inline-flex;align-items:center;gap:7px;font:500 11.5px 'Poppins';color:var(--muted);
+  background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.export-note svg{width:13px;height:13px;color:var(--accent2)}
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 4px}
+.chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px 6px 7px;
+  font:500 11px/1.3 'Poppins';color:var(--muted);transition:.18s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent3);color:var(--text)}
+.chip .sw{width:18px;height:18px;border-radius:5px;border:1px solid rgba(17,24,39,.12)}
+.chip b{color:var(--text);font-weight:600}
+.intro-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;color:var(--faint);font:500 11px/1 'Poppins';letter-spacing:.06em}
+.intro-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--accent3)}
+.tokens-btn{display:inline-flex;align-items:center;gap:6px;font:500 11.5px 'Poppins';color:var(--accent1);border:1px dashed var(--accent3);border-radius:8px;padding:7px 12px;transition:.2s;background:#fff}
+.tokens-btn:hover{background:rgba(255,192,0,.1);border-style:solid}
+.intro .rise{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+body.loaded .intro .rise{opacity:1;transform:none}
+body.loaded .intro .rise:nth-child(2){transition-delay:.06s}
+body.loaded .intro .rise:nth-child(3){transition-delay:.12s}
+body.loaded .intro .rise:nth-child(4){transition-delay:.18s}
+body.loaded .intro .rise:nth-child(5){transition-delay:.24s}
+body.loaded .intro .rise:nth-child(6){transition-delay:.3s}
 
-  /* ---- Toasts ---- */
-  @keyframes toast-in{ from{ opacity:0; translate:0 14px; scale:.96; } to{ opacity:1; translate:0 0; scale:1; } }
-  .toast{ animation:toast-in .3s cubic-bezier(.2,.7,.2,1) both; }
-  .toast.bye{ opacity:0; translate:0 8px; transition:all .3s ease; }
+#stage-label{display:none;max-width:1140px;margin:6px auto 10px;padding:0 28px}
+#stage-label span{display:inline-flex;align-items:center;gap:7px;font:600 10.5px 'Poppins';letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent1);background:rgba(255,192,0,.14);border:1px solid rgba(255,192,0,.4);padding:6px 12px;border-radius:999px}
+body[data-width="tablet"] #stage-label,body[data-width="phone"] #stage-label{display:block}
+#stage{margin:0 auto;transition:max-width .35s ease}
+body[data-width="tablet"] #stage,body[data-width="phone"] #stage{
+  border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  box-shadow:0 30px 60px -35px rgba(17,24,39,.3);background:#F9FAFB;padding:18px 0}
+body[data-width="tablet"] #stage{max-width:820px;width:calc(100% - 40px)}
+body[data-width="phone"] #stage{max-width:400px;width:calc(100% - 40px);border-radius:30px}
+.design{scroll-margin-top:80px}
+.bar{max-width:1140px;margin:0 auto;padding:26px 28px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:999px;
+  background:rgba(255,192,0,.14);border:1px solid rgba(255,192,0,.4);color:var(--accent1);
+  font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.bar-side{font:400 11px 'Poppins';color:var(--faint)}
+.bar-center{display:inline-flex;align-items:center;gap:6px;font:500 11px 'Poppins';color:var(--muted)}
+.bar-center select{font:500 11.5px 'Poppins';color:var(--accent1);background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:6px 8px;cursor:pointer;transition:.15s}
+.bar-center select:hover{border-color:var(--accent3)}
+.bar-actions{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;font:500 12px 'Poppins';
+  background:#fff;border:1px solid var(--line);color:var(--text);transition:.18s}
+.act:hover{transform:translateY(-2px);border-color:var(--accent3);color:var(--accent1);box-shadow:0 10px 20px -12px rgba(193,54,8,.4)}
+.act.solid{background:var(--accent1);color:#fff;border-color:var(--accent1)}
+.act.solid:hover{background:#A52D06;color:#fff}
+.panel-frame{max-width:560px;margin:0 auto 30px;padding:0 28px}
+.panel-frame .pm-panel{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.design.in .pm-panel{opacity:1;transform:none}
+body[data-tiles="off"] .pm-v-icon{display:none}
+body[data-wm="off"] .pm-v-logo,body[data-wm="off"] .pm-v-fav{display:none}
+body[data-halo="off"] .pm-center::before{display:none}
 
-  /* ---- Phone-frame fidelity: viewport-based utilities behave like a real phone ---- */
-  .phone-scope .added-text{ display:none !important; }
-  .phone-scope .hz-img{ width:8rem !important; }
-  .phone-scope .rail-btn{ opacity:1 !important; transform:none !important; }
+#dock{position:fixed;z-index:130;top:78px;right:18px;width:294px;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:16px;
+  box-shadow:0 26px 54px -26px rgba(17,24,39,.35);padding:15px 15px 13px}
+#dock::-webkit-scrollbar{width:8px}
+.dock-head{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.dock-head svg{color:var(--accent2)}
+.dock-head b{font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.active-pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:600 10px 'Poppins';color:var(--accent1);
+  background:rgba(255,192,0,.14);border:1px solid rgba(255,192,0,.4);padding:4px 9px;border-radius:999px;max-width:128px}
+.active-pill i{width:7px;height:7px;border-radius:50%;background:var(--primary);flex:none}
+.active-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-hint{font-size:10.5px;color:var(--faint);margin-bottom:11px;line-height:1.55;font-weight:300}
+.seg-label{font:600 10px/1 'Poppins';letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+.seg{display:flex;gap:4px;margin-bottom:12px}
+.seg button{flex:1;padding:7px 3px;border-radius:8px;font:500 10px 'Poppins';color:var(--muted);background:#fff;border:1px solid var(--line);transition:.15s;text-align:center}
+.seg button:hover{color:var(--text);border-color:var(--accent3)}
+.seg button[aria-pressed="true"]{background:var(--accent1);color:#fff;border-color:var(--accent1)}
+.ctl{margin-bottom:9px}
+.ctl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.ctl-top label{font:600 10px/1 'Poppins';letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ctl-top output{font:700 11px 'Montserrat',sans-serif;color:var(--accent1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;--val:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:5px;background:linear-gradient(90deg,var(--primary) var(--val),var(--line) var(--val))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-5.5px;background:#fff;border:3px solid var(--accent1);box-shadow:0 2px 6px rgba(193,54,8,.35);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:6px;border-radius:5px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:5px;background:var(--primary)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent1)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px dashed var(--line)}
+.switch-row span{font:600 10px/1 'Poppins';letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.switch-row span svg{width:13px;height:13px;color:var(--accent3)}
+.switch{width:38px;height:21px;border-radius:99px;background:var(--line);position:relative;transition:.2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(17,24,39,.3);transition:.2s}
+.switch[aria-pressed="true"]{background:var(--accent1)}
+.switch[aria-pressed="true"]::after{left:20px}
+.dock-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.dock-actions .act{justify-content:center;padding:8px 7px;font-size:11.5px}
+.dock-actions .span2{grid-column:span 2}
+.dock-foot{margin-top:10px;font:300 9.5px/1.55 'Poppins';color:var(--faint);text-align:center}
 
-  .panel.hide{ display:none; }
+#toasts{position:fixed;left:20px;bottom:20px;z-index:150;display:flex;flex-direction:column;gap:8px}
+.toast{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent1);
+  border-radius:11px;padding:11px 15px;font:500 12.5px 'Poppins';box-shadow:0 16px 36px -16px rgba(17,24,39,.4);
+  animation:toast-in .35s cubic-bezier(.2,.9,.3,1.2);max-width:330px}
+.toast svg{color:var(--accent1)}
+.toast.bye{animation:toast-out .3s ease forwards}
+@keyframes toast-in{from{opacity:0;transform:translateY(12px) scale(.95)}}
+@keyframes toast-out{to{opacity:0;transform:translateY(8px) scale(.95)}}
+footer.site{max-width:1140px;margin:30px auto 0;padding:30px 28px 16px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--faint);font:300 12px 'Poppins'}
+footer.site .swatches{display:flex;gap:5px;margin-left:auto}
+footer.site .swatches i{width:15px;height:15px;border-radius:4px;border:1px solid rgba(17,24,39,.1)}
 
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    .rise,.reveal,.reveal.on{ animation:none; opacity:1; translate:0 0; transition:none; }
-    .ticker-track,.floaty,.blob-a,.blob-b,.pulse-dot{ animation:none; }
-  }
+@media (max-width:1120px){
+  #dock{top:auto;bottom:0;right:0;left:0;width:auto;max-height:none;border-radius:14px 14px 0 0;
+    display:flex;gap:14px;align-items:stretch;overflow-x:auto;overflow-y:hidden;padding:11px 14px;border-top:3px solid var(--primary)}
+  #dock > *{flex:none}
+  .dock-head{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:104px}
+  .active-pill{margin-left:0}
+  .dock-hint,.dock-foot{display:none}
+  .dock-seg{display:flex;flex-direction:column;justify-content:center;min-width:236px}
+  .dock-seg .seg{margin-bottom:8px}
+  .dock-seg .seg:last-child{margin-bottom:0}
+  .ctl{width:140px;margin:0;display:flex;flex-direction:column;justify-content:center}
+  .dock-switches{display:flex;flex-direction:column;justify-content:center;min-width:150px}
+  .switch-row{border-top:none;padding:3px 0}
+  .dock-actions{margin:0;align-content:center;min-width:214px}
+  body{padding-bottom:150px}
+  #toasts{bottom:158px}
+}
+@media (max-width:760px){
+  header{padding:0 12px;gap:8px}
+  .brand small{display:none}
+  .head-cta span{display:none}
+  .head-cta{padding:9px 11px}
+  .intro{padding:44px 20px 22px}
+  .bar{padding:22px 20px 10px}
+  .panel-frame{padding:0 16px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .intro .rise,.panel-frame .pm-panel,#stage{transition:none;opacity:1;transform:none}
+}
 </style>
 </head>
+<body data-tiles="on" data-wm="on" data-halo="on" data-width="full">
 
-<body class="antialiased">
-<a href="#designs" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[400] btn-gold font-semibold px-4 py-2 rounded-full">Skip to designs</a>
-<noscript><div class="bg-pm-a1 text-white text-center text-sm font-semibold px-4 py-3">The Card Lab needs JavaScript to render live previews and copy snippets.</div></noscript>
+<div id="progress" aria-hidden="true"></div>
 
-<!-- ============================ NAV ============================ -->
-<header id="nav" class="fixed top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-md border-b border-pm-line">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4">
-    <a href="#top" class="flex items-center gap-2.5 shrink-0">
-      <span class="w-9 h-9 rounded-xl btn-gold flex items-center justify-center"><i class="fas fa-bag-shopping text-[15px]"></i></span>
-      <span class="font-disp font-700 font-bold text-lg tracking-tight text-pm-dark">ProMart</span>
-      <span class="hidden sm:inline-flex font-mono text-[10px] font-semibold tracking-widest uppercase bg-pm-dark text-pm-primary rounded-full px-2.5 py-1">Card&nbsp;Lab</span>
-    </a>
-    <nav class="hidden md:flex items-center gap-7 ml-6 text-[14px] font-semibold text-pm-muted" aria-label="Sections">
-      <a href="#designs" class="nav-link hover:text-pm-a1 transition-colors" data-spy="designs">Designs</a>
-      <a href="#usage" class="nav-link hover:text-pm-a1 transition-colors" data-spy="usage">Ship it</a>
-      <a href="#hooks" class="nav-link hover:text-pm-a1 transition-colors" data-spy="hooks">Cart hooks</a>
-    </nav>
-    <div class="ml-auto flex items-center gap-2.5">
-      <button type="button" id="navCartBtn" class="relative w-10 h-10 rounded-full border border-pm-line bg-white hover:border-pm-primary transition flex items-center justify-center text-pm-dark" aria-label="Demo cart summary" title="Live demo cart">
-        <i class="fas fa-cart-shopping text-[15px]"></i>
-        <span id="navCartCount" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-pm-a1 text-white text-[11px] font-bold flex items-center justify-center">0</span>
-      </button>
-      <button type="button" data-copy-wrapper class="hidden sm:inline-flex btn-gold items-center gap-2 font-semibold text-[13px] px-4 py-2.5 rounded-full transition">
-        <i class="fas fa-copy text-xs"></i> Grid wrapper
-      </button>
-      <button type="button" id="navMenuBtn" class="md:hidden w-10 h-10 rounded-full border border-pm-line bg-white flex items-center justify-center text-pm-dark" aria-label="Menu" aria-expanded="false">
-        <i class="fas fa-bars"></i>
-      </button>
-    </div>
-  </div>
-  <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-pm-line shadow-lg">
-    <nav class="px-5 py-4 flex flex-col gap-1 text-[15px] font-semibold text-pm-ink" aria-label="Mobile">
-      <a href="#designs" class="mob-link py-2.5 border-b border-pm-bg flex items-center justify-between">Designs <i class="fas fa-arrow-right text-xs text-pm-a3"></i></a>
-      <a href="#usage" class="mob-link py-2.5 border-b border-pm-bg flex items-center justify-between">Ship it <i class="fas fa-arrow-right text-xs text-pm-a3"></i></a>
-      <a href="#hooks" class="mob-link py-2.5 flex items-center justify-between">Cart hooks <i class="fas fa-arrow-right text-xs text-pm-a3"></i></a>
-      <button type="button" data-copy-wrapper class="mob-link btn-gold mt-3 rounded-full py-3 font-semibold text-sm flex items-center justify-center gap-2"><i class="fas fa-copy text-xs"></i> Copy grid wrapper</button>
-    </nav>
-  </div>
+<header id="header">
+  <a class="brand" href="#top" aria-label="ProMart Tailwind panel studio home">
+    <span class="mark"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+    <span><b>ProMart</b><small>Tailwind panel studio</small></span>
+  </a>
+  <nav aria-label="Panels">
+    <a href="#contact" data-nav="contact">Contact</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#deals" data-nav="deals">Deals</a>
+    <a href="#delivery" data-nav="delivery">Delivery</a>
+    <a href="#help" data-nav="help">Help</a>
+    <a href="#plus" data-nav="plus">Plus</a>
+  </nav>
+  <button class="head-cta" id="dl-all"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>All 6 panels</span></button>
 </header>
 
 <main id="top">
-<!-- ============================ HERO ============================ -->
-<section class="relative overflow-hidden bg-white pt-16">
-  <div class="blob blob-a w-[480px] h-[480px] -top-32 -left-32" style="background:radial-gradient(circle,rgba(255,192,0,.4),rgba(255,192,0,0) 70%)"></div>
-  <div class="blob blob-b w-[560px] h-[560px] top-10 -right-40" style="background:radial-gradient(circle,rgba(222,104,27,.28),rgba(222,104,27,0) 70%)"></div>
-  <div class="blob w-[300px] h-[300px] bottom-0 left-1/3" style="background:radial-gradient(circle,rgba(193,54,8,.14),rgba(193,54,8,0) 70%)"></div>
-  <div class="grain"></div>
-  <div class="absolute inset-0 pointer-events-none opacity-[0.35]" style="background-image:linear-gradient(rgba(193,54,8,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(193,54,8,.05) 1px,transparent 1px);background-size:56px 56px"></div>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14 grid lg:grid-cols-12 gap-10 items-center">
-    <div class="lg:col-span-6 relative z-10">
-      <p class="rise inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-pm-a1 bg-pm-a1/5 border border-pm-a1/15 rounded-full px-3.5 py-1.5" style="animation-delay:.05s">
-        <span class="w-1.5 h-1.5 rounded-full bg-pm-primary pulse-dot"></span> Laravel · Blade · Tailwind
-      </p>
-      <h1 class="rise font-disp font-bold tracking-tight text-pm-dark text-[40px] leading-[1.05] sm:text-6xl xl:text-[68px] mt-5" style="animation-delay:.15s">
-        Ten ways to sell<br />the same
-        <span class="relative inline-block text-pm-a1">laptop.
-          <svg class="absolute -bottom-2 left-0 w-full" height="12" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 60 2, 150 2, 217 7" stroke="#FFC000" stroke-width="6" stroke-linecap="round"/></svg>
-        </span>
-      </h1>
-      <p class="rise text-pm-muted text-[15px] sm:text-[17px] leading-relaxed mt-6 max-w-xl" style="animation-delay:.28s">
-        A design lab for the <strong class="text-pm-ink">ProMart</strong> storefront. Every card below is rendered live with your palette,
-        your UGX pricing and your <code class="font-mono text-[13px] bg-pm-bg border border-pm-line rounded px-1.5 py-0.5 text-pm-a1">session('cart')</code> hooks —
-        preview it full-screen on desktop and mobile, then copy the Blade.
-      </p>
-      <div class="rise flex flex-wrap items-center gap-3 mt-8" style="animation-delay:.4s">
-        <a href="#designs" class="btn-gold inline-flex items-center gap-2.5 font-semibold px-6 py-3.5 rounded-full text-[15px] transition">
-          Browse the designs <i class="fas fa-arrow-down text-sm"></i>
-        </a>
-        <button type="button" data-copy-wrapper class="btn-outline inline-flex items-center gap-2.5 font-semibold px-6 py-3.5 rounded-full text-[15px] transition bg-white">
-          <i class="fas fa-copy text-sm"></i> Copy grid wrapper
-        </button>
-      </div>
-      <dl class="rise flex flex-wrap gap-x-8 gap-y-4 mt-10" style="animation-delay:.52s">
-        <div><dt class="font-mono text-[11px] uppercase tracking-widest text-pm-muted">Designs</dt><dd class="font-disp font-bold text-2xl text-pm-dark">10 <span class="text-pm-primary">✦</span></dd></div>
-        <div><dt class="font-mono text-[11px] uppercase tracking-widest text-pm-muted">Device previews</dt><dd class="font-disp font-bold text-2xl text-pm-dark">2 <span class="text-pm-a3">✦</span></dd></div>
-        <div><dt class="font-mono text-[11px] uppercase tracking-widest text-pm-muted">Cart hooks kept</dt><dd class="font-disp font-bold text-2xl text-pm-dark">8 <span class="text-pm-a1">✦</span></dd></div>
-      </dl>
+  <section class="intro">
+    <span class="eyebrow rise">ProMart · Visual panels · Tailwind export</span>
+    <h1 class="rise">Pick a panel, tune it, <span>copy the Tailwind.</span></h1>
+    <p class="lede rise">Each design below is only the visual panel — the artwork half of your split hero. Centerpieces now sit in a full-size centering layer, so Thread, Receipt and Timeline are dead-centre at every width, and the exported classes are valid Tailwind (real icon sizing, real borders, working masks). Copy or Download returns <b>that panel alone</b>: <b>3:4 on desktop</b>, <b>16:10 below 640px</b> when it stacks under your copy.</p>
+    <div class="export-note rise" aria-label="Export rules">
+      <span><svg class="ic" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M12 3v12m0 0 4-4m-4 4-4-4"/></svg>Export = visual panel only</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/></svg>aspect-[3/4] → max-sm:aspect-[16/10]</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><path d="m7 8-4 4 4 4M17 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg>Valid Tailwind utilities · CDN-ready</span>
+      <span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Centerpieces truly centered</span>
     </div>
-
-    <div class="lg:col-span-6 relative">
-      <span class="outline-num hidden lg:block absolute -top-10 right-0 font-disp font-bold text-[190px] leading-none select-none pointer-events-none" aria-hidden="true">10×</span>
-      <div id="heroStack" class="relative h-[440px] sm:h-[520px] scale-[.82] sm:scale-100 origin-center will-change-transform">
-        <div class="rise absolute left-1/2 top-1/2 -translate-x-[88%] -translate-y-[54%] -rotate-[8deg] scale-[.85] w-[300px] z-10 opacity-95" style="animation-delay:.45s" id="heroBackL"></div>
-        <div class="rise absolute left-1/2 top-1/2 -translate-x-[12%] -translate-y-[46%] rotate-[7deg] scale-[.85] w-[300px] z-20 opacity-95" style="animation-delay:.6s" id="heroBackR"></div>
-        <div class="rise absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] z-30" style="animation-delay:.3s" id="heroFront"></div>
-        <div class="rise absolute top-6 left-2 sm:left-6 z-40" style="animation-delay:.85s">
-          <span class="floaty inline-flex items-center gap-2 bg-pm-dark text-pm-primary font-mono text-[12px] font-semibold px-3.5 py-2 rounded-xl shadow-xl -rotate-3"><i class="fas fa-file-code text-[11px]"></i> .blade.php</span>
-        </div>
-        <div class="rise absolute bottom-8 left-0 sm:left-8 z-40" style="animation-delay:1s">
-          <span class="floaty inline-flex items-center gap-2 bg-white border border-pm-line text-pm-ink font-mono text-[12px] font-semibold px-3.5 py-2 rounded-xl shadow-lg rotate-2" style="animation-delay:.8s"><i class="fas fa-circle-check text-green-600 text-[11px]"></i> session('cart') ✓</span>
-        </div>
-        <div class="rise absolute bottom-20 right-0 sm:right-4 z-40" style="animation-delay:1.1s">
-          <span class="floaty inline-flex items-center gap-2 btn-gold font-mono text-[12px] font-bold px-3.5 py-2 rounded-xl shadow-xl rotate-3" style="animation-delay:1.6s"><i class="fas fa-tag text-[11px]"></i> UGX 3,800,000</span>
-        </div>
-      </div>
+    <div class="palette rise" id="palette" aria-label="Brand palette — click a token to copy its hex"></div>
+    <div class="intro-meta rise">
+      <span>06 PANELS</span><i class="dot"></i><span>05 CENTERPIECES</span><i class="dot"></i><span>ABOUT = DATED TIMELINE</span><i class="dot"></i><span>TAILWIND CDN-READY</span>
+      <button class="tokens-btn" id="copy-tokens"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy :root tokens</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============================ TICKER ============================ -->
-<div class="bg-pm-dark border-y border-pm-primary/20 overflow-hidden py-3" aria-hidden="true">
-  <div class="ticker-track font-mono text-[12.5px] text-[#e8d9c3]">
-    <div class="flex items-center gap-8 pr-8 shrink-0">
-      <span>@foreach($products as $product)</span><span class="text-pm-primary">✦</span>
-      <span>route('products.show')</span><span class="text-pm-primary">✦</span>
-      <span>UGX {{ number_format($product->price) }}</span><span class="text-pm-primary">✦</span>
-      <span>session('cart')</span><span class="text-pm-primary">✦</span>
-      <span>bg-[#FFC000]</span><span class="text-pm-primary">✦</span>
-      <span>data-product-id</span><span class="text-pm-primary">✦</span>
-      <span>grid-cols-1 → xl:grid-cols-4</span><span class="text-pm-primary">✦</span>
-      <span>hover:shadow-xl</span><span class="text-pm-primary">✦</span>
-      <span>mobile-first</span><span class="text-pm-primary">✦</span>
-    </div>
-    <div class="flex items-center gap-8 pr-8 shrink-0">
-      <span>@foreach($products as $product)</span><span class="text-pm-primary">✦</span>
-      <span>route('products.show')</span><span class="text-pm-primary">✦</span>
-      <span>UGX {{ number_format($product->price) }}</span><span class="text-pm-primary">✦</span>
-      <span>session('cart')</span><span class="text-pm-primary">✦</span>
-      <span>bg-[#FFC000]</span><span class="text-pm-primary">✦</span>
-      <span>data-product-id</span><span class="text-pm-primary">✦</span>
-      <span>grid-cols-1 → xl:grid-cols-4</span><span class="text-pm-primary">✦</span>
-      <span>hover:shadow-xl</span><span class="text-pm-primary">✦</span>
-      <span>mobile-first</span><span class="text-pm-primary">✦</span>
-    </div>
-  </div>
-</div>
+  <div id="stage-label"><span id="stage-label-text">Tablet preview · 820px</span></div>
+  <div id="stage"></div>
 
-<!-- ============================ GALLERY ============================ -->
-<section id="designs" class="relative bg-pm-bg scroll-mt-24">
-  <div class="blob w-[420px] h-[420px] -top-20 right-0 opacity-60" style="background:radial-gradient(circle,rgba(255,192,0,.22),rgba(255,192,0,0) 70%)"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-20">
-    <div class="reveal max-w-2xl">
-      <p class="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-pm-a1 flex items-center gap-2"><span class="w-6 h-[2px] bg-pm-primary inline-block"></span> Live gallery</p>
-      <h2 class="font-disp font-bold tracking-tight text-pm-dark text-3xl sm:text-5xl mt-3">The collection</h2>
-      <p class="text-pm-muted mt-4 text-[15px] leading-relaxed">Every specimen is interactive — try the <strong class="text-pm-ink">Add</strong> button. Open a full-screen demo to see it in a real grid on desktop and mobile, or copy the drop-in Blade.</p>
-    </div>
-  </div>
-
-  <!-- sticky toolbar -->
-  <div class="sticky top-16 z-40 bg-pm-bg/90 backdrop-blur-md border-y border-pm-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
-      <div id="chipRow" class="order-1 w-full lg:w-auto lg:flex-1 flex gap-2 overflow-x-auto chip-scroll pb-1 lg:pb-0" role="group" aria-label="Filter designs">
-        <button type="button" class="chip-btn shrink-0 rounded-full border border-pm-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-pm-ink hover:border-pm-a1 hover:text-pm-a1 transition" data-cat="all" aria-pressed="true">All designs</button>
-        <button type="button" class="chip-btn shrink-0 rounded-full border border-pm-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-pm-ink hover:border-pm-a1 hover:text-pm-a1 transition" data-cat="grid" aria-pressed="false">Core grid</button>
-        <button type="button" class="chip-btn shrink-0 rounded-full border border-pm-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-pm-ink hover:border-pm-a1 hover:text-pm-a1 transition" data-cat="compact" aria-pressed="false">Compact &amp; list</button>
-        <button type="button" class="chip-btn shrink-0 rounded-full border border-pm-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-pm-ink hover:border-pm-a1 hover:text-pm-a1 transition" data-cat="image" aria-pressed="false">Image-first</button>
-        <button type="button" class="chip-btn shrink-0 rounded-full border border-pm-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-pm-ink hover:border-pm-a1 hover:text-pm-a1 transition" data-cat="bold" aria-pressed="false">Bold &amp; promo</button>
-      </div>
-      <div class="order-2 relative flex-1 sm:flex-none sm:w-60">
-        <i class="fas fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[12px] text-pm-muted"></i>
-        <input id="searchInput" type="text" placeholder="Search designs…" autocomplete="off"
-          class="w-full rounded-full border border-pm-line bg-white pl-9 pr-8 py-2 text-sm text-pm-ink placeholder:text-pm-muted/70 focus:border-pm-a3 transition" aria-label="Search designs" />
-        <button type="button" id="searchClear" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-pm-line text-pm-ink text-[10px] flex items-center justify-center hover:bg-pm-primary" aria-label="Clear search"><i class="fas fa-xmark"></i></button>
-      </div>
-      <div id="stageSeg" class="order-3 flex items-center gap-1 bg-white border border-pm-line rounded-full p-1" role="group" aria-label="Preview stage background">
-        <button type="button" class="stage-btn w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-[12px] text-pm-muted hover:text-pm-a1 transition" data-stage-btn="light" aria-pressed="false" title="White stage" aria-label="White stage"><i class="fas fa-sun"></i></button>
-        <button type="button" class="stage-btn w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-[12px] text-pm-muted hover:text-pm-a1 transition" data-stage-btn="soft" aria-pressed="true" title="Soft grey stage" aria-label="Soft grey stage"><i class="fas fa-circle-half-stroke"></i></button>
-        <button type="button" class="stage-btn w-8 h-8 rounded-full border border-transparent flex items-center justify-center text-[12px] text-pm-muted hover:text-pm-a1 transition" data-stage-btn="dark" aria-pressed="false" title="Dark stage" aria-label="Dark stage"><i class="fas fa-moon"></i></button>
-      </div>
-      <span id="countLabel" class="order-4 ml-auto font-mono text-[11px] text-pm-muted hidden sm:block">10 of 10</span>
-    </div>
-  </div>
-
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-24">
-    <div id="panelWrap" class="space-y-8"></div>
-    <div id="emptyState" class="hidden text-center py-24">
-      <i class="fas fa-filter-circle-xmark text-4xl text-pm-a3"></i>
-      <p class="font-disp font-bold text-xl text-pm-dark mt-4">No designs match that filter</p>
-      <p class="text-pm-muted text-sm mt-1">Try a different keyword or category.</p>
-      <button type="button" id="resetFilters" class="btn-gold mt-6 font-semibold text-sm px-5 py-2.5 rounded-full">Reset filters</button>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ USAGE ============================ -->
-<section id="usage" class="relative bg-white scroll-mt-24 overflow-hidden">
-  <div class="blob w-[460px] h-[460px] -bottom-40 -left-40 opacity-70" style="background:radial-gradient(circle,rgba(210,76,14,.14),rgba(210,76,14,0) 70%)"></div>
-  <div class="grain"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
-    <div class="reveal max-w-2xl">
-      <p class="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-pm-a1 flex items-center gap-2"><span class="w-6 h-[2px] bg-pm-primary inline-block"></span> Integration</p>
-      <h2 class="font-disp font-bold tracking-tight text-pm-dark text-3xl sm:text-5xl mt-3">Ship it in three steps</h2>
-    </div>
-
-    <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 mt-12">
-      <div class="reveal space-y-8">
-        <div class="flex gap-5">
-          <span class="shrink-0 w-11 h-11 rounded-2xl btn-gold font-mono font-bold flex items-center justify-center">01</span>
-          <div><h3 class="font-disp font-bold text-lg text-pm-dark">Pick &amp; copy</h3>
-          <p class="text-pm-muted text-sm leading-relaxed mt-1.5">Every design ships as a complete Blade block — grid wrapper, <code class="font-mono text-[12px] text-pm-a1">@foreach</code>, card, cart hooks and all. One click puts it on your clipboard.</p></div>
-        </div>
-        <div class="flex gap-5">
-          <span class="shrink-0 w-11 h-11 rounded-2xl bg-pm-a1 text-white font-mono font-bold flex items-center justify-center">02</span>
-          <div><h3 class="font-disp font-bold text-lg text-pm-dark">Paste over your grid</h3>
-          <p class="text-pm-muted text-sm leading-relaxed mt-1.5">Replace the products grid in your view, e.g. <code class="font-mono text-[12px] text-pm-a1">resources/views/products/index.blade.php</code>. No config changes — colors are Tailwind arbitrary values like <code class="font-mono text-[12px] text-pm-a1">bg-[#FFC000]</code>.</p></div>
-        </div>
-        <div class="flex gap-5">
-          <span class="shrink-0 w-11 h-11 rounded-2xl bg-pm-dark text-pm-primary font-mono font-bold flex items-center justify-center">03</span>
-          <div><h3 class="font-disp font-bold text-lg text-pm-dark">Your cart just works</h3>
-          <p class="text-pm-muted text-sm leading-relaxed mt-1.5">All eight hook classes and data attributes are preserved, so your existing add / increase / decrease JavaScript binds exactly as before.</p></div>
-        </div>
-
-        <div class="rounded-2xl overflow-hidden border border-pm-line shadow-lg">
-          <div class="code-shell flex items-center justify-between px-4 py-2.5 border-b border-white/10">
-            <span class="font-mono text-[11.5px] text-[#c9b8a4]"><i class="fas fa-file-code text-pm-primary mr-2"></i>grid-wrapper.blade.php</span>
-            <button type="button" data-copy-wrapper class="font-mono text-[11px] font-semibold text-pm-primary hover:text-white transition flex items-center gap-1.5"><i class="fas fa-copy"></i> Copy</button>
-          </div>
-          <pre id="wrapperCode" class="code-shell dark-scroll overflow-auto p-4 text-[12px] leading-relaxed font-mono"></pre>
-        </div>
-        <p class="text-pm-muted text-[13px] leading-relaxed -mt-3"><i class="fas fa-circle-info text-blue-500 mr-1.5"></i>Mixing cards manually? Use <strong class="text-pm-ink">View code → “Card only”</strong> and paste it inside this wrapper’s loop.</p>
-      </div>
-
-      <div class="reveal">
-        <h3 class="font-disp font-bold text-lg text-pm-dark flex items-center gap-2.5"><i class="fas fa-palette text-pm-a3"></i> Your theme tokens <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-pm-muted bg-pm-bg border border-pm-line rounded-full px-2 py-1">click to copy</span></h3>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
-          <button type="button" data-hex="#FFC000" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg" style="background:#FFC000"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--primary</span><span class="block font-mono text-[10px] text-pm-muted">#FFC000</span></button>
-          <button type="button" data-hex="#C13608" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg" style="background:#C13608"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--accent1</span><span class="block font-mono text-[10px] text-pm-muted">#C13608</span></button>
-          <button type="button" data-hex="#D24C0E" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg" style="background:#D24C0E"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--accent2</span><span class="block font-mono text-[10px] text-pm-muted">#D24C0E</span></button>
-          <button type="button" data-hex="#DE681B" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg" style="background:#DE681B"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--accent3</span><span class="block font-mono text-[10px] text-pm-muted">#DE681B</span></button>
-          <button type="button" data-hex="#333333" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg" style="background:#333333"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--text</span><span class="block font-mono text-[10px] text-pm-muted">#333333</span></button>
-          <button type="button" data-hex="#666666" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg" style="background:#666666"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--text-light</span><span class="block font-mono text-[10px] text-pm-muted">#666666</span></button>
-          <button type="button" data-hex="#f8f9fa" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg border border-pm-line" style="background:#f8f9fa"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--light-bg</span><span class="block font-mono text-[10px] text-pm-muted">#f8f9fa</span></button>
-          <button type="button" data-hex="#e0e0e0" class="group rounded-xl border border-pm-line bg-white p-2.5 text-left hover:border-pm-primary hover:shadow-md transition active:scale-95"><span class="block h-12 rounded-lg" style="background:#e0e0e0"></span><span class="block font-mono text-[10.5px] font-semibold text-pm-ink mt-2">--border</span><span class="block font-mono text-[10px] text-pm-muted">#e0e0e0</span></button>
-        </div>
-
-        <div class="mt-8 rounded-2xl bg-pm-bg border border-pm-line p-6">
-          <h4 class="font-disp font-bold text-pm-dark flex items-center gap-2.5"><i class="fas fa-image text-pm-a3"></i> Image fallback, preserved</h4>
-          <p class="text-pm-muted text-sm leading-relaxed mt-2">Every snippet keeps your asset fallback so missing photos never break a grid:</p>
-          <code class="block font-mono text-[12px] text-pm-a1 bg-white border border-pm-line rounded-lg px-3.5 py-2.5 mt-3 overflow-x-auto thin-scroll">asset($product->image_url ?? 'storage/logo/placeholder.avif')</code>
-          <p class="text-pm-muted text-sm leading-relaxed mt-4"><i class="fas fa-wand-magic-sparkles text-pm-primary mr-1.5"></i>Optional fields degrade gracefully: <code class="font-mono text-[12px] text-pm-a1">old_price</code> and <code class="font-mono text-[12px] text-pm-a1">stock</code> render only when present — the Flash Deal card still looks complete without them.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ HOOKS (dark) ============================ -->
-<section id="hooks" class="relative bg-pm-dark text-white scroll-mt-24 overflow-hidden">
-  <div class="blob w-[500px] h-[500px] -top-40 right-0 opacity-40" style="background:radial-gradient(circle,rgba(255,192,0,.3),rgba(255,192,0,0) 70%)"></div>
-  <div class="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-pm-primary via-pm-a2 to-pm-a1"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
-    <div class="reveal max-w-2xl">
-      <p class="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-pm-primary flex items-center gap-2"><span class="w-6 h-[2px] bg-pm-primary inline-block"></span> Compatibility contract</p>
-      <h2 class="font-disp font-bold tracking-tight text-3xl sm:text-5xl mt-3">Your JS keeps working</h2>
-      <p class="text-[#c9b8a4] mt-4 text-[15px] leading-relaxed">These eight hooks appear in <em>every</em> design, with the same <code class="font-mono text-[13px] text-pm-primary">session('cart')</code> branching as your original card.</p>
-    </div>
-
-    <div class="reveal mt-10 rounded-2xl border border-white/10 overflow-hidden bg-white/[.03]">
-      <div class="overflow-x-auto thin-scroll dark-scroll">
-        <table class="w-full text-left min-w-[640px]">
-          <thead><tr class="border-b border-white/10 text-[11px] font-mono uppercase tracking-widest text-[#a08b74]">
-            <th class="px-5 py-3.5 font-semibold">Hook</th><th class="px-5 py-3.5 font-semibold">Role in your cart script</th>
-          </tr></thead>
-          <tbody class="text-[13.5px]">
-            <tr class="border-b border-white/5 hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.product-cart-controls</code></td><td class="px-5 py-3 text-[#d8c9b6]">Wrapper your script binds to — carries <code class="font-mono text-[12px] text-pm-primary/90">data-product-id</code> (plus <code class="font-mono text-[12px] text-pm-primary/90">data-name</code> for toasts).</td></tr>
-            <tr class="border-b border-white/5 hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.add-to-cart</code></td><td class="px-5 py-3 text-[#d8c9b6]">Initial Add button — keeps <code class="font-mono text-[12px] text-pm-primary/90">data-loading</code> and <code class="font-mono text-[12px] text-pm-primary/90">data-quantity</code>.</td></tr>
-            <tr class="border-b border-white/5 hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.unset-all</code></td><td class="px-5 py-3 text-[#d8c9b6]">Present on the visible Add button, exactly like your original branch.</td></tr>
-            <tr class="border-b border-white/5 hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.quantity-controls</code></td><td class="px-5 py-3 text-[#d8c9b6]">Stepper wrapper — shown when the product is already in the session cart.</td></tr>
-            <tr class="border-b border-white/5 hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.decrease-qty</code></td><td class="px-5 py-3 text-[#d8c9b6]">Minus button — your handler decrements or removes the line.</td></tr>
-            <tr class="border-b border-white/5 hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.increase-qty</code></td><td class="px-5 py-3 text-[#d8c9b6]">Plus button — your handler increments the line.</td></tr>
-            <tr class="border-b border-white/5 hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.qty</code></td><td class="px-5 py-3 text-[#d8c9b6]">Quantity readout — seeded from <code class="font-mono text-[12px] text-pm-primary/90">session('cart')[$product->id]['quantity']</code>.</td></tr>
-            <tr class="hover:bg-white/[.04] transition"><td class="px-5 py-3"><code class="font-mono text-[12px] text-pm-primary bg-white/5 border border-white/10 rounded px-2 py-1">.added-text</code></td><td class="px-5 py-3 text-[#d8c9b6]">“Added” label — hidden on phones, just like your original.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="grid sm:grid-cols-3 gap-4 mt-8">
-      <div class="reveal rounded-2xl border border-white/10 bg-white/[.04] p-5">
-        <i class="fas fa-hand-pointer text-pm-primary text-lg"></i>
-        <h3 class="font-disp font-bold mt-3">Buttons live outside the link</h3>
-        <p class="text-[#c9b8a4] text-[13px] leading-relaxed mt-1.5">Cart controls are no longer nested inside the product <code class="font-mono text-[12px]">&lt;a&gt;</code>, so tapping Add never navigates to the product page.</p>
-      </div>
-      <div class="reveal rounded-2xl border border-white/10 bg-white/[.04] p-5">
-        <i class="fas fa-coins text-pm-primary text-lg"></i>
-        <h3 class="font-disp font-bold mt-3">Prices use number_format()</h3>
-        <p class="text-[#c9b8a4] text-[13px] leading-relaxed mt-1.5">UGX 3,800,000 instead of 3800000.00. Prefer raw output? Swap to <code class="font-mono text-[12px] text-pm-primary/90">{{ $product->price }}</code> — nothing else changes.</p>
-      </div>
-      <div class="reveal rounded-2xl border border-white/10 bg-white/[.04] p-5">
-        <i class="fas fa-heart text-pm-primary text-lg"></i>
-        <h3 class="font-disp font-bold mt-3">Optional wishlist hook</h3>
-        <p class="text-[#c9b8a4] text-[13px] leading-relaxed mt-1.5">The Hover Rail card exposes <code class="font-mono text-[12px] text-pm-primary/90">data-wishlist</code> — wire it to your endpoint, or delete the button. It’s live in the demo.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- footer -->
-  <footer class="relative border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center gap-5">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-lg btn-gold flex items-center justify-center"><i class="fas fa-bag-shopping text-[13px]"></i></span>
-        <span class="font-disp font-bold">ProMart <span class="text-pm-primary">Card Lab</span></span>
-      </div>
-      <p class="font-mono text-[11.5px] text-[#a08b74] sm:ml-2">Ten cards · one palette · zero rewiring.</p>
-      <div class="sm:ml-auto flex items-center gap-4">
-        <span class="font-mono text-[11.5px] text-[#a08b74]">© <span id="year">2026</span> · Laravel + Tailwind + Blade</span>
-        <button type="button" id="toTop" class="w-10 h-10 rounded-full border border-white/15 hover:border-pm-primary hover:text-pm-primary transition flex items-center justify-center" aria-label="Back to top"><i class="fas fa-arrow-up text-sm"></i></button>
-      </div>
-    </div>
+  <footer class="site">
+    <span>© 2026 ProMart. All rights reserved. · Tailwind visual panel studio · exports are self-contained Tailwind markup</span>
+    <span class="swatches" aria-hidden="true">
+      <i style="background:#FFC000"></i><i style="background:#C13608"></i><i style="background:#D24C0E"></i><i style="background:#DE681B"></i><i style="background:#111827"></i><i style="background:#6B7280"></i><i style="background:#9CA3AF"></i><i style="background:#E5E7EB"></i><i style="background:#FFFFFF"></i>
+    </span>
   </footer>
-</section>
 </main>
 
-<!-- ============================ DEMO MODAL ============================ -->
-<div id="demoModal" class="hidden fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
-  <div id="demoScrim" class="absolute inset-0 bg-pm-dark/70 backdrop-blur-sm"></div>
-  <div class="absolute inset-0 sm:inset-3 lg:inset-5 bg-pm-bg sm:rounded-2xl shadow-2xl border border-pm-line flex flex-col overflow-hidden">
-    <div class="flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-5 py-3 bg-white border-b border-pm-line">
-      <div class="flex items-center gap-3 min-w-0 mr-auto">
-        <span id="demoNum" class="shrink-0 font-mono font-bold text-[12px] btn-gold rounded-lg px-2.5 py-1.5">01</span>
-        <h3 id="demoTitle" class="font-disp font-bold text-pm-dark text-[15px] sm:text-lg truncate">Classic Refined</h3>
-      </div>
-      <div class="flex items-center gap-1 bg-pm-bg border border-pm-line rounded-full p-1" role="group" aria-label="Preview device">
-        <button type="button" class="seg-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold text-pm-muted border border-transparent transition" data-mode="desktop" aria-pressed="true"><i class="fas fa-display text-[11px]"></i><span class="hidden xs:inline sm:inline">Desktop</span></button>
-        <button type="button" class="seg-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold text-pm-muted border border-transparent transition" data-mode="mobile" aria-pressed="false"><i class="fas fa-mobile-screen-button text-[11px]"></i><span>Mobile</span></button>
-        <button type="button" class="seg-btn hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12.5px] font-semibold text-pm-muted border border-transparent transition" data-mode="split" aria-pressed="false"><i class="fas fa-table-columns text-[11px]"></i><span>Both</span></button>
-      </div>
-      <div id="colsWrap" class="relative flex items-center gap-2">
-        <label for="demoCols" class="font-mono text-[10px] font-semibold uppercase tracking-widest text-pm-muted">Cols</label>
-        <select id="demoCols" class="appearance-none rounded-full border border-pm-line bg-white pl-3.5 pr-8 py-1.5 text-[13px] font-semibold text-pm-ink focus:border-pm-a3 transition"></select>
-        <i class="fas fa-chevron-down absolute right-3 text-[10px] text-pm-muted pointer-events-none"></i>
-      </div>
-      <button type="button" id="demoClose" class="w-9 h-9 rounded-full bg-pm-bg border border-pm-line hover:bg-pm-a1 hover:border-pm-a1 hover:text-white transition flex items-center justify-center text-pm-ink" aria-label="Close demo"><i class="fas fa-xmark"></i></button>
+<aside id="dock" aria-label="Panel controls">
+  <div class="dock-head">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3"/><path d="M1 14h6M9 8h6m2 8h6"/></svg>
+    <b>Panel dials</b>
+    <span class="active-pill"><i></i><span id="active-name">Contact</span></span>
+  </div>
+  <p class="dock-hint">Every dial is baked into the copied Tailwind. Aspect is fixed by design: 3:4 → 16:10 below 640px.</p>
+
+  <div class="dock-seg">
+    <span class="seg-label">Centerpiece · apply to all</span>
+    <div class="seg" id="seg-center" role="group" aria-label="Centerpiece style, applied to all panels">
+      <button data-c="gauge" aria-pressed="true">Gauge</button>
+      <button data-c="receipt" aria-pressed="false">Receipt</button>
+      <button data-c="thread" aria-pressed="false">Thread</button>
+      <button data-c="seal" aria-pressed="false">Seal</button>
+      <button data-c="timeline" aria-pressed="false">Timeline</button>
     </div>
-
-    <div id="demoBody" class="stage stage-soft flex-1 overflow-auto p-4 sm:p-8"></div>
-
-    <div class="flex flex-wrap items-center gap-2.5 px-3 sm:px-5 py-3 bg-white border-t border-pm-line">
-      <p id="demoHint" class="hidden md:flex items-center gap-2 text-[12.5px] text-pm-muted mr-auto"><i class="fas fa-circle-info text-blue-500"></i> Live hooks — Add, + and − all work in here.</p>
-      <span class="inline-flex items-center gap-2 rounded-full bg-pm-bg border border-pm-line px-3.5 py-1.5 text-[13px] font-semibold text-pm-ink"><i class="fas fa-cart-shopping text-pm-a1 text-[12px]"></i><span data-demo-cart-count>0</span><span class="hidden sm:inline text-pm-muted font-normal">in cart</span></span>
-      <button type="button" id="demoReset" class="inline-flex items-center gap-2 rounded-full border border-pm-line bg-white hover:border-pm-a1 hover:text-pm-a1 px-3.5 py-1.5 text-[13px] font-semibold text-pm-ink transition"><i class="fas fa-rotate-left text-[11px]"></i><span class="hidden sm:inline">Reset</span></button>
-      <button type="button" id="demoCopy" class="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold transition ml-auto md:ml-0"><i class="fas fa-copy text-[11px]"></i> Copy PHP</button>
+    <span class="seg-label">Preview width</span>
+    <div class="seg" id="seg-width" role="group" aria-label="Preview width">
+      <button data-w="full" aria-pressed="true">Full</button>
+      <button data-w="tablet" aria-pressed="false">Tablet</button>
+      <button data-w="phone" aria-pressed="false">Phone</button>
+    </div>
+    <span class="seg-label">Tile color</span>
+    <div class="seg" id="seg-tilecolor" role="group" aria-label="Tile color mode">
+      <button data-tc="brand" aria-pressed="true">Brand</button>
+      <button data-tc="accent" aria-pressed="false">Accent</button>
+      <button data-tc="ink" aria-pressed="false">Ink</button>
     </div>
   </div>
-</div>
 
-<!-- ============================ CODE MODAL ============================ -->
-<div id="codeModal" class="hidden fixed inset-0 z-[110]" role="dialog" aria-modal="true" aria-labelledby="codeTitle">
-  <div id="codeScrim" class="absolute inset-0 bg-pm-dark/75 backdrop-blur-sm"></div>
-  <div class="absolute inset-2 sm:inset-6 lg:inset-x-[12%] lg:inset-y-10 code-shell rounded-2xl shadow-2xl border border-white/10 flex flex-col overflow-hidden">
-    <div class="flex flex-wrap items-center gap-2 sm:gap-3 px-4 sm:px-5 py-3 border-b border-white/10">
-      <div class="min-w-0 mr-auto">
-        <h3 id="codeTitle" class="font-disp font-bold text-white text-[15px] truncate">Classic Refined</h3>
-        <p id="codeFile" class="font-mono text-[11px] text-[#a08b74] truncate mt-0.5"><i class="fas fa-file-code text-pm-primary mr-1.5"></i>promart-classic-grid.blade.php</p>
-      </div>
-      <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1" role="tablist" aria-label="Snippet scope">
-        <button type="button" class="code-tab px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-[#c9b8a4] transition" data-code-tab="full" role="tab" aria-selected="true">Full grid</button>
-        <button type="button" class="code-tab px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-[#c9b8a4] transition" data-code-tab="card" role="tab" aria-selected="false">Card only</button>
-      </div>
-      <button type="button" id="codeClose" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 hover:bg-pm-a1 hover:border-pm-a1 text-white transition flex items-center justify-center" aria-label="Close code view"><i class="fas fa-xmark"></i></button>
-    </div>
-    <pre id="codePre" class="dark-scroll flex-1 overflow-auto py-4 pr-4 m-0"></pre>
-    <div class="flex flex-wrap items-center gap-2.5 px-4 sm:px-5 py-3 border-t border-white/10">
-      <span id="codeLines" class="font-mono text-[11px] text-[#a08b74] mr-auto">0 lines · Blade</span>
-      <button type="button" id="codeDownload" class="inline-flex items-center gap-2 rounded-full border border-white/15 hover:border-pm-primary hover:text-pm-primary text-white px-4 py-2 text-[13px] font-semibold transition"><i class="fas fa-download text-[11px]"></i> .blade.php</button>
-      <button type="button" id="codeCopy" class="btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition"><i class="fas fa-copy text-[11px]"></i> Copy code</button>
-    </div>
+  <div class="ctl"><div class="ctl-top"><label for="c-centerScale">Center size</label><output id="o-centerScale">100%</output></div>
+    <input type="range" id="c-centerScale" min="85" max="125" value="100" aria-label="Centerpiece scale"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-tilt">Center tilt</label><output id="o-tilt">-3°</output></div>
+    <input type="range" id="c-tilt" min="-8" max="8" step="1" value="-3" aria-label="Centerpiece tilt (receipt and seal)"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-grid">Grid size</label><output id="o-grid">64px</output></div>
+    <input type="range" id="c-grid" min="32" max="96" value="64" aria-label="Backdrop grid size"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-gridAlpha">Grid strength</label><output id="o-gridAlpha">50%</output></div>
+    <input type="range" id="c-gridAlpha" min="0" max="100" value="50" aria-label="Grid line strength"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-glow">Glow</label><output id="o-glow">50%</output></div>
+    <input type="range" id="c-glow" min="0" max="100" value="50" aria-label="Glow strength"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-wm">Watermarks</label><output id="o-wm">14%</output></div>
+    <input type="range" id="c-wm" min="0" max="40" value="14" aria-label="Watermark opacity"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-tile">Tile size</label><output id="o-tile">60px</output></div>
+    <input type="range" id="c-tile" min="44" max="76" value="60" aria-label="Icon tile size"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-radius">Panel radius</label><output id="o-radius">24px</output></div>
+    <input type="range" id="c-radius" min="8" max="40" value="24" aria-label="Panel corner radius"></div>
+  <div class="ctl"><div class="ctl-top"><label for="c-warmth">Panel warmth</label><output id="o-warmth">0%</output></div>
+    <input type="range" id="c-warmth" min="0" max="100" value="0" aria-label="Panel background warmth"></div>
+
+  <div class="dock-switches">
+    <div class="switch-row"><span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg>Icon tiles</span>
+      <button class="switch" id="t-tiles" aria-pressed="true" aria-label="Toggle icon tiles"></button></div>
+    <div class="switch-row"><span><svg class="ic" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>Watermarks</span>
+      <button class="switch" id="t-wm" aria-pressed="true" aria-label="Toggle logo watermarks"></button></div>
+    <div class="switch-row"><span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>Center halo</span>
+      <button class="switch" id="t-halo" aria-pressed="true" aria-label="Toggle centerpiece halo"></button></div>
   </div>
-</div>
 
-<div id="toasts" class="fixed bottom-5 inset-x-0 z-[300] flex flex-col items-center gap-2 px-4 pointer-events-none" aria-live="polite"></div>
+  <div class="dock-actions">
+    <button class="act solid span2" id="a-copytw"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy Tailwind panel</button>
+    <button class="act" id="a-dltw"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download .html</button>
+    <button class="act" id="a-copycss"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button>
+    <button class="act" id="a-reset"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+    <button class="act span2" id="a-shuffle"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>Shuffle dials</button>
+  </div>
+  <p class="dock-foot">Copy uses the active panel (see the pill).<br>Per-panel copy sits above each preview.</p>
+</aside>
+
+<div id="toasts" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-'use strict';
-
-/* ============================== utils ============================== */
-const $  = (s, r) => (r || document).querySelector(s);
-const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-const escHtml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const ind = (s, n) => s.split('\n').map(l => l.trim() ? ' '.repeat(n) + l : l).join('\n');
-const fmt = n => 'UGX ' + Number(n).toLocaleString('en-US');
-const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const u = (id, w) => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + (w || 900) + '&q=75';
-
-const PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='#f8f9fa'/><rect x='250' y='180' width='300' height='210' rx='18' fill='#FFC000' opacity='.25'/><text x='50%' y='52%' font-family='Arial' font-size='42' font-weight='bold' fill='#C13608' text-anchor='middle'>ProMart</text></svg>"
-);
-document.addEventListener('error', e => {
-  const t = e.target;
-  if (t && t.tagName === 'IMG' && !t.dataset.fb) { t.dataset.fb = '1'; t.src = PLACEHOLDER; }
-}, true);
-
-/* ============================== seed products ============================== */
-const PRODUCTS = [
-  { id: 1, name: 'Asus ZenBook 14',        desc: 'Slim Laptop, Ryzen 7, 8GB RAM',              price: 3800000, oldPrice: 4470000, ratings: 4.5, reviews: 63,  badge: 'New',         discount: '-15%', stock: 12, img: u('photo-1498049794561-7780e7231661') },
-  { id: 2, name: 'Sony WH-1000XM5',        desc: 'Wireless noise-cancelling over-ears, 30h',   price: 1450000, ratings: 4.8, reviews: 128, badge: 'Hot',   img: u('photo-1505740420928-5e560c06d30e') },
-  { id: 3, name: 'Canon EOS M50 Mark II',  desc: 'Mirrorless camera with 15–45mm kit lens',    price: 3250000, oldPrice: 3610000, ratings: 4.6, reviews: 41, discount: '-10%', img: u('photo-1526170375885-4d8ecf77b99f') },
-  { id: 4, name: 'Apple Watch SE 2',       desc: 'GPS · 44mm · Midnight aluminium',            price: 1180000, ratings: 4.7, reviews: 89,  badge: 'New',   stock: 8,  img: u('photo-1523275335684-37898b6baf30') },
-  { id: 5, name: 'Google Nest Mini',       desc: 'Smart speaker with Assistant, Chalk',        price: 320000,  ratings: 4.4, reviews: 210, badge: 'Best Seller', img: u('photo-1545454675-3531b543be5d') },
-  { id: 6, name: 'iPhone 13',              desc: '128GB · Midnight · Dual SIM',                price: 2950000, oldPrice: 3206000, ratings: 4.9, reviews: 312, discount: '-8%', img: u('photo-1511707171634-5f897ff02aa9') },
-  { id: 7, name: 'Logitech MX Master 3S',  desc: 'Quiet-click wireless performance mouse',     price: 480000,  ratings: 5,   reviews: 76,  img: u('photo-1527864550417-7fd91fc51a46') },
-  { id: 8, name: 'Samsung T350 27-inch',   desc: 'IPS · 75Hz · FreeSync monitor',              price: 890000,  ratings: 4.5, reviews: 54,  badge: 'New',   img: u('photo-1527443224154-c4a3942d3acf') }
-];
-
-/* ============================== shared demo fragments ============================== */
-function starsHTML(r, cls){
-  let out = '';
-  for (let i = 1; i <= 5; i++){
-    if (i <= Math.floor(r)) out += '<i class="fas fa-star ' + cls + '"></i>';
-    else if (i === Math.ceil(r) && !Number.isInteger(r)) out += '<i class="fas fa-star-half-alt ' + cls + '"></i>';
-    else out += '<i class="far fa-star ' + cls + '"></i>';
-  }
-  return '<div class="flex text-[#FFC000]">' + out + '</div>';
-}
-function badgeHTML(p, size){
-  const s = size || 'text-xs font-semibold px-3 py-1';
-  let out = '';
-  if (p.badge)    out += '<span class="bg-[#C13608] text-white ' + s + ' rounded-full shadow-sm">' + p.badge + '</span>';
-  if (p.discount) out += '<span class="bg-[#FFC000] text-gray-900 ' + s + ' rounded-full shadow-sm">' + p.discount + '</span>';
-  return out;
-}
-
-/* Cart config — ONE source of truth for demo HTML and Blade output.
-   Every string keeps its hook class so your existing JS binds unchanged. */
-const CART_BASE = {
-  wrap: '',
-  add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2 px-4 rounded-full transition flex items-center',
-  addIcon: 'fas fa-shopping-cart mr-2 text-sm',
-  addLabel: 'Add',
-  controls: 'quantity-controls flex items-center space-x-2',
-  dec: 'decrease-qty bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-  inc: 'increase-qty bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-  qty: 'qty w-6 text-center text-sm font-semibold text-[#333333]',
-  added: 'added-text ml-2 text-sm text-gray-600 hidden md:inline'
+"use strict";
+/* ================= tokens & icons ================= */
+const TOKENS=[["--primary","#FFC000"],["--accent1","#C13608"],["--accent2","#D24C0E"],["--accent3","#DE681B"],
+  ["--text","#111827"],["--muted","#6B7280"],["--faint","#9CA3AF"],["--line","#E5E7EB"],["--bg","#FFFFFF"]];
+const ICONS={
+  mail:'<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/>',
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  tag:'<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/>',
+  box:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/>',
+  cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+  star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+  percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  truck:'<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
+  refresh:'<path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  crown:'<path d="M2 18h20"/><path d="m4 18-1.5-9L8 13l4-7 4 7 5.5-4L20 18"/>',
+  zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  gift:'<path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+  heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  flag:'<path d="M4 22V4"/><path d="M4 4c3-2 6 2 9 0s5-1 7 0v9c-2-1-4-2-7 0s-6-2-9 0"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
 };
-const cfg = o => Object.assign({}, CART_BASE, o || {});
+const svgIcon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
+/* Tailwind icon: plain utilities + arbitrary properties (no nested brackets) */
+const twIcon=(n,size,sw)=>'<svg class="'+size+' fill-none stroke-current [stroke-width:'+sw+'] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
 
-function cartHTML(p, c, qty){
-  qty = qty || 0;
-  const inCart = qty > 0;
-  return '<div class="product-cart-controls ' + c.wrap + '" data-product-id="' + p.id + '" data-name="' + p.name + '">' +
-    '<button type="button" class="' + c.add + ' ' + (inCart ? 'hidden' : 'unset-all') + '" data-loading="false" data-quantity="0" aria-label="Add ' + p.name + ' to cart">' +
-      '<i class="' + c.addIcon + '"></i>' + (c.addLabel ? '<span>' + c.addLabel + '</span>' : '') + '</button>' +
-    '<div class="' + c.controls + ' ' + (inCart ? '' : 'hidden') + '" data-quantity="' + qty + '">' +
-      '<button type="button" class="' + c.dec + '" aria-label="Decrease quantity"><i class="fas fa-minus text-xs"></i></button>' +
-      '<span class="' + c.qty + '">' + qty + '</span>' +
-      '<button type="button" class="' + c.inc + '" aria-label="Increase quantity"><i class="fas fa-plus text-xs"></i></button>' +
-      '<span class="' + c.added + '">Added</span>' +
-    '</div></div>';
-}
+const WM_LOGO_PREVIEW='<svg class="pm-v-logo" viewBox="0 0 560 150" focusable="false" aria-hidden="true">'
+ +'<rect x="8" y="15" width="120" height="120" rx="30" fill="#FFC000"/>'
+ +'<g transform="translate(38,45) scale(2.5)" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS.bag+'</g>'
+ +'<text x="150" y="98" font-family="Montserrat, system-ui, sans-serif" font-weight="800" font-size="76" letter-spacing="-2" fill="#111827">ProMart</text>'
+ +'<text x="153" y="128" font-family="Poppins, system-ui, sans-serif" font-weight="600" font-size="19" letter-spacing="7" fill="#C13608">SHOP SMARTER</text></svg>';
+const WM_FAV_PREVIEW='<svg class="pm-v-fav" viewBox="0 0 120 120" focusable="false" aria-hidden="true">'
+ +'<rect width="120" height="120" rx="30" fill="#FFC000"/>'
+ +'<g transform="translate(29,29) scale(2.6)" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS.bag+'</g></svg>';
 
-/* ============================== shared Blade fragments ============================== */
-const ROUTE_BLADE = "{{ route('products.show', ['category' => $product->subCategory->category_id, 'sub_category' => $product->subcategory_id, 'product' => $product->id]) }}";
+/* ================= panel specs ================= */
+const SPECS=[
+ {id:"contact",nav:"Contact",title:"Contact",tiles:[["chat",1],["phone",2],["clock",3],["mail",1]],
+  centers:{
+    gauge:{pct:88,value:"2h",label:"Avg. reply time",status:"Support online"},
+    receipt:{title:"Support ticket",no:"#PM-2041",rows:[["First reply","4 min"],["Issue resolved","1h 52m"],["Reopened","0"]],total:["Avg. resolution","Under 2 hours"],note:"Thank you for shopping with us"},
+    thread:{in:"Where\u2019s my order?",out:"It\u2019s out for delivery — arriving today by 6 pm. Tracking is in your inbox.",meta:"Replied in 4 min"},
+    seal:{ring:"SUPPORT ONLINE \u2022 REPLIES UNDER 2 HOURS \u2022 ",icon:"clock",value:"2h",label:"AVG. REPLY"},
+    timeline:{head:"Ticket journey",icon:"chat",items:[["0 min","Message received"],["4 min","First human reply"],["~2h","Issue fully resolved"],["Today","Back to shopping"]],foot:"Average ticket · this month"}
+  }},
+ {id:"about",nav:"About",title:"About us",tiles:[["bag",1],["tag",2],["box",3],["cart",1]],
+  centers:{
+    gauge:{pct:98,value:"4.9",label:"Out of 5 · verified",status:"40k+ reviews"},
+    receipt:{title:"Store receipt",no:"#EST-2019",rows:[["Products listed","12,000+"],["Happy customers","40,000+"],["Trusted sellers","1,800"]],total:["Satisfaction","98%"],note:"Serving shoppers since 2019"},
+    thread:{in:"Is ProMart legit?",out:"40,000+ shoppers rate us 4.9 out of 5 — every review verified after purchase.",meta:"Verified reviews"},
+    seal:{ring:"TRUSTED SINCE 2019 \u2022 40K+ VERIFIED REVIEWS \u2022 ",icon:"star",value:"4.9",label:"OUT OF 5"},
+    timeline:{head:"Our journey",icon:"flag",items:[["2019","First storefront opens"],["2021","10,000 products listed"],["2024","Nationwide delivery"],["2026","40k+ happy customers"]],foot:"Since 2019 · still counting"}
+  }},
+ {id:"deals",nav:"Deals",title:"Weekend deals",tiles:[["tag",1],["percent",2],["cart",3],["box",1]],
+  centers:{
+    gauge:{pct:30,value:"−30%",label:"This week\u2019s shelf",status:"60+ items live"},
+    receipt:{title:"Weekend markdown",no:"#FRI-30",rows:[["Ceramic pour-over","$60"],["Markdown −30%","−$18"],["Members extra","−10%"]],total:["Today\u2019s price","$42"],note:"Small batches · while stock lasts"},
+    thread:{in:"Any deals this week?",out:"60+ maker favorites up to −30% — the shelf refreshes Friday at 9 am.",meta:"New drops weekly"},
+    seal:{ring:"WEEKEND MARKDOWNS \u2022 UP TO 30% OFF \u2022 ",icon:"percent",value:"−30%",label:"THIS WEEK"},
+    timeline:{head:"Deal week",icon:"calendar",items:[["Fri 9am","Shelf refreshes · 60+ items"],["Sat","Markdowns up to −30%"],["Sun","Last call on small batches"],["Mon","Fair everyday prices"]],foot:"Repeats every weekend"}
+  }},
+ {id:"delivery",nav:"Delivery",title:"Delivery",tiles:[["truck",1],["box",2],["pin",3],["clock",1]],
+  centers:{
+    gauge:{pct:90,value:"24h",label:"Avg. dispatch",status:"98% on time"},
+    receipt:{title:"Dispatch slip",no:"#SHIP-24",rows:[["Packed","2:14 pm"],["Left depot","4:02 pm"],["Tracking","Live"]],total:["At your door","Tomorrow"],note:"Free shipping over $50"},
+    thread:{in:"How fast is shipping?",out:"Order by 2 pm and it leaves today — tracked door to door, free over $50.",meta:"24h dispatch"},
+    seal:{ring:"TRACKED DOOR TO DOOR \u2022 SHIPS IN 24 HOURS \u2022 ",icon:"truck",value:"24h",label:"DISPATCH"},
+    timeline:{head:"Order journey",icon:"truck",items:[["0h","Order placed before 2pm"],["2h","Packed with care"],["4h","Leaves the depot · tracked"],["24h","At your door"]],foot:"98% arrive on time"}
+  }},
+ {id:"help",nav:"Help",title:"Help center",tiles:[["search",1],["chat",2],["refresh",3],["shield",1]],
+  centers:{
+    gauge:{pct:92,value:"92%",label:"Self-solved",status:"No ticket needed"},
+    receipt:{title:"Help desk",no:"#FAQ-200",rows:[["Guides published","200+"],["Avg. read time","90 sec"],["Steps to return","3"]],total:["Solved solo","92%"],note:"Written by the support team"},
+    thread:{in:"How do returns work?",out:"Three clicks, a prepaid label, and your refund within 48 hours. Guide #112 walks you through.",meta:"From the help center"},
+    seal:{ring:"200+ PLAIN-LANGUAGE GUIDES \u2022 92% SELF-SOLVED \u2022 ",icon:"search",value:"92%",label:"SELF-SOLVED"},
+    timeline:{head:"Self-serve path",icon:"search",items:[["Step 1","Search 200+ guides"],["Step 2","90-second walkthrough"],["Step 3","Done — no ticket needed"],["92%","Of questions end here"]],foot:"The other 8% reach a human fast"}
+  }},
+ {id:"plus",nav:"Plus",title:"ProMart Plus",tiles:[["crown",1],["zap",2],["gift",3],["heart",1]],
+  centers:{
+    gauge:{pct:100,value:"10%",label:"Off every order",status:"Cancel anytime"},
+    receipt:{title:"Member perk",no:"#PLUS-10",rows:[["Every order","−10%"],["Early drop access","48h"],["Return fees","$0"]],total:["Est. yearly saving","$128"],note:"One plan · cancel anytime"},
+    thread:{in:"What do members get?",out:"10% off every order, first look at Friday drops, and free returns for a year.",meta:"Plus benefits"},
+    seal:{ring:"MEMBERS SAVE 10% \u2022 EVERY SINGLE ORDER \u2022 ",icon:"crown",value:"10%",label:"EVERY ORDER"},
+    timeline:{head:"Member year",icon:"crown",items:[["Day 1","Join · 10% off instantly"],["48h","Early access before drops"],["All year","$0 return fees"],["Anytime","Cancel · keep the savings"]],foot:"One plan · no fine print"}
+  }}
+];
+const IDS=SPECS.map(s=>s.id);
+const NAVNAME={};SPECS.forEach(s=>NAVNAME[s.id]=s.nav);
+const TILE_R=[-8,9,7,-7];
+const TILE_HEX=["#C13608","#D24C0E","#DE681B","#C13608"];
+const CENTER_NAMES={gauge:"Gauge",receipt:"Receipt",thread:"Thread",seal:"Seal",timeline:"Timeline"};
+const CENTER_TILT={gauge:0,receipt:1,thread:.35,seal:1,timeline:0};
+const TILE_POS=[["top-[10%]","left-[8%]"],["top-[14%]","right-[9%]"],["bottom-[12%]","left-[11%]"],["bottom-[9%]","right-[11%]"]];
 
-function starsBlade(cls, pad){
-  pad = pad || '';
-  const p = pad;
-  return '<div class="flex text-[#FFC000]">\n' +
-    p + '    @for($i = 1; $i <= 5; $i++)\n' +
-    p + '        @if($i <= floor($product->ratings))\n' +
-    p + '            <i class="fas fa-star ' + cls + '"></i>\n' +
-    p + '        @elseif($i == ceil($product->ratings) && !is_int($product->ratings))\n' +
-    p + '            <i class="fas fa-star-half-alt ' + cls + '"></i>\n' +
-    p + '        @else\n' +
-    p + '            <i class="far fa-star ' + cls + '"></i>\n' +
-    p + '        @endif\n' +
-    p + '    @endfor\n' +
-    p + '</div>';
-}
-function badgesBlade(pad, size){
-  const s = size || 'text-xs font-semibold px-3 py-1';
-  const p = pad || '';
-  return '@if(isset($product->badge))\n' +
-    p + '    <span class="bg-[#C13608] text-white ' + s + ' rounded-full shadow-sm">{{ $product->badge }}</span>\n' +
-    p + '@endif\n' +
-    p + '@if(isset($product->discount))\n' +
-    p + '    <span class="bg-[#FFC000] text-gray-900 ' + s + ' rounded-full shadow-sm">{{ $product->discount }}</span>\n' +
-    p + '@endif';
-}
-function cartBlade(c, pad){
-  const p = pad || '', p1 = p + '    ', p2 = p1 + '    ';
-  const label = c.addLabel ? '<span>' + c.addLabel + '</span>' : '';
-  const qtyEcho = "{{ session('cart')[$product->id]['quantity'] }}";
-  function branch(addTail, ctrlTail, qtyVal, qtyData){
-    return p1 + '<button type="button" class="' + c.add + ' ' + addTail + '" data-loading="false" data-quantity="0" aria-label="Add {{ $product->product_name }} to cart">\n' +
-      p2 + '<i class="' + c.addIcon + '"></i>' + label + '\n' +
-      p1 + '</button>\n' +
-      p1 + '<div class="' + c.controls + ' ' + ctrlTail + '" data-quantity="' + qtyData + '">\n' +
-      p2 + '<button type="button" class="' + c.dec + '" aria-label="Decrease quantity"><i class="fas fa-minus text-xs"></i></button>\n' +
-      p2 + '<span class="' + c.qty + '">' + qtyVal + '</span>\n' +
-      p2 + '<button type="button" class="' + c.inc + '" aria-label="Increase quantity"><i class="fas fa-plus text-xs"></i></button>\n' +
-      p2 + '<span class="' + c.added + '">Added</span>\n' +
-      p1 + '</div>';
-  }
-  return '{{-- Cart controls · hooks preserved for your existing JS --}}\n' +
-    p + '<div class="product-cart-controls ' + c.wrap + '" data-product-id="{{ $product->id }}" data-name="{{ $product->product_name }}">\n' +
-    p1 + "@if (session()->has('cart') && isset(session('cart')[$product->id]))\n" +
-    branch('hidden', '', qtyEcho, qtyEcho) + '\n' +
-    p1 + '@else\n' +
-    branch('unset-all', 'hidden', '0', '0') + '\n' +
-    p1 + '@endif\n' +
-    p + '</div>';
-}
+/* ================= state ================= */
+const DEFAULT_DIALS={centerScale:100,tilt:-3,grid:64,gridAlpha:50,glow:50,wm:14,tile:60,radius:24,warmth:0};
+const DEFAULT_CENTERS={contact:"gauge",about:"timeline",deals:"gauge",delivery:"gauge",help:"gauge",plus:"gauge"};
+const LS="promart-tw-studio-v2";
+let state={centers:Object.assign({},DEFAULT_CENTERS),dials:Object.assign({},DEFAULT_DIALS),
+  toggles:{tiles:true,wm:true,halo:true},tileColor:"brand",width:"full"};
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");
+  if(s){IDS.forEach(id=>{if(s.centers&&CENTER_NAMES[s.centers[id]])state.centers[id]=s.centers[id];});
+    state.dials=Object.assign({},DEFAULT_DIALS,s.dials||{});
+    state.toggles=Object.assign({},state.toggles,s.toggles||{});
+    if(s.tileColor)state.tileColor=s.tileColor;
+    if(s.width)state.width=s.width;}}catch(e){}
+let active="contact";
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const pmCSS=$("#pm-css"),pmVars=$("#pm-vars"),stage=$("#stage");
+const mqSmall=matchMedia("(max-width: 640px)");
 
-/* ============================== adapters ==============================
-   One template per design; adapters emit either live demo HTML or Blade. */
-function demoAdapter(p){
-  return {
-    route: '#', linkAttr: ' data-nav-demo',
-    img: cls => '<img src="' + p.img + '" alt="' + p.name + '" class="' + cls + '" loading="lazy" />',
-    name: p.name, desc: p.desc, price: fmt(p.price), oldPrice: fmt(p.oldPrice || 0),
-    count: p.reviews, badgeVal: p.badge || '', discountVal: p.discount || '',
-    discountOr: f => p.discount || f,
-    stars: (cls) => starsHTML(p.ratings, cls),
-    badges: (pad, size) => badgeHTML(p, size),
-    ifBadge: h => p.badge ? h : '',
-    ifDiscount: h => p.discount ? h : '',
-    ifOld: h => p.oldPrice ? h : '',
-    ifStock: h => (p.stock != null) ? h : '',
-    stockLeft: p.stock != null ? p.stock : 0,
-    stockWidth: Math.max(6, Math.min(100, 100 - (p.stock != null ? p.stock : 0))),
-    cart: c => cartHTML(p, c, 0)
+/* ================= utils ================= */
+function hx(h){h=h.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(a,b,t){const A=hx(a),B=hx(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("").toUpperCase();}
+function rgbaStr(h,a){const c=hx(h);return"rgba("+c[0]+","+c[1]+","+c[2]+","+(+a).toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+")";}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function seedOf(id){let h=7;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;return h;}
+const f1=n=>+n.toFixed(1);
+const rotCls=d=>d===0?"rotate-0":(d<0?"-rotate-["+Math.abs(d)+"deg]":"rotate-["+d+"deg]");
+
+/* ================= derived values (shared by preview + export) ================= */
+function derived(){
+  const d=state.dials,w=d.warmth/100,glow=d.glow/50;
+  return{
+    glow,
+    gridInner:Math.round(d.grid*.625),
+    gridAlpha:+(d.gridAlpha/100*.10).toFixed(4),
+    wmLogo:+(d.wm/100).toFixed(3),
+    wmFav:+Math.min(.46,d.wm/100*1.15).toFixed(3),
+    halo:+(0.35*glow).toFixed(3),
+    stops:[mix("#FFFEFA","#FFF7EE",w),mix("#FFF9EC","#FFEFD8",w),mix("#FFF4F1","#FFDFD2",w)],
+    scale:+(d.centerScale/100).toFixed(3)
   };
 }
-const bladeAdapter = {
-  route: ROUTE_BLADE, linkAttr: '',
-  img: cls => '<img src="{{ asset($product->image_url ?? \'storage/logo/placeholder.avif\') }}" alt="{{ $product->product_name }}" class="' + cls + '" loading="lazy" />',
-  name: '{{ $product->product_name }}', desc: '{{ $product->description }}',
-  price: 'UGX {{ number_format($product->price) }}', oldPrice: 'UGX {{ number_format($product->old_price) }}',
-  count: '{{ $product->previews }}', badgeVal: '{{ $product->badge }}', discountVal: '{{ $product->discount }}',
-  discountOr: f => "{{ $product->discount ?? '" + f + "' }}",
-  stars: (cls, pad) => starsBlade(cls, pad),
-  badges: (pad, size) => badgesBlade(pad, size),
-  ifBadge: (h, pad) => '@if(isset($product->badge))\n' + ind(h, (pad || '').length + 4) + '\n' + (pad || '') + '@endif',
-  ifDiscount: (h, pad) => '@if(isset($product->discount))\n' + ind(h, (pad || '').length + 4) + '\n' + (pad || '') + '@endif',
-  ifOld: (h, pad) => '@isset($product->old_price)\n' + ind(h, (pad || '').length + 4) + '\n' + (pad || '') + '@endisset',
-  ifStock: (h, pad) => '@if(isset($product->stock))\n' + ind(h, (pad || '').length + 4) + '\n' + (pad || '') + '@endif',
-  stockLeft: '{{ $product->stock }}',
-  stockWidth: '{{ max(6, min(100, 100 - $product->stock)) }}',
-  cart: (c, pad) => cartBlade(c, pad)
-};
-
-/* ============================== the ten designs ============================== */
-const DESIGNS = [
-{
-  id: 'classic', num: '01', name: 'Classic Refined', cat: 'grid',
-  tagline: 'Your original card, tightened up: brand tokens, clamped text, and cart buttons lifted out of the link so taps never navigate.',
-  tags: ['drop-in', 'hover lift', 'session cart'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg(),
-  tpl: A => `<div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full border border-[#e0e0e0]/60">
-    <a href="${A.route}"${A.linkAttr} class="block relative overflow-hidden">
-        ${A.img('w-full h-56 object-cover transition duration-500 group-hover:scale-105')}
-        <div class="absolute top-3 left-3 flex flex-col items-start gap-2">
-            ${A.badges('            ')}
-        </div>
-    </a>
-    <div class="p-4 flex flex-col flex-grow">
-        <div class="flex items-center mb-2">
-            ${A.stars('text-sm', '            ')}
-            <span class="text-gray-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-lg font-semibold text-[#333333] group-hover:text-[#C13608] transition-colors line-clamp-1 mb-1">${A.name}</h3></a>
-        <p class="text-[#666666] text-sm mb-3 flex-grow line-clamp-2">${A.desc}</p>
-        <div class="flex items-center justify-between flex-wrap gap-y-2 mt-auto">
-            <div class="text-lg font-bold text-[#C13608]">${A.price}</div>
-            ${A.cart(cfg(), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'compact', num: '02', name: 'Compact Duo', cat: 'compact',
-  tagline: 'A dense little workhorse that runs two-up on phones — icon-only cart, clamped names, five across on wide screens.',
-  tags: ['2-up mobile', 'dense grid', 'icon cart'],
-  gridClass: 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4',
-  colsOpts: [3,4,5], defCols: 4, mobileCols: 2, gapD: 16, gapM: 12, stageW: 'max-w-[220px]',
-  cartCfg: cfg({
-    wrap: 'shrink-0',
-    add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 rounded-full w-8 h-8 flex items-center justify-center transition shrink-0',
-    addIcon: 'fas fa-shopping-cart text-xs', addLabel: '',
-    controls: 'quantity-controls flex items-center space-x-1',
-    dec: 'decrease-qty bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full w-7 h-7 flex items-center justify-center transition-colors',
-    inc: 'increase-qty bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full w-7 h-7 flex items-center justify-center transition-colors',
-    qty: 'qty w-5 text-center text-xs font-bold text-[#333333]',
-    added: 'added-text hidden'
-  }),
-  tpl: A => `<div class="group bg-white rounded-lg border border-[#e0e0e0] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition overflow-hidden flex flex-col h-full">
-    <a href="${A.route}"${A.linkAttr} class="block relative overflow-hidden">
-        ${A.img('w-full h-28 sm:h-32 object-cover transition duration-500 group-hover:scale-105')}
-        <div class="absolute top-1.5 left-1.5 flex flex-col items-start gap-1">
-            ${A.badges('            ', 'text-[10px] font-bold px-2 py-0.5')}
-        </div>
-    </a>
-    <div class="p-2.5 flex flex-col flex-grow">
-        <div class="flex items-center mb-1">
-            ${A.stars('text-[10px]', '            ')}
-            <span class="text-gray-500 text-[10px] ml-1.5">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-[13px] font-semibold text-[#333333] leading-snug line-clamp-2 group-hover:text-[#C13608] transition-colors">${A.name}</h3></a>
-        <div class="flex items-center justify-between gap-1 mt-auto pt-2">
-            <div class="text-sm font-bold text-[#C13608] truncate">${A.price}</div>
-            ${A.cart(cfg({
-              wrap: 'shrink-0',
-              add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 rounded-full w-8 h-8 flex items-center justify-center transition shrink-0',
-              addIcon: 'fas fa-shopping-cart text-xs', addLabel: '',
-              controls: 'quantity-controls flex items-center space-x-1',
-              dec: 'decrease-qty bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full w-7 h-7 flex items-center justify-center transition-colors',
-              inc: 'increase-qty bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full w-7 h-7 flex items-center justify-center transition-colors',
-              qty: 'qty w-5 text-center text-xs font-bold text-[#333333]',
-              added: 'added-text hidden'
-            }), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'horizon', num: '03', name: 'Horizon List', cat: 'compact',
-  tagline: 'A horizontal list card for search results and category pages — image left, details right, room to breathe on any screen.',
-  tags: ['list view', 'search results', 'roomy'],
-  gridClass: 'grid grid-cols-1 xl:grid-cols-2 gap-6',
-  colsOpts: [1,2], defCols: 2, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-2xl w-full',
-  cartCfg: cfg(),
-  tpl: A => `<div class="group bg-white rounded-xl border border-[#e0e0e0] shadow-sm hover:shadow-lg transition-shadow overflow-hidden flex h-full">
-    <a href="${A.route}"${A.linkAttr} class="hz-img relative shrink-0 w-32 sm:w-48 overflow-hidden">
-        ${A.img('absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105')}
-        <div class="absolute top-2 left-2 flex flex-col items-start gap-1.5">
-            ${A.badges('            ', 'text-[10px] font-bold px-2 py-0.5')}
-        </div>
-    </a>
-    <div class="flex flex-col flex-grow p-3 sm:p-4 min-w-0">
-        <div class="flex items-center mb-1.5">
-            ${A.stars('text-xs', '            ')}
-            <span class="text-gray-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-base font-semibold text-[#333333] group-hover:text-[#C13608] transition-colors line-clamp-1">${A.name}</h3></a>
-        <p class="text-[#666666] text-xs sm:text-sm mt-1 flex-grow line-clamp-2">${A.desc}</p>
-        <div class="flex items-center justify-between flex-wrap gap-2 mt-2">
-            <div class="text-base sm:text-lg font-bold text-[#C13608]">${A.price}</div>
-            ${A.cart(cfg(), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'overlay', num: '04', name: 'Sunset Overlay', cat: 'image',
-  tagline: 'Full-bleed photography with a warm scrim — price and cart float over the image in gold.',
-  tags: ['image-first', 'warm scrim', 'gold price'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg({
-    add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2 px-4 rounded-full transition flex items-center shadow-lg',
-    dec: 'decrease-qty bg-white/20 hover:bg-white/30 text-white backdrop-blur rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    inc: 'increase-qty bg-white/20 hover:bg-white/30 text-white backdrop-blur rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    qty: 'qty w-6 text-center text-sm font-semibold text-white',
-    added: 'added-text ml-2 text-sm text-white/80 hidden md:inline'
-  }),
-  tpl: A => `<div class="group relative rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow h-80 flex">
-    <a href="${A.route}"${A.linkAttr} class="absolute inset-0">
-        ${A.img('absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-110')}
-    </a>
-    <div class="absolute inset-0 bg-gradient-to-t from-[#1a0e06]/95 via-[#1a0e06]/35 to-transparent pointer-events-none"></div>
-    <div class="absolute top-3 left-3 flex flex-col items-start gap-2 pointer-events-none z-10">
-        ${A.badges('        ')}
-    </div>
-    <div class="relative mt-auto p-4 w-full z-10">
-        <div class="flex items-center mb-1.5">
-            ${A.stars('text-xs', '            ')}
-            <span class="text-white/70 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-white text-lg font-bold line-clamp-1 drop-shadow">${A.name}</h3></a>
-        <p class="text-white/70 text-xs line-clamp-1 mb-3">${A.desc}</p>
-        <div class="flex items-center justify-between flex-wrap gap-y-2">
-            <div class="text-[#FFC000] font-bold text-lg">${A.price}</div>
-            ${A.cart(cfg({
-              add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2 px-4 rounded-full transition flex items-center shadow-lg',
-              dec: 'decrease-qty bg-white/20 hover:bg-white/30 text-white backdrop-blur rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              inc: 'increase-qty bg-white/20 hover:bg-white/30 text-white backdrop-blur rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              qty: 'qty w-6 text-center text-sm font-semibold text-white',
-              added: 'added-text ml-2 text-sm text-white/80 hidden md:inline'
-            }), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'minimal', num: '05', name: 'Studio Minimal', cat: 'grid',
-  tagline: 'Catalog calm: contained product shot on soft grey, hairline borders, and a quiet outline button that warms to gold.',
-  tags: ['object-contain', 'hairline', 'quiet'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg({
-    add: 'add-to-cart bg-white border border-[#333333] text-[#333333] hover:bg-[#FFC000] hover:border-[#FFC000] font-medium py-1.5 px-4 rounded-full transition flex items-center',
-    dec: 'decrease-qty bg-[#f8f9fa] border border-[#e0e0e0] hover:border-[#FFC000] hover:bg-[#FFC000]/20 text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    inc: 'increase-qty bg-[#f8f9fa] border border-[#e0e0e0] hover:border-[#FFC000] hover:bg-[#FFC000]/20 text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors'
-  }),
-  tpl: A => `<div class="group bg-white rounded-lg border border-[#e0e0e0] hover:border-[#FFC000] transition-colors duration-300 flex flex-col h-full overflow-hidden">
-    <a href="${A.route}"${A.linkAttr} class="block relative bg-[#f8f9fa] overflow-hidden">
-        ${A.img('w-full h-52 object-contain p-6 mix-blend-multiply transition duration-500 group-hover:scale-105')}
-        <div class="absolute top-3 left-3 flex flex-col items-start gap-2">
-            ${A.badges('            ')}
-        </div>
-    </a>
-    <div class="p-5 flex flex-col flex-grow">
-        <div class="flex items-center mb-2">
-            ${A.stars('text-xs', '            ')}
-            <span class="text-gray-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-base font-semibold text-[#333333] line-clamp-2 mb-1">${A.name}</h3></a>
-        <p class="text-[#666666] text-sm line-clamp-2 flex-grow">${A.desc}</p>
-        <div class="border-t border-[#f0f0f0] my-3"></div>
-        <div class="flex items-center justify-between flex-wrap gap-y-2 mt-auto">
-            <div class="text-lg font-bold text-[#333333]">${A.price}</div>
-            ${A.cart(cfg({
-              add: 'add-to-cart bg-white border border-[#333333] text-[#333333] hover:bg-[#FFC000] hover:border-[#FFC000] font-medium py-1.5 px-4 rounded-full transition flex items-center',
-              dec: 'decrease-qty bg-[#f8f9fa] border border-[#e0e0e0] hover:border-[#FFC000] hover:bg-[#FFC000]/20 text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              inc: 'increase-qty bg-[#f8f9fa] border border-[#e0e0e0] hover:border-[#FFC000] hover:bg-[#FFC000]/20 text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors'
-            }), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'midnight', num: '06', name: 'Midnight Gold', cat: 'bold',
-  tagline: 'A warm charcoal card that makes #FFC000 glow — for premium lines and dark storefront sections.',
-  tags: ['dark mode', 'glow', 'premium'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg({
-    add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2 px-4 rounded-full transition flex items-center shadow-[0_6px_20px_rgba(255,192,0,0.35)]',
-    dec: 'decrease-qty bg-white/10 hover:bg-white/20 text-[#FFC000] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    inc: 'increase-qty bg-white/10 hover:bg-white/20 text-[#FFC000] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    qty: 'qty w-6 text-center text-sm font-semibold text-white',
-    added: 'added-text ml-2 text-sm text-stone-400 hidden md:inline'
-  }),
-  tpl: A => `<div class="group bg-[#221610] rounded-2xl border border-white/10 overflow-hidden shadow-lg hover:border-[#FFC000]/60 hover:shadow-[0_12px_40px_rgba(255,192,0,0.15)] transition flex flex-col h-full">
-    <a href="${A.route}"${A.linkAttr} class="block relative overflow-hidden">
-        ${A.img('w-full h-52 object-cover opacity-90 group-hover:opacity-100 transition duration-500 group-hover:scale-105')}
-        <div class="absolute top-3 left-3 flex flex-col items-start gap-2">
-            ${A.badges('            ')}
-        </div>
-    </a>
-    <div class="p-4 flex flex-col flex-grow">
-        <div class="flex items-center mb-2">
-            ${A.stars('text-sm', '            ')}
-            <span class="text-stone-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-white text-lg font-semibold line-clamp-1 mb-1 group-hover:text-[#FFC000] transition-colors">${A.name}</h3></a>
-        <p class="text-stone-400 text-sm line-clamp-2 flex-grow">${A.desc}</p>
-        <div class="flex items-center justify-between flex-wrap gap-y-2 mt-auto pt-3 border-t border-white/10">
-            <div class="text-[#FFC000] text-lg font-bold">${A.price}</div>
-            ${A.cart(cfg({
-              add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2 px-4 rounded-full transition flex items-center shadow-[0_6px_20px_rgba(255,192,0,0.35)]',
-              dec: 'decrease-qty bg-white/10 hover:bg-white/20 text-[#FFC000] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              inc: 'increase-qty bg-white/10 hover:bg-white/20 text-[#FFC000] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              qty: 'qty w-6 text-center text-sm font-semibold text-white',
-              added: 'added-text ml-2 text-sm text-stone-400 hidden md:inline'
-            }), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'flash', num: '07', name: 'Flash Deal', cat: 'bold',
-  tagline: 'Built to move stock: gradient deal ribbon, struck-through old price and a claimed-stock bar (both optional fields).',
-  tags: ['old_price', 'stock bar', 'urgency'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg({
-    wrap: 'w-full',
-    add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2.5 px-4 rounded-full transition flex items-center w-full justify-center',
-    controls: 'quantity-controls flex items-center justify-center space-x-2 w-full'
-  }),
-  tpl: A => `<div class="group bg-white rounded-xl overflow-hidden border border-[#e0e0e0] shadow-md hover:shadow-xl transition-shadow flex flex-col h-full">
-    <div class="bg-gradient-to-r from-[#C13608] via-[#D24C0E] to-[#DE681B] text-white text-xs font-bold px-4 py-2 flex items-center justify-between">
-        <span><i class="fas fa-bolt mr-1.5 text-[#FFC000]"></i>FLASH DEAL</span>
-        <span class="bg-white/20 rounded-full px-2.5 py-0.5">${A.discountOr('SALE')}</span>
-    </div>
-    <a href="${A.route}"${A.linkAttr} class="block relative overflow-hidden">
-        ${A.img('w-full h-44 object-cover transition duration-500 group-hover:scale-105')}
-        <div class="absolute top-3 left-3 flex flex-col items-start gap-2">
-            ${A.ifBadge('<span class="bg-[#C13608] text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">' + A.badgeVal + '</span>', '            ')}
-        </div>
-    </a>
-    <div class="p-4 flex flex-col flex-grow">
-        <div class="flex items-center mb-2">
-            ${A.stars('text-sm', '            ')}
-            <span class="text-gray-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-lg font-semibold text-[#333333] line-clamp-1 mb-1 group-hover:text-[#C13608] transition-colors">${A.name}</h3></a>
-        <p class="text-[#666666] text-sm line-clamp-2 flex-grow">${A.desc}</p>
-        <div class="mt-3">
-            ${A.ifOld('<span class="text-xs text-[#999999] line-through">' + A.oldPrice + '</span>', '            ')}
-            <div class="text-xl font-extrabold text-[#C13608]">${A.price}</div>
-            ${A.ifStock('<div class="mt-2">\n    <div class="flex justify-between text-[11px] text-[#666666] mb-1"><span>Selling fast</span><span class="font-semibold text-[#C13608]">Only ' + A.stockLeft + ' left</span></div>\n    <div class="h-1.5 rounded-full bg-[#f0f0f0] overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-[#FFC000] to-[#C13608]" style="width: ' + A.stockWidth + '%"></div></div>\n</div>', '            ')}
-        </div>
-        <div class="mt-3">
-            ${A.cart(cfg({
-              wrap: 'w-full',
-              add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2.5 px-4 rounded-full transition flex items-center w-full justify-center',
-              controls: 'quantity-controls flex items-center justify-center space-x-2 w-full'
-            }), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'glass', num: '08', name: 'Glass Aura', cat: 'image',
-  tagline: 'A frosted panel over the photo — backdrop blur keeps details readable without hiding the product.',
-  tags: ['glass', 'backdrop-blur', 'image-first'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg({
-    dec: 'decrease-qty bg-white/90 border border-[#e0e0e0] hover:bg-[#FFC000] text-gray-700 rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    inc: 'increase-qty bg-white/90 border border-[#e0e0e0] hover:bg-[#FFC000] text-gray-700 rounded-full w-8 h-8 flex items-center justify-center transition-colors'
-  }),
-  tpl: A => `<div class="group relative rounded-2xl overflow-hidden h-96 shadow-lg hover:shadow-2xl transition-shadow">
-    <a href="${A.route}"${A.linkAttr} class="absolute inset-0">
-        ${A.img('absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105')}
-    </a>
-    <div class="absolute top-3 left-3 flex flex-col items-start gap-2 pointer-events-none z-10">
-        ${A.badges('        ')}
-    </div>
-    <div class="absolute inset-x-3 bottom-3 rounded-xl bg-white/80 backdrop-blur-md border border-white/70 p-4 shadow-lg z-10">
-        <div class="flex items-center mb-1.5">
-            ${A.stars('text-xs', '            ')}
-            <span class="text-gray-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-[#333333] font-bold line-clamp-1">${A.name}</h3></a>
-        <p class="text-[#666666] text-xs line-clamp-1 mb-2.5">${A.desc}</p>
-        <div class="flex items-center justify-between flex-wrap gap-y-2">
-            <div class="text-[#C13608] font-bold">${A.price}</div>
-            ${A.cart(cfg({
-              dec: 'decrease-qty bg-white/90 border border-[#e0e0e0] hover:bg-[#FFC000] text-gray-700 rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              inc: 'increase-qty bg-white/90 border border-[#e0e0e0] hover:bg-[#FFC000] text-gray-700 rounded-full w-8 h-8 flex items-center justify-center transition-colors'
-            }), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'ticket', num: '09', name: 'Stamp Ticket', cat: 'bold',
-  tagline: 'Neo-ticket styling: hard offset shadows, dashed perforation and rotated stamps in your accents.',
-  tags: ['offset shadow', 'stamps', 'playful'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg({
-    add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2 px-4 rounded-full border-2 border-[#333333] shadow-[3px_3px_0_0_#333333] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center',
-    dec: 'decrease-qty bg-white border-2 border-[#333333] hover:bg-[#FFC000] text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    inc: 'increase-qty bg-white border-2 border-[#333333] hover:bg-[#FFC000] text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-    qty: 'qty w-6 text-center text-sm font-bold text-[#333333]',
-    added: 'added-text ml-2 text-sm font-semibold text-[#333333] hidden md:inline'
-  }),
-  tpl: A => `<div class="group bg-white rounded-xl border-2 border-[#333333] shadow-[6px_6px_0_0_#FFC000] hover:shadow-[9px_9px_0_0_#C13608] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all overflow-hidden flex flex-col h-full">
-    <a href="${A.route}"${A.linkAttr} class="block relative border-b-2 border-[#333333] overflow-hidden">
-        ${A.img('w-full h-48 object-cover')}
-        ${A.ifBadge('<span class="absolute top-3 left-3 -rotate-6 bg-[#C13608] text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 border-2 border-[#333333] shadow-[3px_3px_0_0_#333333]">' + A.badgeVal + '</span>', '        ')}
-        ${A.ifDiscount('<span class="absolute top-3 right-3 rotate-6 bg-[#FFC000] text-gray-900 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 border-2 border-[#333333] shadow-[3px_3px_0_0_#333333]">' + A.discountVal + '</span>', '        ')}
-    </a>
-    <div class="p-4 flex flex-col flex-grow">
-        <div class="flex items-center mb-2">
-            ${A.stars('text-sm', '            ')}
-            <span class="text-gray-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-lg font-bold text-[#333333] line-clamp-1 mb-1">${A.name}</h3></a>
-        <p class="text-[#666666] text-sm line-clamp-2 flex-grow">${A.desc}</p>
-        <div class="border-t-2 border-dashed border-[#333333]/30 my-3"></div>
-        <div class="flex items-center justify-between flex-wrap gap-y-2 mt-auto">
-            <div class="font-mono text-lg font-extrabold text-[#333333]">${A.price}</div>
-            ${A.cart(cfg({
-              add: 'add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold py-2 px-4 rounded-full border-2 border-[#333333] shadow-[3px_3px_0_0_#333333] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center',
-              dec: 'decrease-qty bg-white border-2 border-[#333333] hover:bg-[#FFC000] text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              inc: 'increase-qty bg-white border-2 border-[#333333] hover:bg-[#FFC000] text-[#333333] rounded-full w-8 h-8 flex items-center justify-center transition-colors',
-              qty: 'qty w-6 text-center text-sm font-bold text-[#333333]',
-              added: 'added-text ml-2 text-sm font-semibold text-[#333333] hidden md:inline'
-            }), '            ')}
-        </div>
-    </div>
-</div>`
-},
-{
-  id: 'rail', num: '10', name: 'Hover Rail', cat: 'grid',
-  tagline: 'A clean card with a slide-in action rail — wishlist and quick-view on hover, always visible on touch.',
-  tags: ['action rail', 'wishlist hook', 'touch-safe'],
-  gridClass: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6',
-  colsOpts: [2,3,4], defCols: 4, mobileCols: 1, gapD: 24, gapM: 16, stageW: 'max-w-[300px]',
-  cartCfg: cfg(),
-  tpl: A => `<div class="group bg-white rounded-xl border border-[#e0e0e0] shadow-sm hover:shadow-xl transition-shadow overflow-hidden flex flex-col h-full">
-    <div class="relative overflow-hidden">
-        <a href="${A.route}"${A.linkAttr} class="block">
-            ${A.img('w-full h-60 object-cover transition duration-500 group-hover:scale-105')}
-        </a>
-        <div class="absolute top-3 left-3 flex flex-col items-start gap-2 pointer-events-none">
-            ${A.badges('            ')}
-        </div>
-        {{-- Optional hook: wire data-wishlist to your wishlist endpoint --}}
-        <div class="absolute top-3 right-3 flex flex-col gap-2">
-            <button type="button" data-wishlist aria-label="Add to wishlist" class="rail-btn w-9 h-9 rounded-full bg-white/95 shadow-md flex items-center justify-center text-[#333333] hover:bg-[#FFC000] transition md:opacity-0 md:translate-x-12 group-hover:opacity-100 group-hover:translate-x-0 duration-300">
-                <i class="far fa-heart text-sm"></i>
-            </button>
-            <a href="${A.route}"${A.linkAttr} aria-label="Quick view" class="rail-btn w-9 h-9 rounded-full bg-white/95 shadow-md flex items-center justify-center text-[#333333] hover:bg-[#FFC000] transition md:opacity-0 md:translate-x-12 group-hover:opacity-100 group-hover:translate-x-0 duration-300" style="transition-delay:60ms">
-                <i class="fas fa-eye text-sm"></i>
-            </a>
-        </div>
-    </div>
-    <div class="p-4 flex flex-col flex-grow">
-        <div class="flex items-center mb-2">
-            ${A.stars('text-sm', '            ')}
-            <span class="text-gray-500 text-xs ml-2">(${A.count})</span>
-        </div>
-        <a href="${A.route}"${A.linkAttr}><h3 class="text-lg font-semibold text-[#333333] group-hover:text-[#C13608] transition-colors line-clamp-1 mb-1">${A.name}</h3></a>
-        <p class="text-[#666666] text-sm line-clamp-2 mb-3 flex-grow">${A.desc}</p>
-        <div class="flex items-center justify-between flex-wrap gap-y-2 mt-auto">
-            <div class="text-lg font-bold text-[#C13608]">${A.price}</div>
-            ${A.cart(cfg(), '            ')}
-        </div>
-    </div>
-</div>`
+function tileHexFor(i){
+  if(state.tileColor==="ink")return"#111827";
+  if(state.tileColor==="accent")return"#C13608";
+  return TILE_HEX[i];
 }
-];
 
-/* Rail template contains a Blade comment that must vanish in demo output */
-DESIGNS.forEach(d => {
-  d.html = p => d.tpl(demoAdapter(p)).replace(/\{\{--[\s\S]*?--\}\}\n?/g, '');
-  d.bladeCard = d.tpl(bladeAdapter);
-  d.bladeFull =
-    '{{-- ============================================================ --}}\n' +
-    '{{-- ProMart Card Lab · ' + d.num + ' ' + d.name + ' --}}\n' +
-    '{{-- Drop-in replacement for your products grid (Tailwind + FA). --}}\n' +
-    '{{-- Preserved hooks: product-cart-controls · add-to-cart · unset-all --}}\n' +
-    '{{-- quantity-controls · decrease-qty · increase-qty · qty · added-text --}}\n' +
-    '{{-- ============================================================ --}}\n' +
-    '<div class="' + d.gridClass + '">\n' +
-    '    @foreach($products as $product)\n' +
-    ind(d.bladeCard, 8) + '\n' +
-    '    @endforeach\n' +
-    '</div>';
-});
-const byId = id => DESIGNS.find(d => d.id === id);
-
-const WRAPPER_BLADE =
-'{{-- ProMart · responsive products grid wrapper --}}\n' +
-'{{-- Paste any card markup (View code → "Card only") inside the loop. --}}\n' +
-'<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">\n' +
-'    @foreach($products as $product)\n' +
-'        {{-- Your chosen card goes here --}}\n' +
-'    @endforeach\n' +
-'</div>';
-
-/* ============================== Blade syntax highlighter ============================== */
-function highlightBlade(src){
-  const re = /(\{\{--[\s\S]*?--\}\})|(\{\{[\s\S]*?\}\})|(@[a-zA-Z]+)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(<\/?[a-zA-Z][\w-]*|\/?>)|([a-zA-Z-]+(?==))/g;
-  let out = '', last = 0, m;
-  while ((m = re.exec(src))){
-    out += escHtml(src.slice(last, m.index));
-    const cls = m[1] ? 'tok-com' : m[2] ? 'tok-echo' : m[3] ? 'tok-dir' : m[4] ? 'tok-str' : m[5] ? 'tok-tag' : 'tok-attr';
-    out += '<span class="' + cls + '">' + escHtml(m[0]) + '</span>';
-    last = re.lastIndex;
+/* ================= centerpiece markup (preview) ================= */
+function gaugeInner(sp){
+  const g=sp.centers.gauge;let ticks="";
+  for(let i=0;i<40;i++){
+    const a=i*9*Math.PI/180,major=i%5===0,r1=major?84:89,r2=94;
+    ticks+='<line x1="'+f1(100+r1*Math.cos(a))+'" y1="'+f1(100+r1*Math.sin(a))+'" x2="'+f1(100+r2*Math.cos(a))+'" y2="'+f1(100+r2*Math.sin(a))+'" stroke="rgba(17,24,39,'+(major?'.28':'.12')+')" stroke-width="'+(major?2:1.2)+'" stroke-linecap="round"/>';
   }
-  return out + escHtml(src.slice(last));
+  return '<svg class="pm-gauge-svg" viewBox="0 0 200 200" aria-hidden="true">'
+  +'<defs><linearGradient id="gg-'+sp.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC000"/><stop offset="1" stop-color="#C13608"/></linearGradient></defs>'
+  +'<circle cx="100" cy="100" r="97" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>'+ticks
+  +'<circle cx="100" cy="100" r="78" fill="none" stroke="#E5E7EB" stroke-width="9" opacity=".7"/>'
+  +'<circle cx="100" cy="100" r="78" fill="none" stroke="url(#gg-'+sp.id+')" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="'+g.pct+' 100" transform="rotate(-90 100 100)"/></svg>'
+  +'<div class="pm-gauge__core"><span class="pm-gauge__value">'+g.value+'</span><span class="pm-gauge__label">'+g.label+'</span>'
+  +'<span class="pm-gauge__status"><i></i>'+g.status+'</span></div>';
 }
-function codeLinesHTML(src){
-  return highlightBlade(src).split('\n').map((l, i) =>
-    '<div class="code-line"><span class="ln">' + (i + 1) + '</span><span class="lc">' + (l || ' ') + '</span></div>'
-  ).join('');
+function receiptInner(sp){
+  const r=sp.centers.receipt,rng=mulberry32(seedOf(sp.id));
+  let bars="",x=2;
+  while(x<156){const w=1+Math.floor(rng()*3);bars+='<rect x="'+x+'" y="0" width="'+w+'" height="22" fill="#111827"/>';x+=w+1+Math.floor(rng()*2);}
+  return '<div class="pm-receipt">'
+  +'<div class="pm-receipt__head"><span class="pm-receipt__mark">'+svgIcon("bag")+'</span><b>PROMART</b><span class="pm-receipt__no">'+r.no+'</span></div>'
+  +'<span class="pm-receipt__title">'+r.title+'</span>'
+  +r.rows.map(([l,v])=>'<div class="pm-receipt__row"><span>'+l+'</span><b>'+v+'</b></div>').join("")
+  +'<div class="pm-receipt__dash"></div>'
+  +'<div class="pm-receipt__total"><span>'+r.total[0]+'</span><strong>'+r.total[1]+'</strong></div>'
+  +'<svg class="pm-receipt__barcode" viewBox="0 0 160 22" preserveAspectRatio="none" opacity=".85" aria-hidden="true">'+bars+'</svg>'
+  +'<span class="pm-receipt__note">'+r.note+'</span></div>';
+}
+function threadInner(sp){
+  const t=sp.centers.thread;
+  return '<div class="pm-thread">'
+  +'<div class="pm-thread__msg pm-thread__msg--in">'+t.in+'</div>'
+  +'<div class="pm-thread__msg pm-thread__msg--out"><span class="pm-thread__ava">'+svgIcon("bag")+'</span><span>'+t.out+'</span></div>'
+  +'<span class="pm-thread__meta">'+svgIcon("check")+t.meta+'</span></div>';
+}
+function sealInner(sp){
+  const s=sp.centers.seal,pid="sealpath-"+sp.id;
+  return '<svg class="pm-seal-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">'
+  +'<defs><path id="'+pid+'" d="M110 110 m 0 -88 a88 88 0 1 1 0 176 a88 88 0 1 1 0 -176"/></defs>'
+  +'<circle cx="110" cy="110" r="103" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>'
+  +'<circle cx="110" cy="110" r="99" fill="none" stroke="rgba(193,54,8,0.25)" stroke-width="1"/>'
+  +'<circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,192,0,0.75)" stroke-width="1.5" stroke-dasharray="3 5"/>'
+  +'<text font-family="Montserrat, system-ui, sans-serif" font-weight="700" font-size="12.5" letter-spacing="2.5" fill="#C13608">'
+  +'<textPath href="#'+pid+'" xlink:href="#'+pid+'" startOffset="0" textLength="548" lengthAdjust="spacing">'+s.ring+'</textPath></text>'
+  +'<g transform="translate(97,62) scale(1.1)" fill="none" stroke="#C13608" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICONS[s.icon]+'</g>'
+  +'<text x="110" y="128" text-anchor="middle" font-family="Montserrat, system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="-1" fill="#111827">'+s.value+'</text>'
+  +'<text x="110" y="147" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-weight="500" font-size="9.5" letter-spacing="2.5" fill="#6B7280">'+s.label+'</text></svg>';
+}
+function timelineInner(sp){
+  const t=sp.centers.timeline,last=t.items.length-1;
+  const rows=t.items.map(([yr,label],i)=>{
+    const now=i===last;
+    return '<div class="pm-timeline__row'+(now?' pm-timeline__row--now':'')+'">'
+    +(i>0?'<span class="pm-timeline__seg pm-timeline__seg--up"></span>':'')
+    +(i<last?'<span class="pm-timeline__seg pm-timeline__seg--down"></span>':'')
+    +'<span class="pm-timeline__dot"></span>'
+    +'<span class="pm-timeline__year">'+yr+'</span>'
+    +'<span class="pm-timeline__label">'+label+'</span></div>';
+  }).join("");
+  return '<div class="pm-timeline">'
+  +'<span class="pm-timeline__head">'+svgIcon(t.icon)+t.head+'</span>'
+  +'<div class="pm-timeline__rows">'+rows+'</div>'
+  +'<span class="pm-timeline__foot">'+svgIcon("star")+t.foot+'</span></div>';
+}
+const INNER={gauge:gaugeInner,receipt:receiptInner,thread:threadInner,seal:sealInner,timeline:timelineInner};
+
+function renderCenter(id){
+  const sp=SPECS.find(s=>s.id===id),layer=document.querySelector('[data-center="'+id+'"]');
+  const style=state.centers[id];
+  layer.innerHTML='<div class="pm-center pm-center--'+style+'">'+INNER[style](sp)+'</div>';
+  layer.firstElementChild.style.setProperty("--pm-c-tilt",(state.dials.tilt*CENTER_TILT[style])+"deg");
+  const sel=stage.querySelector('[data-center-select="'+id+'"]');
+  if(sel)sel.value=style;
+}
+function renderCenters(){IDS.forEach(renderCenter);}
+function previewTiles(sp){
+  return sp.tiles.map(([ic],i)=>
+    '<span class="pm-v-icon pm-v-icon--'+(i+1)+(state.tileColor==="accent"?' pm-v-icon--accent':'')+'" style="--r:'+TILE_R[i]+'deg;color:'+tileHexFor(i)+'">'+svgIcon(ic)+'</span>'
+  ).join("");
 }
 
-/* ============================== toasts ============================== */
-const TOAST_ICON = {
-  success: ['fa-circle-check', '#4ade80'],
-  info:    ['fa-circle-info', '#60a5fa'],
-  warn:    ['fa-triangle-exclamation', '#FFC000'],
-  danger:  ['fa-circle-xmark', '#f87171']
-};
-function toast(msg, type){
-  type = type || 'success';
-  const box = $('#toasts');
-  while (box.children.length >= 3) box.firstChild.remove();
-  const [icon, color] = TOAST_ICON[type];
-  const el = document.createElement('div');
-  el.className = 'toast pointer-events-auto flex items-center gap-3 bg-pm-dark text-white text-[13px] font-medium pl-4 pr-5 py-3 rounded-xl shadow-2xl border border-white/10 max-w-[92vw]';
-  el.innerHTML = '<i class="fas ' + icon + ' text-[15px]" style="color:' + color + '"></i><span>' + escHtml(msg) + '</span>';
-  box.appendChild(el);
-  setTimeout(() => { el.classList.add('bye'); setTimeout(() => el.remove(), 320); }, 2400);
+/* ================= build stage ================= */
+function toolbar(sp,i){
+  const opts=Object.keys(CENTER_NAMES).map(k=>'<option value="'+k+'"'+(state.centers[sp.id]===k?' selected':'')+'>'+CENTER_NAMES[k]+'</option>').join("");
+  return '<div class="bar">'
+  +'<span class="bar-tag">0'+(i+1)+' · '+sp.title+'</span>'
+  +'<span class="bar-side">3:4 desktop → 16:10 stacked</span>'
+  +'<label class="bar-center">Centerpiece <select data-center-select="'+sp.id+'" aria-label="Centerpiece for '+sp.nav+' panel">'+opts+'</select></label>'
+  +'<div class="bar-actions">'
+  +'<button class="act solid" data-copy-tw="'+sp.id+'"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy Tailwind</button>'
+  +'<button class="act" data-dl-tw="'+sp.id+'"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download</button>'
+  +'</div></div>';
 }
+function panelFrame(sp){
+  return '<div class="panel-frame"><div class="pm-panel" id="panel-'+sp.id+'" aria-hidden="true">'
+  +'<div class="pm-v-grid"></div>'+WM_LOGO_PREVIEW+WM_FAV_PREVIEW
+  +'<div data-tiles="'+sp.id+'">'+previewTiles(sp)+'</div>'
+  +'<div class="pm-v-center" data-center="'+sp.id+'"></div>'
+  +'</div></div>';
+}
+stage.innerHTML=SPECS.map((sp,i)=>'<section class="design" id="'+sp.id+'">'+toolbar(sp,i)+panelFrame(sp)+'</section>').join("");
+renderCenters();
 
-/* ============================== clipboard ============================== */
-async function copyText(text, okMsg){
-  let ok = false;
-  try { await navigator.clipboard.writeText(text); ok = true; }
-  catch (e) {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-      document.body.appendChild(ta); ta.focus(); ta.select();
-      ok = document.execCommand('copy'); ta.remove();
-    } catch (e2) { ok = false; }
-  }
-  toast(ok ? okMsg : 'Copy failed — open View code and copy manually.', ok ? 'success' : 'danger');
-  return ok;
+/* ================= apply state ================= */
+function applyCompact(){
+  const compact=state.width==="phone"||mqSmall.matches;
+  IDS.forEach(id=>document.getElementById("panel-"+id).classList.toggle("pm-panel--compact",compact));
 }
-function flashCopied(btn){
-  if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
-  btn.innerHTML = '<i class="fas fa-check text-[11px]"></i> Copied!';
-  clearTimeout(btn._t);
-  btn._t = setTimeout(() => { btn.innerHTML = btn.dataset.orig; }, 1800);
-}
-function downloadText(name, text){
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 500);
-}
-
-/* ============================== cart engine (live hooks) ============================== */
-const demoCart = {};
-function setCartUI(c, q){
-  const add = $('.add-to-cart', c), wrap = $('.quantity-controls', c), qty = $('.qty', c);
-  if (!add || !wrap || !qty) return;
-  if (q > 0){
-    add.classList.add('hidden'); add.classList.remove('unset-all');
-    wrap.classList.remove('hidden'); qty.textContent = q; wrap.dataset.quantity = q;
-  } else {
-    add.classList.remove('hidden'); add.classList.add('unset-all');
-    wrap.classList.add('hidden'); qty.textContent = '0'; wrap.dataset.quantity = '0';
-  }
-}
-function pulse(el){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
-function updateNavCart(){
-  let total = 0;
-  $$('.product-cart-controls').forEach(c => {
-    if (c.closest('#demoModal')) return;
-    const w = $('.quantity-controls', c);
-    if (w && !w.classList.contains('hidden')) total += parseInt($('.qty', c).textContent, 10) || 0;
+function applyState(){
+  const d=state.dials,v=derived();
+  pmVars.textContent=":root{"
+  +"--pm-grid-inner:"+v.gridInner+"px;"
+  +"--pm-grid-alpha:"+v.gridAlpha+";"
+  +"--pm-glow:"+v.glow.toFixed(3)+";"
+  +"--pm-wm-logo:"+v.wmLogo+";"
+  +"--pm-wm-fav:"+v.wmFav+";"
+  +"--pm-tile:"+d.tile+"px;"
+  +"--pm-radius:"+d.radius+"px;"
+  +"--pm-center-scale:"+v.scale+";"
+  +"--pm-stop-a:"+v.stops[0]+";--pm-stop-b:"+v.stops[1]+";--pm-stop-c:"+v.stops[2]+";}";
+  document.body.dataset.tiles=state.toggles.tiles?"on":"off";
+  document.body.dataset.wm=state.toggles.wm?"on":"off";
+  document.body.dataset.halo=state.toggles.halo?"on":"off";
+  document.body.dataset.width=state.width;
+  $("#stage-label-text").textContent=state.width==="tablet"?"Tablet preview · 820px · panel stays 3:4":"Phone preview · 400px · panel switches to 16:10";
+  SPECS.forEach(sp=>{
+    document.querySelector('[data-tiles="'+sp.id+'"]').innerHTML=previewTiles(sp);
+    const c=document.querySelector('[data-center="'+sp.id+'"]').firstElementChild;
+    if(c)c.style.setProperty("--pm-c-tilt",(d.tilt*CENTER_TILT[state.centers[sp.id]])+"deg");
   });
-  Object.keys(demoCart).forEach(k => total += demoCart[k]);
-  const badge = $('#navCartCount');
-  badge.textContent = total;
-  badge.classList.toggle('hidden', total === 0);
-  if (total > 0) pulse(badge);
+  applyCompact();
 }
-function updateDemoCounts(){
-  let total = 0;
-  Object.keys(demoCart).forEach(k => total += demoCart[k]);
-  $$('[data-demo-cart-count]').forEach(el => el.textContent = total);
-}
-function applyDemoCart(){
-  $$('#demoBody .product-cart-controls').forEach(c => setCartUI(c, demoCart[c.dataset.productId] || 0));
-  updateDemoCounts();
-}
+mqSmall.addEventListener("change",applyCompact);
 
-/* ============================== gallery mount ============================== */
-let activeCat = 'all', query = '';
-function panelHTML(d, i){
-  const tags = d.tags.concat(['mobile ' + d.mobileCols + '-up']).map(t =>
-    '<span class="font-mono text-[10.5px] font-semibold text-pm-a1 bg-pm-a1/5 border border-pm-a1/15 rounded-full px-2.5 py-1">' + escHtml(t) + '</span>'
-  ).join('');
-  return `
-  <article id="design-${d.id}" class="panel reveal relative bg-white rounded-3xl border border-pm-line shadow-sm p-5 sm:p-7 lg:p-8 grid lg:grid-cols-[minmax(0,330px)_1fr] gap-7 lg:gap-10 scroll-mt-48 overflow-hidden" data-cat="${d.cat}" data-search="${escHtml((d.name + ' ' + d.tagline + ' ' + d.tags.join(' ') + ' ' + d.id).toLowerCase())}" style="transition-delay:${(i % 3) * 70}ms">
-    <span class="absolute right-5 top-2 font-disp font-bold text-[100px] leading-none text-pm-a1/5 select-none pointer-events-none hidden md:block" aria-hidden="true">${d.num}</span>
-    <div class="relative flex flex-col">
-      <span class="font-mono font-bold text-[12px] text-pm-a1">${d.num} <span class="text-pm-primary">/</span> 10</span>
-      <h3 class="font-disp font-bold tracking-tight text-pm-dark text-2xl mt-2">${d.name}</h3>
-      <p class="text-pm-muted text-[13.5px] leading-relaxed mt-2.5">${d.tagline}</p>
-      <div class="flex flex-wrap gap-1.5 mt-4">${tags}</div>
-      <div class="flex flex-wrap gap-2 mt-6 lg:mt-auto lg:pt-6">
-        <button type="button" data-demo="${d.id}" class="btn-gold flex-1 min-w-[110px] inline-flex items-center justify-center gap-2 font-semibold text-[13.5px] px-4 py-2.5 rounded-full transition"><i class="fas fa-expand text-[12px]"></i> Demo</button>
-        <button type="button" data-copy="${d.id}" class="btn-outline flex-1 min-w-[120px] bg-white inline-flex items-center justify-center gap-2 font-semibold text-[13.5px] px-4 py-2.5 rounded-full transition"><i class="fas fa-copy text-[12px]"></i> Copy PHP</button>
-        <button type="button" data-code="${d.id}" class="w-11 h-11 shrink-0 rounded-full border border-pm-line bg-white text-pm-ink hover:border-pm-a1 hover:text-pm-a1 transition flex items-center justify-center" title="View code" aria-label="View code for ${d.name}"><i class="fas fa-code text-[13px]"></i></button>
-      </div>
-      <p class="font-mono text-[10.5px] text-[#999999] mt-4"><i class="fas fa-file-code mr-1.5 text-pm-a3"></i>cards/${d.id}.blade.php</p>
-    </div>
-    <div class="stage stage-soft relative rounded-2xl border border-pm-line p-6 sm:p-10 pb-12 flex items-center justify-center min-h-[380px]">
-      <div class="w-full flex justify-center"><div class="w-full ${d.stageW}">${d.html(PRODUCTS[0])}</div></div>
-      <div class="stage-cap absolute bottom-3 inset-x-4 flex items-center justify-between gap-3 font-mono text-[10px] text-[#999999] pointer-events-none">
-        <span class="truncate">${escHtml(d.gridClass.replace('grid ', ''))}</span>
-        <span class="shrink-0"><i class="fas fa-mobile-screen-button mr-1"></i>${d.mobileCols}-up</span>
-      </div>
-    </div>
-  </article>`;
-}
-function mountGallery(){
-  $('#panelWrap').innerHTML = DESIGNS.map(panelHTML).join('');
-}
-function filterPanels(){
-  let shown = 0;
-  $$('.panel').forEach(p => {
-    const okCat = activeCat === 'all' || p.dataset.cat === activeCat;
-    const okQ = !query || p.dataset.search.includes(query);
-    const show = okCat && okQ;
-    p.classList.toggle('hide', !show);
-    if (show){ shown++; p.classList.add('on'); }
-  });
-  $('#countLabel').textContent = shown + ' of ' + DESIGNS.length;
-  $('#emptyState').classList.toggle('hidden', shown > 0);
-}
-
-/* ============================== hero mount ============================== */
-function mountHero(){
-  $('#heroFront').innerHTML = byId('classic').html(PRODUCTS[0]);
-  $('#heroBackL').innerHTML = byId('midnight').html(PRODUCTS[0]);
-  $('#heroBackR').innerHTML = byId('overlay').html(PRODUCTS[0]);
-}
-
-/* ============================== demo modal ============================== */
-const demoState = { id: 'classic', mode: 'desktop', cols: 4 };
-let lockCount = 0, lastFocus = null;
-function lockScroll(on){
-  lockCount += on ? 1 : -1;
-  if (lockCount < 0) lockCount = 0;
-  document.documentElement.style.overflow = lockCount ? 'hidden' : '';
-  document.body.style.overflow = lockCount ? 'hidden' : '';
-}
-function desktopFrame(d, cols, minW){
-  const cards = PRODUCTS.map(p => d.html(p)).join('');
-  return `
-  <div class="overflow-x-auto thin-scroll rounded-2xl">
-    <div class="bg-white rounded-2xl border border-pm-line shadow-2xl overflow-hidden" style="min-width:${minW}px">
-      <div class="flex items-center gap-3 px-4 py-2.5 bg-pm-bg border-b border-pm-line">
-        <span class="flex gap-1.5 shrink-0"><span class="w-3 h-3 rounded-full bg-pm-a1/70"></span><span class="w-3 h-3 rounded-full bg-pm-primary"></span><span class="w-3 h-3 rounded-full bg-green-600/70"></span></span>
-        <span class="flex-1 bg-white border border-pm-line rounded-full px-4 py-1.5 font-mono text-[12px] text-pm-muted truncate"><i class="fas fa-lock text-[9px] mr-2 text-green-600"></i>promart.ug/shop?card=${d.id}</span>
-        <span class="hidden sm:flex items-center gap-3 text-pm-muted shrink-0">
-          <i class="fas fa-magnifying-glass text-[13px]"></i>
-          <span class="relative"><i class="fas fa-cart-shopping text-[14px] text-pm-dark"></i><span data-demo-cart-count class="absolute -top-2 -right-2.5 min-w-[16px] h-4 px-0.5 rounded-full bg-pm-a1 text-white text-[9.5px] font-bold flex items-center justify-center">0</span></span>
-        </span>
-      </div>
-      <div class="p-6" style="display:grid;gap:${d.gapD}px;grid-template-columns:repeat(${cols},minmax(0,1fr))">${cards}</div>
-    </div>
-  </div>`;
-}
-function phoneFrame(d){
-  const cards = PRODUCTS.map(p => d.html(p)).join('');
-  return `
-  <div class="phone-scope shrink-0 mx-auto bg-pm-dark p-[10px] rounded-[2.6rem] shadow-2xl" style="width:min(385px,100%)">
-    <div class="bg-white rounded-[2rem] overflow-hidden">
-      <div class="flex items-center justify-between px-6 pt-3 pb-1.5 text-[11px] font-semibold text-pm-ink">
-        <span>9:41</span>
-        <span class="flex items-center gap-1.5 text-[10px]"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></span>
-      </div>
-      <div class="px-4 pb-1 flex items-center gap-2">
-        <span class="w-6 h-6 rounded-lg btn-gold flex items-center justify-center"><i class="fas fa-bag-shopping text-[10px]"></i></span>
-        <span class="font-disp font-bold text-[13px] text-pm-dark">ProMart</span>
-        <span class="ml-auto relative text-pm-dark"><i class="fas fa-cart-shopping text-[12px]"></i><span data-demo-cart-count class="absolute -top-1.5 -right-2 min-w-[14px] h-3.5 px-0.5 rounded-full bg-pm-a1 text-white text-[8.5px] font-bold flex items-center justify-center">0</span></span>
-      </div>
-      <div class="thin-scroll overflow-y-auto p-4" style="height:min(600px,62vh);min-height:380px;display:grid;gap:${d.gapM}px;grid-template-columns:repeat(${d.mobileCols},minmax(0,1fr));align-content:start">${cards}</div>
-      <div class="h-1 w-28 bg-pm-ink/20 rounded-full mx-auto my-2"></div>
-    </div>
-  </div>`;
-}
-function renderDemoBody(){
-  const d = byId(demoState.id);
-  const body = $('#demoBody');
-  const cols = demoState.mode === 'split' ? Math.min(demoState.cols, 2) : demoState.cols;
-  const swipeHint = '<p class="sm:hidden font-mono text-[10.5px] text-pm-muted mb-2 text-center">← swipe the desktop frame →</p>';
-  if (demoState.mode === 'desktop'){
-    body.innerHTML = '<div class="max-w-[1200px] mx-auto">' + swipeHint + desktopFrame(d, cols, 860) + '</div>';
-  } else if (demoState.mode === 'mobile'){
-    body.innerHTML = phoneFrame(d);
-  } else {
-    body.innerHTML = '<div class="flex gap-6 items-start min-w-max lg:min-w-0">' +
-      '<div class="flex-1" style="min-width:560px;max-width:900px">' + desktopFrame(d, cols, 560) + '</div>' +
-      phoneFrame(d) + '</div>';
-  }
-  $('#colsWrap').classList.toggle('hidden', demoState.mode === 'mobile');
-  $$('#demoModal [data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === demoState.mode)));
-  applyDemoCart();
-}
-function openDemo(id){
-  const d = byId(id);
-  demoState.id = id;
-  demoState.cols = d.defCols;
-  demoState.mode = window.innerWidth < 768 ? 'mobile' : 'desktop';
-  $('#demoNum').textContent = d.num;
-  $('#demoTitle').textContent = d.name;
-  $('#demoCols').innerHTML = d.colsOpts.map(n => '<option value="' + n + '"' + (n === d.defCols ? ' selected' : '') + '>' + n + '</option>').join('');
-  lastFocus = document.activeElement;
-  $('#demoModal').classList.remove('hidden');
-  lockScroll(true);
-  renderDemoBody();
-  $('#demoClose').focus();
-}
-function closeDemo(){
-  $('#demoModal').classList.add('hidden');
-  lockScroll(false);
-  updateNavCart();
-  if (lastFocus) lastFocus.focus();
-}
-
-/* ============================== code modal ============================== */
-const codeState = { id: 'classic', tab: 'full' };
-const codeCache = {};
-function currentCode(){
-  const d = byId(codeState.id);
-  return codeState.tab === 'full' ? d.bladeFull : d.bladeCard;
-}
-function renderCode(){
-  const d = byId(codeState.id);
-  const key = d.id + ':' + codeState.tab;
-  if (!codeCache[key]) codeCache[key] = codeLinesHTML(currentCode());
-  $('#codeTitle').textContent = d.num + ' · ' + d.name;
-  $('#codeFile').innerHTML = '<i class="fas fa-file-code text-pm-primary mr-1.5"></i>promart-' + d.id + '-' + (codeState.tab === 'full' ? 'grid' : 'card') + '.blade.php';
-  $('#codePre').innerHTML = codeCache[key];
-  $('#codeLines').textContent = currentCode().split('\n').length + ' lines · Blade';
-  $$('#codeModal [data-code-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.codeTab === codeState.tab)));
-}
-function openCode(id){
-  codeState.id = id; codeState.tab = 'full';
-  if ($('#demoModal').classList.contains('hidden')) lastFocus = document.activeElement;
-  $('#codeModal').classList.remove('hidden');
-  lockScroll(true);
-  renderCode();
-  $('#codeClose').focus();
-}
-function closeCode(){
-  $('#codeModal').classList.add('hidden');
-  lockScroll(false);
-  if ($('#demoModal').classList.contains('hidden') && lastFocus) lastFocus.focus();
-}
-
-/* ============================== stage / filters ============================== */
-function setStage(mode){
-  $$('.panel .stage').forEach(s => { s.classList.remove('stage-light', 'stage-soft', 'stage-dark'); s.classList.add('stage-' + mode); });
-  $$('[data-stage-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stageBtn === mode)));
-  try { localStorage.setItem('pm-stage', mode); } catch (e) {}
-}
-
-/* ============================== global delegation ============================== */
-document.addEventListener('click', e => {
-  const t = e.target;
-
-  /* cart hooks */
-  const addBtn = t.closest('.add-to-cart');
-  const incBtn = t.closest('.increase-qty');
-  const decBtn = t.closest('.decrease-qty');
-  if (addBtn || incBtn || decBtn){
-    e.preventDefault();
-    const c = (addBtn || incBtn || decBtn).closest('.product-cart-controls');
-    const wrap = $('.quantity-controls', c), qtyEl = $('.qty', c);
-    let q = wrap.classList.contains('hidden') ? 0 : (parseInt(qtyEl.textContent, 10) || 0);
-    if (addBtn) q = 1;
-    else if (incBtn) q = Math.min(99, q + 1);
-    else q = Math.max(0, q - 1);
-    setCartUI(c, q);
-    pulse(qtyEl);
-    const inDemo = !!c.closest('#demoModal');
-    if (inDemo){
-      if (q > 0) demoCart[c.dataset.productId] = q; else delete demoCart[c.dataset.productId];
-      updateDemoCounts();
+/* ============================================================
+   TAILWIND EXPORT — visual panel only, valid utilities
+   ============================================================ */
+function centerTW(sp){
+  const style=state.centers[sp.id];
+  if(style==="gauge"){
+    const g=sp.centers.gauge;let ticks="";
+    for(let i=0;i<40;i++){
+      const a=i*9*Math.PI/180,major=i%5===0,r1=major?84:89,r2=94;
+      ticks+='<line x1="'+f1(100+r1*Math.cos(a))+'" y1="'+f1(100+r1*Math.sin(a))+'" x2="'+f1(100+r2*Math.cos(a))+'" y2="'+f1(100+r2*Math.sin(a))+'" stroke="rgba(17,24,39,'+(major?'.28':'.12')+')" stroke-width="'+(major?2:1.2)+'" stroke-linecap="round"/>';
     }
-    updateNavCart();
-    if (addBtn) toast('Added to cart · ' + (c.dataset.name || 'Product'), 'success');
-    if (decBtn && q === 0) toast('Removed from cart', 'warn');
-    return;
+    return{
+      wrap:'w-[clamp(180px,20vw,225px)] max-sm:w-[clamp(140px,40vw,170px)] aspect-square [filter:drop-shadow(0_24px_40px_rgba(17,24,39,0.28))]',
+      body:'    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 200" aria-hidden="true">\n'
+      +'        <defs>\n            <linearGradient id="gg-'+sp.id+'" x1="0" y1="0" x2="1" y2="1">\n'
+      +'                <stop offset="0" stop-color="#FFC000"/><stop offset="1" stop-color="#C13608"/>\n'
+      +'            </linearGradient>\n        </defs>\n'
+      +'        <circle cx="100" cy="100" r="97" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>\n        '+ticks+'\n'
+      +'        <circle cx="100" cy="100" r="78" fill="none" stroke="#E5E7EB" stroke-width="9" opacity=".7"/>\n'
+      +'        <circle cx="100" cy="100" r="78" fill="none" stroke="url(#gg-'+sp.id+')" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="'+g.pct+' 100" transform="rotate(-90 100 100)"/>\n'
+      +'    </svg>\n'
+      +'    <div class="absolute inset-0 flex flex-col items-center justify-center text-center gap-[3px] px-[22%]">\n'
+      +'        <span class="[font-family:\'Montserrat\',sans-serif] font-extrabold text-[clamp(1.7rem,3vw,2.15rem)] tracking-[-0.03em] leading-none text-[#111827]">'+g.value+'</span>\n'
+      +'        <span class="text-[0.6rem] font-medium tracking-[0.12em] uppercase text-[#6B7280]">'+g.label+'</span>\n'
+      +'        <span class="inline-flex items-center gap-[5px] mt-[5px] px-[9px] py-[3px] rounded-full bg-[rgba(255,192,0,0.14)] border border-[rgba(255,192,0,0.45)] text-[0.6rem] font-medium text-[#C13608] whitespace-nowrap">\n'
+      +'            <i class="w-[6px] h-[6px] rounded-full bg-[#FFC000] shadow-[0_0_0_3px_rgba(255,192,0,0.25)]"></i>'+g.status+'\n'
+      +'        </span>\n    </div>'
+    };
   }
-
-  /* wishlist demo hook */
-  const wish = t.closest('[data-wishlist]');
-  if (wish){
-    const i = $('i', wish);
-    const on = i.classList.contains('far');
-    i.classList.toggle('far', !on); i.classList.toggle('fas', on);
-    wish.classList.toggle('text-[#C13608]', on);
-    pulse(wish);
-    toast(on ? 'Saved to wishlist' : 'Removed from wishlist', on ? 'success' : 'info');
-    return;
+  if(style==="receipt"){
+    const r=sp.centers.receipt,rng=mulberry32(seedOf(sp.id));
+    let bars="",x=2;
+    while(x<156){const w=1+Math.floor(rng()*3);bars+='<rect x="'+x+'" y="0" width="'+w+'" height="22" fill="#111827"/>';x+=w+1+Math.floor(rng()*2);}
+    const rows=r.rows.map(([l,v])=>'            <div class="flex justify-between gap-[10px] py-[3.5px]"><span class="font-light text-[#6B7280]">'+l+'</span><b class="font-medium text-[#111827] whitespace-nowrap">'+v+'</b></div>').join("\n");
+    return{
+      wrap:'w-[min(252px,74%)] max-sm:w-[min(225px,86%)]',
+      body:'    <div class="w-full bg-white px-[17px] pt-[19px] pb-[16px] text-[0.72rem] text-[#111827]\n'
+      +'                [filter:drop-shadow(0_22px_34px_rgba(17,24,39,0.30))]\n'
+      +'                [clip-path:polygon(0%_7px,5%_0,10%_7px,15%_0,20%_7px,25%_0,30%_7px,35%_0,40%_7px,45%_0,50%_7px,55%_0,60%_7px,65%_0,70%_7px,75%_0,80%_7px,85%_0,90%_7px,95%_0,100%_7px,100%_calc(100%_-_7px),95%_100%,90%_calc(100%_-_7px),85%_100%,80%_calc(100%_-_7px),75%_100%,70%_calc(100%_-_7px),65%_100%,60%_calc(100%_-_7px),55%_100%,50%_calc(100%_-_7px),45%_100%,40%_calc(100%_-_7px),35%_100%,30%_calc(100%_-_7px),25%_100%,20%_calc(100%_-_7px),15%_100%,10%_calc(100%_-_7px),5%_100%,0%_calc(100%_-_7px))]">\n'
+      +'        <div class="flex items-center gap-[7px]">\n'
+      +'            <span class="flex-none w-5 h-5 rounded-[6px] bg-[#FFC000] grid place-items-center">'+twIcon("bag","w-3 h-3",2)+'</span>\n'
+      +'            <b class="[font-family:\'Montserrat\',sans-serif] font-extrabold text-[0.72rem] tracking-[0.06em]">PROMART</b>\n'
+      +'            <span class="ml-auto text-[0.62rem] text-[#9CA3AF]">'+r.no+'</span>\n'
+      +'        </div>\n'
+      +'        <span class="block mt-[7px] mb-2 text-[0.58rem] font-semibold tracking-[0.16em] uppercase text-[#C13608]">'+r.title+'</span>\n'
+      +rows+'\n'
+      +'        <div class="border-t-[1.5px] border-dashed border-[#E5E7EB] my-2"></div>\n'
+      +'        <div class="flex justify-between items-baseline gap-[10px]">\n'
+      +'            <span class="text-[0.58rem] font-medium tracking-[0.1em] uppercase text-[#9CA3AF]">'+r.total[0]+'</span>\n'
+      +'            <strong class="[font-family:\'Montserrat\',sans-serif] font-extrabold text-[1.12rem] tracking-[-0.02em] text-[#C13608] whitespace-nowrap">'+r.total[1]+'</strong>\n'
+      +'        </div>\n'
+      +'        <svg class="block w-full h-[22px] mt-[11px]" viewBox="0 0 160 22" preserveAspectRatio="none" opacity=".85" aria-hidden="true">'+bars+'</svg>\n'
+      +'        <span class="block mt-[6px] text-center text-[0.55rem] tracking-[0.12em] uppercase text-[#9CA3AF]">'+r.note+'</span>\n'
+      +'    </div>'
+    };
   }
-
-  /* demo product links */
-  const navDemo = t.closest('[data-nav-demo]');
-  if (navDemo){
-    e.preventDefault();
-    toast("In your app this opens route('products.show', …)", 'info');
-    return;
+  if(style==="thread"){
+    const t=sp.centers.thread;
+    return{
+      wrap:'w-[min(300px,84%)] max-sm:w-[94%]',
+      body:'    <div class="flex flex-col items-center gap-2 w-full">\n'
+      +'        <div class="self-start max-w-[88%] px-[13px] py-[10px] rounded-[14px] rounded-bl-[4px] bg-white border border-[#E5E7EB] text-[0.78rem] leading-[1.55] font-light text-[#6B7280] shadow-[0_12px_24px_-16px_rgba(17,24,39,0.35)]">'+t.in+'</div>\n'
+      +'        <div class="self-end max-w-[94%] flex gap-2 items-start px-[13px] py-[10px] rounded-[14px] rounded-br-[4px] bg-[rgba(255,192,0,0.16)] border border-[rgba(255,192,0,0.5)] text-[0.78rem] leading-[1.55] font-light text-[#111827] shadow-[0_12px_24px_-16px_rgba(17,24,39,0.35)]">\n'
+      +'            <span class="flex-none w-[22px] h-[22px] mt-px rounded-[6px] bg-[#FFC000] grid place-items-center">'+twIcon("bag","w-3 h-3",2)+'</span>\n'
+      +'            <span>'+t.out+'</span>\n'
+      +'        </div>\n'
+      +'        <span class="self-center inline-flex items-center gap-[5px] px-[10px] py-1 rounded-full bg-white border border-[#E5E7EB] text-[0.6rem] font-medium text-[#C13608]">'+twIcon("check","w-[11px] h-[11px]",2.2)+t.meta+'</span>\n'
+      +'    </div>'
+    };
   }
-
-  /* panel actions */
-  const demoBtn = t.closest('[data-demo]');
-  if (demoBtn){ openDemo(demoBtn.dataset.demo); return; }
-  const copyBtn = t.closest('[data-copy]');
-  if (copyBtn){
-    const d = byId(copyBtn.dataset.copy);
-    copyText(d.bladeFull, d.name + ' — Blade grid copied').then(ok => { if (ok) flashCopied(copyBtn); });
-    return;
+  if(style==="seal"){
+    const s=sp.centers.seal,pid="sealpath-"+sp.id;
+    return{
+      wrap:'w-[clamp(190px,21vw,240px)] max-sm:w-[clamp(150px,42vw,180px)] aspect-square [filter:drop-shadow(0_22px_36px_rgba(17,24,39,0.28))]',
+      body:'    <svg class="w-full h-full" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">\n'
+      +'        <defs><path id="'+pid+'" d="M110 110 m 0 -88 a88 88 0 1 1 0 176 a88 88 0 1 1 0 -176"/></defs>\n'
+      +'        <circle cx="110" cy="110" r="103" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>\n'
+      +'        <circle cx="110" cy="110" r="99" fill="none" stroke="rgba(193,54,8,0.25)" stroke-width="1"/>\n'
+      +'        <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(255,192,0,0.75)" stroke-width="1.5" stroke-dasharray="3 5"/>\n'
+      +'        <text font-family="Montserrat, system-ui, sans-serif" font-weight="700" font-size="12.5" letter-spacing="2.5" fill="#C13608">\n'
+      +'            <textPath href="#'+pid+'" xlink:href="#'+pid+'" startOffset="0" textLength="548" lengthAdjust="spacing">'+s.ring+'</textPath>\n'
+      +'        </text>\n'
+      +'        <g transform="translate(97,62) scale(1.1)" fill="none" stroke="#C13608" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICONS[s.icon]+'</g>\n'
+      +'        <text x="110" y="128" text-anchor="middle" font-family="Montserrat, system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="-1" fill="#111827">'+s.value+'</text>\n'
+      +'        <text x="110" y="147" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-weight="500" font-size="9.5" letter-spacing="2.5" fill="#6B7280">'+s.label+'</text>\n'
+      +'    </svg>'
+    };
   }
-  const codeBtn = t.closest('[data-code]');
-  if (codeBtn){ openCode(codeBtn.dataset.code); return; }
-
-  /* wrapper / tokens */
-  const wrapBtn = t.closest('[data-copy-wrapper]');
-  if (wrapBtn){ copyText(WRAPPER_BLADE, 'Grid wrapper copied'); return; }
-  const hexBtn = t.closest('[data-hex]');
-  if (hexBtn){ copyText(hexBtn.dataset.hex, hexBtn.dataset.hex + ' copied'); return; }
-
-  /* filters */
-  const chip = t.closest('[data-cat]');
-  if (chip){
-    activeCat = chip.dataset.cat;
-    $$('#chipRow .chip-btn').forEach(b => b.setAttribute('aria-pressed', String(b === chip)));
-    filterPanels(); return;
-  }
-  if (t.closest('#searchClear')){
-    $('#searchInput').value = ''; query = '';
-    $('#searchClear').classList.add('hidden');
-    filterPanels(); return;
-  }
-  if (t.closest('#resetFilters')){
-    activeCat = 'all'; query = ''; $('#searchInput').value = '';
-    $('#searchClear').classList.add('hidden');
-    $$('#chipRow .chip-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === 'all')));
-    filterPanels(); return;
-  }
-
-  /* stage */
-  const stageBtn = t.closest('[data-stage-btn]');
-  if (stageBtn){ setStage(stageBtn.dataset.stageBtn); return; }
-
-  /* demo modal controls */
-  const modeBtn = t.closest('[data-mode]');
-  if (modeBtn){ demoState.mode = modeBtn.dataset.mode; renderDemoBody(); return; }
-  if (t.closest('#demoClose') || t.closest('#demoScrim')){ closeDemo(); return; }
-  if (t.closest('#demoReset')){
-    Object.keys(demoCart).forEach(k => delete demoCart[k]);
-    renderDemoBody(); updateNavCart();
-    toast('Demo cart reset', 'info'); return;
-  }
-  if (t.closest('#demoCopy')){
-    const d = byId(demoState.id);
-    copyText(d.bladeFull, d.name + ' — Blade grid copied').then(ok => { if (ok) flashCopied($('#demoCopy')); });
-    return;
-  }
-
-  /* code modal controls */
-  const tab = t.closest('[data-code-tab]');
-  if (tab){ codeState.tab = tab.dataset.codeTab; renderCode(); return; }
-  if (t.closest('#codeClose') || t.closest('#codeScrim')){ closeCode(); return; }
-  if (t.closest('#codeCopy')){
-    copyText(currentCode(), 'Blade snippet copied').then(ok => { if (ok) flashCopied($('#codeCopy')); });
-    return;
-  }
-  if (t.closest('#codeDownload')){
-    const d = byId(codeState.id);
-    downloadText('promart-' + d.id + '-' + (codeState.tab === 'full' ? 'grid' : 'card') + '.blade.php', currentCode());
-    toast('Snippet downloaded', 'success'); return;
-  }
-
-  /* nav */
-  if (t.closest('#navMenuBtn')){
-    const menu = $('#mobileMenu'), open = menu.classList.contains('hidden');
-    menu.classList.toggle('hidden', !open);
-    $('#navMenuBtn').setAttribute('aria-expanded', String(open));
-    $('#navMenuBtn i').className = open ? 'fas fa-xmark' : 'fas fa-bars';
-    return;
-  }
-  if (t.closest('.mob-link')){
-    $('#mobileMenu').classList.add('hidden');
-    $('#navMenuBtn').setAttribute('aria-expanded', 'false');
-    $('#navMenuBtn i').className = 'fas fa-bars';
-    return;
-  }
-  if (t.closest('#navCartBtn')){
-    const n = parseInt($('#navCartCount').textContent, 10) || 0;
-    toast(n ? n + ' item' + (n > 1 ? 's' : '') + ' in the demo cart — your Laravel session cart takes over in production.' : 'Demo cart is empty — try any Add button.', 'info');
-    return;
-  }
-  if (t.closest('#toTop')){ window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); return; }
-});
-
-document.addEventListener('change', e => {
-  if (e.target.id === 'demoCols'){
-    demoState.cols = parseInt(e.target.value, 10) || 4;
-    renderDemoBody();
-  }
-});
-document.addEventListener('input', e => {
-  if (e.target.id === 'searchInput'){
-    query = e.target.value.trim().toLowerCase();
-    $('#searchClear').classList.toggle('hidden', !query);
-    filterPanels();
-  }
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){
-    if (!$('#codeModal').classList.contains('hidden')) closeCode();
-    else if (!$('#demoModal').classList.contains('hidden')) closeDemo();
-    else if (!$('#mobileMenu').classList.contains('hidden')){
-      $('#mobileMenu').classList.add('hidden');
-      $('#navMenuBtn').setAttribute('aria-expanded', 'false');
-      $('#navMenuBtn i').className = 'fas fa-bars';
-    }
-    return;
-  }
-  if (e.key === 'Tab'){
-    const modal = !$('#codeModal').classList.contains('hidden') ? $('#codeModal')
-      : !$('#demoModal').classList.contains('hidden') ? $('#demoModal') : null;
-    if (!modal) return;
-    const f = $$('button, select, a[href], input, [tabindex]:not([tabindex="-1"])', modal).filter(el => el.getClientRects().length > 0);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-  }
-});
-window.addEventListener('resize', () => {
-  if (demoState.mode === 'split' && window.innerWidth < 640 && !$('#demoModal').classList.contains('hidden')){
-    demoState.mode = 'desktop'; renderDemoBody();
-  }
-  if (window.innerWidth >= 768){
-    $('#mobileMenu').classList.add('hidden');
-    $('#navMenuBtn').setAttribute('aria-expanded', 'false');
-    $('#navMenuBtn i').className = 'fas fa-bars';
-  }
-});
-
-/* ============================== observers ============================== */
-function initReveal(){
-  if (!('IntersectionObserver' in window)){ $$('.reveal').forEach(el => el.classList.add('on')); return; }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
-  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
+  const t=sp.centers.timeline,last=t.items.length-1;
+  const rows=t.items.map(([yr,label],i)=>{
+    const now=i===last;
+    return '            <div class="relative flex items-center gap-[10px] pl-[34px] py-[6px] max-sm:py-[4px]">\n'
+    +(i>0?'                <span class="absolute left-[11px] top-0 h-1/2 w-0 border-l-2 border-dashed border-[rgba(193,54,8,0.32)]"></span>\n':'')
+    +(i<last?'                <span class="absolute left-[11px] top-1/2 bottom-0 w-0 border-l-2 border-dashed border-[rgba(193,54,8,0.32)]"></span>\n':'')
+    +'                <span class="absolute left-[5.5px] top-1/2 -translate-y-1/2 w-[13px] h-[13px] rounded-full bg-[#FFC000] border-[2.5px] border-[#C13608] '
+    +(now?'shadow-[0_0_0_4px_rgba(255,192,0,0.28),0_0_0_8px_rgba(255,192,0,0.12)]':'shadow-[0_0_0_4px_rgba(255,192,0,0.18)]')+'"></span>\n'
+    +'                <span class="flex-none px-[10px] py-1 rounded-lg border '+(now?'bg-[rgba(255,192,0,0.14)] border-[rgba(255,192,0,0.6)] text-[#C13608]':'bg-white border-[#E5E7EB] text-[#111827]')
+    +' [font-family:\'Montserrat\',sans-serif] font-extrabold text-[0.76rem] tracking-[-0.01em] shadow-[0_10px_18px_-12px_rgba(17,24,39,0.35)]">'+yr+'</span>\n'
+    +'                <span class="text-[0.7rem] leading-[1.4] '+(now?'font-medium text-[#111827]':'font-light text-[#6B7280]')+'">'+label+'</span>\n'
+    +'            </div>';
+  }).join("\n");
+  return{
+    wrap:'w-[min(300px,84%)] max-sm:w-[94%]',
+    body:'    <div class="flex flex-col items-start w-full">\n'
+    +'        <span class="inline-flex items-center gap-[6px] mb-[6px] px-[11px] py-1 rounded-full bg-[rgba(255,192,0,0.16)] border border-[rgba(255,192,0,0.45)] text-[0.58rem] font-semibold tracking-[0.16em] uppercase text-[#C13608]">'
+    +twIcon(t.icon,"w-[11px] h-[11px]",2)+t.head+'</span>\n'
+    +'        <div class="w-full">\n'+rows+'\n        </div>\n'
+    +'        <span class="inline-flex items-center gap-[6px] mt-2 px-[11px] py-1 rounded-full bg-white border border-[#E5E7EB] text-[0.6rem] font-medium tracking-[0.06em] text-[#6B7280]">'
+    +'<span class="text-[#D24C0E] inline-flex">'+twIcon("star","w-[11px] h-[11px]",2)+'</span>'+t.foot+'</span>\n'
+    +'    </div>'
+  };
 }
-function initSpy(){
-  if (!('IntersectionObserver' in window)) return;
-  const links = $$('.nav-link[data-spy]');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting){
-        links.forEach(l => l.classList.toggle('active', l.dataset.spy === en.target.id));
-      }
+function tailwindPanel(sp){
+  const d=state.dials,v=derived(),style=state.centers[sp.id];
+  const tilt=Math.round(d.tilt*CENTER_TILT[style]),hoverTilt=Math.round(tilt*.5);
+  const c=centerTW(sp);
+  const bg='bg-[radial-gradient(ellipse_80%_70%_at_15%_10%,'+rgbaStr("#FFC000",0.20*v.glow)+',transparent_65%),radial-gradient(ellipse_70%_70%_at_100%_100%,'+rgbaStr("#C13608",0.14*v.glow)+',transparent_65%),linear-gradient(160deg,'+v.stops[0]+'_0%,'+v.stops[1]+'_55%,'+v.stops[2]+'_100%)]';
+  let out='<!-- =====================================================\n'
+  +'     PROMART VISUAL PANEL · TAILWIND · '+sp.title.toUpperCase()+' · '+CENTER_NAMES[style].toUpperCase()+' CENTERPIECE\n'
+  +'     Aspect: 3/4 on desktop → 16/10 below 640px (stacked under copy)\n'
+  +'     Requires Tailwind (CDN or build). Fonts: Montserrat + Poppins.\n'
+  +'     Watermarks: errors/logo.svg + errors/favicon.svg\n'
+  +'     Dials: center '+d.centerScale+'% · tilt '+d.tilt+'° · grid '+d.grid+'px @ '+d.gridAlpha+'% · glow '+d.glow+'%\n'
+  +'            watermarks '+d.wm+'% · tile '+d.tile+'px ('+state.tileColor+') · radius '+d.radius+'px · warmth '+d.warmth+'%\n'
+  +'     ===================================================== -->\n'
+  +'<div aria-hidden="true"\n'
+  +'     class="relative grid place-items-center w-full\n'
+  +'            aspect-[3/4] max-sm:aspect-[16/10]\n'
+  +'            min-h-[280px] max-sm:min-h-[220px]\n'
+  +'            rounded-['+d.radius+'px] max-sm:rounded-['+Math.round(d.radius*.84)+'px]\n'
+  +'            border border-[#E5E7EB] overflow-hidden\n'
+  +'            '+bg+'\n'
+  +'            shadow-[0_30px_60px_-35px_rgba(17,24,39,0.28),inset_0_1px_0_rgba(255,255,255,0.6)]">\n\n'
+  +'    <!-- Grid overlay -->\n'
+  +'    <div class="absolute inset-0\n'
+  +'                bg-[linear-gradient(to_right,'+rgbaStr("#111827",v.gridAlpha)+'_1px,transparent_1px),linear-gradient(to_bottom,'+rgbaStr("#111827",v.gridAlpha)+'_1px,transparent_1px)]\n'
+  +'                bg-[length:'+v.gridInner+'px_'+v.gridInner+'px]\n'
+  +'                [mask-image:radial-gradient(ellipse_at_center,transparent_30%,#000_90%)]\n'
+  +'                [-webkit-mask-image:radial-gradient(ellipse_at_center,transparent_30%,#000_90%)]"></div>\n\n';
+  if(state.toggles.wm){
+    out+='    <!-- Logo watermarks -->\n'
+    +'    <img src="errors/logo.svg" alt="" draggable="false"\n'
+    +'         class="absolute w-[62%] h-auto -top-[6%] -left-[12%] -rotate-[10deg]\n'
+    +'                opacity-['+v.wmLogo+'] saturate-[0.95] pointer-events-none select-none\n'
+    +'                max-sm:w-[80%] max-sm:-top-[10%] max-sm:-left-[20%]">\n'
+    +'    <img src="errors/favicon.svg" alt="" draggable="false"\n'
+    +'         class="absolute w-[26%] h-auto bottom-[4%] right-[6%] rotate-[10deg]\n'
+    +'                opacity-['+v.wmFav+'] saturate-[0.95] pointer-events-none select-none\n'
+    +'                max-sm:w-[34%]">\n\n';
+  }
+  if(state.toggles.tiles){
+    sp.tiles.forEach(([ic],i)=>{
+      const accent=state.tileColor==="accent";
+      out+='    <!-- Icon tile '+(i+1)+': '+ic+' -->\n'
+      +'    <span class="absolute max-sm:hidden '+TILE_POS[i].join(" ")+' '+rotCls(TILE_R[i])+'\n'
+      +'                 w-['+d.tile+'px] h-['+d.tile+'px] grid place-items-center rounded-2xl border\n'
+      +'                 '+(accent?'bg-[rgba(255,192,0,0.14)] border-[rgba(255,192,0,0.5)]':'bg-white border-[#E5E7EB]')+'\n'
+      +'                 text-['+tileHexFor(i)+'] shadow-[0_12px_24px_-14px_rgba(17,24,39,0.35)]\n'
+      +'                 transition-transform duration-200 hover:-translate-y-[3px]">\n'
+      +'        '+twIcon(ic,"w-[46%] h-[46%]",1.6)+'\n'
+      +'    </span>\n\n';
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  ['designs', 'usage', 'hooks'].forEach(id => { const s = $('#' + id); if (s) io.observe(s); });
+  }
+  out+='    <!-- Centerpiece layer: full-size so the centerpiece is truly centered -->\n'
+  +'    <div class="absolute inset-0 z-[2] grid place-items-center">\n'
+  +'        <div class="relative '+c.wrap+'\n'
+  +'                    '+rotCls(tilt)+' scale-['+v.scale.toFixed(2)+'] max-sm:scale-['+(v.scale*.85).toFixed(3)+']\n'
+  +'                    transition-transform duration-200 hover:-translate-y-[3px] '+rotCls(hoverTilt).replace("rotate-","hover:rotate-")+'\n'
+  +(state.toggles.halo
+    ?'                    before:content-[\'\'] before:absolute before:-inset-[18px] before:-z-10\n'
+     +'                    before:rounded-[36px] before:blur-[10px]\n'
+     +'                    before:bg-[radial-gradient(ellipse_at_center,'+rgbaStr("#FFC000",v.halo)+',transparent_70%)]\n':'')
+  +'                   ">\n'
+  +c.body+'\n'
+  +'        </div>\n'
+  +'    </div>\n\n'
+  +'</div>\n<!-- /VISUAL PANEL -->';
+  return out;
+}
+function panelTestPage(sp){
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+  +'<title>ProMart · '+sp.title+' visual panel</title>\n'
+  +'<script src="https://cdn.tailwindcss.com"><\/script>\n'
+  +'<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+  +'<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">\n'
+  +'<style>body{font-family:\'Poppins\',sans-serif}</style>\n</head>\n<body class="bg-[#F9FAFB]">\n'
+  +'<div class="mx-auto my-10 w-full max-w-[520px] px-5">\n'+tailwindPanel(sp)+'\n</div>\n</body>\n</html>';
 }
 
-/* ============================== hero parallax ============================== */
-function initParallax(){
-  if (REDUCED || !window.matchMedia('(pointer: fine)').matches) return;
-  const hero = $('#heroStack');
-  if (!hero) return;
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, active = true;
-  const section = hero.closest('section');
-  section.addEventListener('mousemove', e => {
-    const r = section.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 16;
-    ty = ((e.clientY - r.top) / r.height - 0.5) * 12;
+/* ================= dock ================= */
+const DIAL_DEFS=[["centerScale","%"],["tilt","°"],["grid","px"],["gridAlpha","%"],["glow","%"],["wm","%"],["tile","px"],["radius","px"],["warmth","%"]];
+const inputs={},outputs={};
+DIAL_DEFS.forEach(([k,unit])=>{
+  inputs[k]=document.getElementById("c-"+k);outputs[k]=document.getElementById("o-"+k);
+  inputs[k].addEventListener("input",()=>{state.dials[k]=+inputs[k].value;paintDial(k,unit);applyState();save();});
+});
+function paintDial(k,unit){
+  const el=inputs[k],min=+el.min,max=+el.max,v=state.dials[k];
+  el.value=v;el.style.setProperty("--val",(((v-min)/(max-min))*100).toFixed(1)+"%");
+  outputs[k].textContent=v+unit;
+}
+const switches={tiles:$("#t-tiles"),wm:$("#t-wm"),halo:$("#t-halo")};
+Object.keys(switches).forEach(k=>switches[k].addEventListener("click",()=>{
+  state.toggles[k]=!state.toggles[k];
+  switches[k].setAttribute("aria-pressed",String(state.toggles[k]));
+  applyState();save();
+}));
+$$("#seg-center button").forEach(b=>b.addEventListener("click",()=>{
+  const c=b.dataset.c;IDS.forEach(id=>state.centers[id]=c);
+  renderCenters();applyState();syncDock();save();
+  toast(CENTER_NAMES[c]+" centerpiece applied to all six panels");
+}));
+$$("#seg-width button").forEach(b=>b.addEventListener("click",()=>{
+  state.width=b.dataset.w;applyState();syncDock();save();
+  if(state.width==="phone")toast("Phone preview — panel switches to 16:10, tiles hide");
+  if(state.width==="tablet")toast("Tablet preview — panel keeps its 3:4 ratio");
+}));
+$$("#seg-tilecolor button").forEach(b=>b.addEventListener("click",()=>{
+  state.tileColor=b.dataset.tc;applyState();syncDock();save();
+}));
+function syncDock(){
+  DIAL_DEFS.forEach(([k,u])=>paintDial(k,u));
+  Object.keys(switches).forEach(k=>switches[k].setAttribute("aria-pressed",String(state.toggles[k])));
+  $$("#seg-center button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===state.centers[active])));
+  $$("#seg-width button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.w===state.width)));
+  $$("#seg-tilecolor button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tc===state.tileColor)));
+  $("#active-name").textContent=NAVNAME[active];
+  $$("nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===active));
+}
+function setActive(id){if(!NAVNAME[id])return;active=id;syncDock();}
+$("#a-reset").addEventListener("click",()=>{
+  state.centers=Object.assign({},DEFAULT_CENTERS);
+  state.dials=Object.assign({},DEFAULT_DIALS);
+  state.toggles={tiles:true,wm:true,halo:true};
+  state.tileColor="brand";state.width="full";
+  renderCenters();applyState();syncDock();save();
+  toast("Reset — About keeps its dated Timeline, others use Gauge");
+});
+$("#a-shuffle").addEventListener("click",()=>{
+  const r=(a,b)=>Math.round(a+Math.random()*(b-a));
+  Object.assign(state.dials,{centerScale:r(90,115),tilt:r(-6,6),grid:r(40,88),gridAlpha:r(25,80),glow:r(25,90),wm:r(6,28),tile:r(48,72),radius:r(12,36),warmth:r(0,70)});
+  applyState();syncDock();save();toast("Panel shuffled — still on-brand");
+});
+$("#a-copytw").addEventListener("click",()=>copyText(tailwindPanel(SPECS.find(s=>s.id===active)),NAVNAME[active]+" panel copied — Tailwind, panel only"));
+$("#a-dltw").addEventListener("click",()=>{
+  const sp=SPECS.find(s=>s.id===active);
+  downloadBlob(new Blob([panelTestPage(sp)],{type:"text/html"}),"promart-panel-"+sp.id+".html");
+  toast("Downloading promart-panel-"+sp.id+".html");
+});
+$("#a-copycss").addEventListener("click",()=>copyText(pmCSS.textContent+"\n"+pmVars.textContent,"Preview CSS copied (Tailwind is the main export)"));
+$("#dl-all").addEventListener("click",()=>{
+  SPECS.forEach((sp,i)=>setTimeout(()=>downloadBlob(new Blob([panelTestPage(sp)],{type:"text/html"}),"promart-panel-"+sp.id+".html"),i*400));
+  toast("Downloading 6 panels — allow multiple downloads if prompted");
+});
+
+/* stage delegation */
+stage.addEventListener("click",e=>{
+  const cp=e.target.closest("[data-copy-tw]");
+  if(cp){const sp=SPECS.find(s=>s.id===cp.dataset.copyTw);copyText(tailwindPanel(sp),NAVNAME[sp.id]+" panel copied — Tailwind, panel only");return;}
+  const dl=e.target.closest("[data-dl-tw]");
+  if(dl){const sp=SPECS.find(s=>s.id===dl.dataset.dlTw);
+    downloadBlob(new Blob([panelTestPage(sp)],{type:"text/html"}),"promart-panel-"+sp.id+".html");
+    toast("Downloading promart-panel-"+sp.id+".html");}
+});
+stage.addEventListener("change",e=>{
+  const sel=e.target.closest("[data-center-select]");
+  if(!sel)return;
+  const id=sel.dataset.centerSelect;
+  state.centers[id]=sel.value;
+  renderCenter(id);applyState();syncDock();save();
+  toast(NAVNAME[id]+" centerpiece → "+CENTER_NAMES[sel.value]);
+});
+
+/* ================= clipboard / download ================= */
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function copyText(txt,msg){
+  const done=()=>toast(msg);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done();}catch(e){toast("Copy failed — use Download instead");}
+  ta.remove();
+}
+
+/* ================= palette ================= */
+const pal=$("#palette");
+TOKENS.forEach(([name,hex])=>{
+  const b=document.createElement("button");
+  b.className="chip";b.setAttribute("aria-label","Copy "+name+" "+hex);
+  b.innerHTML='<span class="sw" style="background:'+hex+'"></span><span><b>'+name+'</b><br>'+hex+'</span>';
+  b.addEventListener("click",()=>copyText(hex,name+" · "+hex+" copied"));
+  pal.appendChild(b);
+});
+$("#copy-tokens").addEventListener("click",()=>
+  copyText(":root{\n"+TOKENS.map(([n,h])=>"  "+n+": "+h+";").join("\n")+"\n}",":root tokens copied"));
+
+/* ================= scroll ================= */
+const header=$("#header"),progress=$("#progress");
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;
+    header.classList.toggle("scrolled",scrollY>8);
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.width=(max>0?(scrollY/max)*100:0)+"%";
   });
-  section.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
-  if ('IntersectionObserver' in window){
-    new IntersectionObserver(en => { active = en[0].isIntersecting; }).observe(section);
-  }
-  function loop(){
-    if (active){
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-      hero.style.translate = cx.toFixed(2) + 'px ' + cy.toFixed(2) + 'px';
-    }
-    raf = requestAnimationFrame(loop);
-  }
-  raf = requestAnimationFrame(loop);
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",onScroll);
+onScroll();
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)setActive(en.target.id);});},{rootMargin:"-42% 0px -42% 0px"});
+const revealer=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revealer.unobserve(en.target);}});},{threshold:.12});
+IDS.forEach(id=>{const el=document.getElementById(id);spy.observe(el);revealer.observe(el);});
+$$("nav a").forEach(a=>a.addEventListener("click",()=>setActive(a.dataset.nav)));
+
+/* ================= toasts ================= */
+const toasts=$("#toasts");
+function toast(msg){
+  const t=document.createElement("div");
+  t.className="toast";
+  t.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span></span>';
+  t.querySelector("span").textContent=msg;
+  toasts.appendChild(t);
+  while(toasts.children.length>3)toasts.firstChild.remove();
+  setTimeout(()=>{t.classList.add("bye");setTimeout(()=>t.remove(),320);},2600);
 }
 
-/* ============================== init ============================== */
-mountGallery();
-mountHero();
-$('#wrapperCode').innerHTML = highlightBlade(WRAPPER_BLADE);
-$('#year').textContent = new Date().getFullYear();
-let savedStage = 'soft';
-try { savedStage = localStorage.getItem('pm-stage') || 'soft'; } catch (e) {}
-if (!['light', 'soft', 'dark'].includes(savedStage)) savedStage = 'soft';
-setStage(savedStage);
-filterPanels();
-initReveal();
-initSpy();
-initParallax();
-updateNavCart();
+/* ================= init ================= */
+applyState();syncDock();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("loaded")));
 })();
 </script>
 </body>
 </html>
-
-
-

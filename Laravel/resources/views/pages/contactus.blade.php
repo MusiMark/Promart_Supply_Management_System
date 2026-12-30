@@ -1,9 +1,9 @@
 @extends('layouts.customer-nonav')
 
-@section('title', 'About Us')
+@section('title', 'Contact Us')
 
 @section('content')
-<main class="bg-white text-ink">
+<main class="text-ink">
 
     <!-- Brand color bar -->
     <div class="h-1 w-full bg-[linear-gradient(90deg,#C13608,#D24C0E,#DE681B,#FFC000)]"></div>
@@ -96,11 +96,114 @@
             </form>
         </div>
 
-        <!-- Right: large image (not a map) -->
         <div class="order-1 lg:order-2">
-            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80"
-                alt="ProMart customer support team helping shoppers" loading="lazy"
-                class="block h-[230px] w-full rounded-2xl object-cover shadow-[0_18px_45px_rgba(0,0,0,0.12)] sm:h-[320px] lg:h-[560px]">
+            <div aria-hidden="true" class="relative grid place-items-center w-full
+            lg:aspect-[3/4] aspect-[16/10] lg:min-h-[280px] min-h-[220px]
+            rounded-[24px] max-sm:rounded-[20px] border border-[#E5E7EB] overflow-hidden
+            bg-[radial-gradient(ellipse_80%_70%_at_15%_10%,rgba(255,192,0,0.2),transparent_65%),radial-gradient(ellipse_70%_70%_at_100%_100%,rgba(193,54,8,0.14),transparent_65%),linear-gradient(160deg,#FFFEFA_0%,#FFF9EC_55%,#FFF4F1_100%)]
+            shadow-[0_30px_60px_-35px_rgba(17,24,39,0.28),inset_0_1px_0_rgba(255,255,255,0.6)]">
+
+                <!-- Grid overlay -->
+                <div class="absolute inset-0
+                bg-[linear-gradient(to_right,rgba(17,24,39,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,24,39,0.05)_1px,transparent_1px)]
+                bg-[length:40px_40px]
+                [mask-image:radial-gradient(ellipse_at_center,transparent_30%,#000_90%)]
+                [-webkit-mask-image:radial-gradient(ellipse_at_center,transparent_30%,#000_90%)]"></div>
+
+                <!-- Logo watermarks -->
+                <img src="{{ asset('favicon.svg') }}" alt="" draggable="false" class="absolute w-[62%] h-auto -top-[6%] -left-[12%] -rotate-[10deg]
+                opacity-[0.14] saturate-[0.95] pointer-events-none select-none
+                max-sm:w-[80%] max-sm:-top-[10%] max-sm:-left-[20%]">
+                <img src="{{ asset('storage/logo/logo.svg') }}" alt="" draggable="false" class="absolute w-[26%] h-auto bottom-[4%] right-[6%] rotate-[10deg]
+                opacity-[0.161] saturate-[0.95] pointer-events-none select-none
+                max-sm:w-[34%]">
+
+                <!-- Icon tile 1: chat -->
+                <span class="absolute max-sm:hidden top-[10%] left-[8%] -rotate-[8deg]
+                 w-[60px] h-[60px] grid place-items-center rounded-2xl border
+                 bg-white border-[#E5E7EB]
+                 text-[#C13608] shadow-[0_12px_24px_-14px_rgba(17,24,39,0.35)]
+                 transition-transform duration-200 hover:-translate-y-[3px]">
+                    <svg class="w-[46%] h-[46%] fill-none stroke-current [stroke-width:1.6] [stroke-linecap:round] [stroke-linejoin:round]"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                </span>
+
+                <!-- Icon tile 2: phone -->
+                <span class="absolute max-sm:hidden top-[14%] right-[9%] rotate-[9deg]
+                 w-[60px] h-[60px] grid place-items-center rounded-2xl border
+                 bg-white border-[#E5E7EB]
+                 text-[#D24C0E] shadow-[0_12px_24px_-14px_rgba(17,24,39,0.35)]
+                 transition-transform duration-200 hover:-translate-y-[3px]">
+                    <svg class="w-[46%] h-[46%] fill-none stroke-current [stroke-width:1.6] [stroke-linecap:round] [stroke-linejoin:round]"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                </span>
+
+                <!-- Icon tile 3: clock -->
+                <span class="absolute max-sm:hidden bottom-[12%] left-[11%] rotate-[7deg]
+                 w-[60px] h-[60px] grid place-items-center rounded-2xl border
+                 bg-white border-[#E5E7EB]
+                 text-[#DE681B] shadow-[0_12px_24px_-14px_rgba(17,24,39,0.35)]
+                 transition-transform duration-200 hover:-translate-y-[3px]">
+                    <svg class="w-[46%] h-[46%] fill-none stroke-current [stroke-width:1.6] [stroke-linecap:round] [stroke-linejoin:round]"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </span>
+
+                <!-- Icon tile 4: mail -->
+                <span class="absolute max-sm:hidden bottom-[9%] right-[11%] -rotate-[7deg]
+                 w-[60px] h-[60px] grid place-items-center rounded-2xl border
+                 bg-white border-[#E5E7EB]
+                 text-[#C13608] shadow-[0_12px_24px_-14px_rgba(17,24,39,0.35)]
+                 transition-transform duration-200 hover:-translate-y-[3px]">
+                    <svg class="w-[46%] h-[46%] fill-none stroke-current [stroke-width:1.6] [stroke-linecap:round] [stroke-linejoin:round]"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                        <path d="m22 6-10 7L2 6" />
+                    </svg>
+                </span>
+
+                <!-- Centerpiece layer: full-size so the centerpiece is truly centered -->
+                <div class="absolute inset-0 z-[2] grid place-items-center">
+                    <div class="relative w-[min(300px,84%)] max-sm:w-[94%]
+                    -rotate-[3deg] scale-[1.13] max-sm:scale-[0.960]
+                    transition-transform duration-200 hover:-translate-y-[3px] -hover:rotate-[1deg]
+                    before:content-[''] before:absolute before:-inset-[18px] before:-z-10
+                    before:rounded-[36px] before:blur-[10px]
+                    before:bg-[radial-gradient(ellipse_at_center,rgba(255,192,0,0.35),transparent_70%)]
+                   ">
+                        <div class="flex flex-col items-center gap-2 w-full">
+                            <div
+                                class="self-start max-w-[88%] px-[13px] py-[10px] rounded-[14px] rounded-bl-[4px] bg-white border border-[#E5E7EB] text-[0.78rem] leading-[1.55] font-light text-[#6B7280] shadow-[0_12px_24px_-16px_rgba(17,24,39,0.35)]">
+                                Where's my order?</div>
+                            <div
+                                class="self-end max-w-[94%] flex gap-2 items-start px-[13px] py-[10px] rounded-[14px] rounded-br-[4px] bg-[rgba(255,192,0,0.16)] border border-[rgba(255,192,0,0.5)] text-[0.78rem] leading-[1.55] font-light text-[#111827] shadow-[0_12px_24px_-16px_rgba(17,24,39,0.35)]">
+                                <span
+                                    class="flex-none w-[22px] h-[22px] mt-px rounded-[6px] bg-[#FFC000] grid place-items-center"><svg
+                                        class="w-3 h-3 fill-none stroke-current [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round]"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                        <path d="M3 6h18" />
+                                        <path d="M16 10a4 4 0 0 1-8 0" />
+                                    </svg></span>
+                                <span>It's out for delivery — arriving today by 6 pm. Tracking is in your inbox.</span>
+                            </div>
+                            <span
+                                class="self-center inline-flex items-center gap-[5px] px-[10px] py-1 rounded-full bg-white border border-[#E5E7EB] text-[0.6rem] font-medium text-[#C13608]"><svg
+                                    class="w-[11px] h-[11px] fill-none stroke-current [stroke-width:2.2] [stroke-linecap:round] [stroke-linejoin:round]"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>Replied in 4 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 </main>

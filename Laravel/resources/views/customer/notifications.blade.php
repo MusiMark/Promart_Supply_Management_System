@@ -144,7 +144,7 @@
                             aria-hidden="true">
                             <i class="fas fa-inbox text-xl"></i>
                         </div>
-                        <h3 class="mt-4 font-semibold text-gray-900">You’re all caught up</h3>
+                        <h3 class="mt-4 font-semibold text-gray-900">You're all caught up</h3>
                         <p id="emptyMessage" class="mt-1 text-sm text-gray-500">No notifications to show in this
                             category.</p>
                     </div>
