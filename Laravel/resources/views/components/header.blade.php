@@ -69,7 +69,7 @@
     </a>
 
     <a href="{{ route('cart') }}" class="icon-link cart-icon">
-        <i class="fas fa-shopping-cart"></i>
+        <x-icons.cart-filled class="h-[1.4rem] w-auto" />
         <span>Cart</span>
         <span class="cart-count">{{count(session('cart', []))}}</span>
     </a>

@@ -107,7 +107,7 @@
                             <div class="product-cart-controls shrink-0 ml-auto" data-product-id="{{ $product->id }}" data-name="{{ $product->product_name }}">
                                 @if (session()->has('cart') && isset(session('cart')[$product->id]))
                                 <button type="button" class="add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold h-8 px-3.5 rounded-full transition flex items-center gap-1.5 shrink-0 hidden" data-loading="false" data-quantity="0" aria-label="Add {{ $product->product_name }} to cart">
-                                    <i class="fas fa-shopping-cart text-xs"></i><span class="text-sm">Add</span>
+                                    <x-icons.cart-filled class="h-4 w-auto" /><span class="text-sm">Add</span>
                                 </button>
                                 <div class="quantity-controls inline-flex items-center rounded-full overflow-hidden shrink-0 border border-[#e0e0e0] bg-white " data-quantity="{{ session('cart')[$product->id]['quantity'] }}">
                                     <button type="button" class="decrease-qty w-7 h-8 flex items-center justify-center text-[#333333] hover:bg-[#FFC000]/30 transition-colors" aria-label="Decrease quantity"><i class="fas fa-minus text-[10px]"></i></button>
@@ -117,7 +117,7 @@
                                 </div>
                                 @else
                                 <button type="button" class="add-to-cart bg-[#FFC000] hover:bg-[#e6ac00] text-gray-900 font-semibold h-8 px-3.5 rounded-full transition flex items-center gap-1.5 shrink-0 unset-all" data-loading="false" data-quantity="0" aria-label="Add {{ $product->product_name }} to cart">
-                                    <i class="fas fa-shopping-cart text-xs"></i><span class="text-sm">Add</span>
+                                    <x-icons.cart-filled class="h-4 w-auto" /><span class="text-sm">Add</span>
                                 </button>
                                 <div class="quantity-controls flex items-center rounded-full overflow-hidden shrink-0 border border-[#e0e0e0] bg-white hidden" data-quantity="0">
                                     <button type="button" class="decrease-qty w-7 h-8 flex items-center justify-center text-[#333333] hover:bg-[#FFC000]/30 transition-colors" aria-label="Decrease quantity"><i class="fas fa-minus text-[10px]"></i></button>
@@ -280,7 +280,7 @@
             })
             .finally(() => {
                 this.setAttribute('data-loading', 'false');
-                this.innerHTML = `<i class="fas fa-shopping-cart mr-2 text-sm"></i> Add`;
+                this.innerHTML = `<x-icons.cart-filled class="h-4 w-auto" /> Add`;
             });
         });
     });

@@ -173,8 +173,8 @@
             <!-- Empty Cart State -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden">
                 <div class="text-center py-16 px-4">
-                    <div class="mx-auto w-24 h-24 flex items-center justify-center bg-gray-100 rounded-full mb-6">
-                        <i class="fas fa-shopping-cart text-4xl text-gray-400"></i>
+                    <div class="mx-auto flex items-center justify-center mb-6">
+                        <x-icons.empty-cart class="w-40 mx-auto" />
                     </div>
                     <h3 class="text-2xl font-bold text-gray-800 mb-3">Your cart is empty</h3>
                     <p class="text-gray-600 max-w-md mx-auto mb-6">

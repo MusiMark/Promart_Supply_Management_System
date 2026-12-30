@@ -164,7 +164,7 @@
                     <!-- Add to Cart Button (initially hidden) -->
                     <button
                         class="add-to-cart flex-1 min-w-[200px] py-4 hidden bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
-                        <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                        <x-icons.cart-filled class="h-5 w-auto mr-2" /> Add to Cart
                     </button>
 
                     <!-- Quantity Controls (initially visible) -->
@@ -201,7 +201,7 @@
                     <!-- Add to Cart Button (initially visible) -->
                     <button
                         class="add-to-cart flex-1 min-w-[200px] py-4 bg-[#FFC000] hover:bg-[#e6ac00] text-gray-800 font-bold rounded-lg transition-colors flex items-center justify-center">
-                        <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+                        <x-icons.cart-filled class="h-5 w-auto mr-2" /> Add to Cart
                     </button>
 
                     <!-- Quantity Controls (initially hidden) -->
