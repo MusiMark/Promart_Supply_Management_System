@@ -63,14 +63,22 @@
                         <button class="profile-btn" id="profileBtn"
                                 aria-haspopup="true" aria-expanded="false"
                                 aria-controls="profileMenu" aria-label="Admin account menu">
-                            <span class="top-avatar">{{ Auth::user()->initials }}</span>
+                            @if (Auth::user()->profile)
+                            <img class="top-avatar" src=" {{ asset(Auth::user()->profile)}}" alt="Profile Image">
+                            @else
+                            <span class="top-avatar">{{ Auth::user()->initials }}</span> 
+                            @endif
                             <i class="fas fa-chevron-down chev"></i>
                         </button>
 
                         <div class="dropdown" id="profileMenu" role="menu" aria-labelledby="profileBtn">
                             <!-- user header -->
                             <div class="dd-head">
+                                @if (Auth::user()->profile)
+                                <img class="dd-avatar" src=" {{ asset(Auth::user()->profile)}}" alt="Profile Image">   
+                                @else
                                 <div class="dd-avatar">{{ Auth::user()->initials }}</div>
+                                @endif
                                 <div class="dd-info">
                                     <div class="dd-name">{{ Auth::user()->name }}</div>
                                     <div class="dd-mail">{{ Auth::user()->email }}</div>

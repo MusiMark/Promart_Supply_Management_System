@@ -141,50 +141,11 @@
     @endif
 
     {{-- Pagination --}}
-    @if($totalPages > 1)
-    <div class="mt-12 flex justify-center">
-        <nav class="flex items-center space-x-1">
-            {{-- Previous --}}
-            <a href="{{ $currentPage > 1 ? '?page=' . ($currentPage -1) : '#' }}"
-                class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors {{ $currentPage <= 1 ? 'opacity-50 cursor-not-allowed' : '' }}">
-                <i class="fas fa-chevron-left text-sm"></i>
-            </a>
-
-            {{-- Page Numbers --}}
-            @if($startPage > 1)
-            <a href="?page=1"
-                class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">1</a>
-            @if($startPage > 2)
-            <span class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
-            @endif
-            @endif
-
-            @for($i = $startPage; $i <= $endPage; $i++) @if($i==$currentPage) <span
-                class="inline-flex items-center justify-center w-10 h-10 text-white bg-[#C13608] rounded-full">{{ $i
-                }}</span>
-                @else
-                <a href="?page={{ $i }}"
-                    class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{
-                    $i }}</a>
-                @endif
-                @endfor
-
-                @if($endPage < $totalPages) @if($endPage < $totalPages -1) <span
-                    class="inline-flex items-center justify-center w-10 h-10 text-gray-500">...</span>
-                    @endif
-                    <a href="?page={{ $totalPages }}"
-                        class="inline-flex items-center justify-center w-10 h-10 text-gray-700 rounded-full hover:bg-gray-100 transition-colors">{{
-                        $totalPages }}</a>
-                    @endif
-
-                    {{-- Next --}}
-                    <a href="{{ $currentPage < $totalPages ? '?page=' . ($currentPage+1) : '#' }}"
-                        class="inline-flex items-center justify-center w-10 h-10 text-[#C13608] rounded-full hover:bg-[#FFC000] hover:text-white transition-colors {{ $currentPage >= $totalPages ? 'opacity-50 cursor-not-allowed' : '' }}">
-                        <i class="fas fa-chevron-right text-sm"></i>
-                    </a>
-        </nav>
-    </div>
-    @endif
+    @include('components.pagination', [
+        'currentPage' => $currentPage,
+        'totalPages' => $totalPages,
+        'ariaLabel' => 'Wishlist pagination',
+    ])
 </div>
 @endsection
 
